@@ -14,3 +14,8 @@ People who enjoy simple cozy games like Stardew Valley (the main inspiration for
 
 ## Why is this project of interest to you?
 I actually originally had this idea from when I was in grade ten, but I didn't know how to code very well back then so I couldn't actually create it. My interest in casual games hasn't really changed soooo I figured this was a good opportunity to turn my ideas into reality!
+
+**Disclaimer!!** 
+I know this commit is past the deadline for phase 0, but my Git was having tons of issues with committing my changes (it kept telling me to sync?? and then pull?? but it just wouldn't??) so I had to redo the project setup to update the readme. T_T
+
+I still have the archived version of my project where I did commit a version of phase 0 on time!! So I can prove I at least did it before the due date T_T
