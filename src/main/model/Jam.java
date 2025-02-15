@@ -7,38 +7,42 @@ public class Jam {
 
     private ArrayList<Fruit> flavours;
     private double price;
+    private double defaultPrice;
     private int daysMade;
-    private double sugar;    
+    private int sugar;    
     private double promotion;
 
     // EFFECTS: constructor for one fruit added and the sugar level
-    public Jam(Fruit fruit1, double sugar) {
+    public Jam(Fruit fruit1, int sugar) {
         flavours.add(fruit1);
         this.sugar = sugar;
         price = fruit1.getValue()*2;
+        defaultPrice = price;
         daysMade = 0;
         promotion = 1;
     } 
 
     // REQUIRES: !fruit1.equals(fruit2) 
     // EFFECTS: constructor for two different fruits added and the sugar level
-    public Jam(Fruit fruit1, Fruit fruit2, double sugar) {
+    public Jam(Fruit fruit1, Fruit fruit2, int sugar) {
         flavours.add(fruit1);
         flavours.add(fruit2);
         this.sugar = sugar;
         price = (fruit1.getValue()*2 + fruit2.getValue()*1.5)*.8;
+        defaultPrice = price;
         daysMade = 0;
         promotion = 1;
     } 
 
     // REQUIRES: !fruit1.equals(fruit2), !fruit1.equals(fruit3), !fruit2.equals(fruit3)
     // EFFECTS: constructor for three different fruits added and the sugar level
-    public Jam(Fruit fruit1, Fruit fruit2, Fruit fruit3, double sugar) {
+    public Jam(Fruit fruit1, Fruit fruit2, Fruit fruit3, int sugar) {
         flavours.add(fruit1);
         flavours.add(fruit2);
         flavours.add(fruit3);
         this.sugar = sugar;
         price = (fruit1.getValue()*2 + fruit2.getValue()*1.5 + fruit3.getValue())*.5;
+        defaultPrice = price;
         daysMade = 0;
         promotion = 1;
     } 
@@ -116,7 +120,7 @@ public class Jam {
     // REQUIRES: sugar >= 0
     // MODIFIES: this
     // EFFECTS: sets the percent of sugar added to this jam
-    public void setSugar(double sugar) {
+    public void setSugar(int sugar) {
         this.sugar = sugar;
     }
 
@@ -130,6 +134,10 @@ public class Jam {
     // EFFECTS: sets the value of promotion to the % promo
     public void setPromotion(double promotion) {
         this.promotion = promotion;
+
+        if (promotion == 1) {
+            price = defaultPrice;
+        }
     }
 
 }
