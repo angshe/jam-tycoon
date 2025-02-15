@@ -123,19 +123,19 @@ public class JamTest {
         assertEquals(4, strawbJam.getPrice());
 
         // strawb + blueb jam without modifiers is $5
-        assertEquals(5, strawBluebJam.getPrice());
+        assertEquals((7*.8), strawBluebJam.getPrice());
 
         // 1.5x boost
-        strawbJam.setPromotion(true, 1.5);
-        // adjust getPromotion effects clause to not call promotion price
+        strawbJam.setPromotion(1.5);
         assertEquals(4*1.5, strawbJam.getPrice());
 
         // 0.5x tank
-        strawbJam.setPromotion(true, 0.5);
+        strawbJam.setPromotion(1);
+        strawbJam.setPromotion(0.5);
         assertEquals(4*0.5, strawbJam.getPrice());
 
         // after a week the jam decreases in value by 0.1
-        strawbJam.setPromotion(false);
+        strawbJam.setPromotion(1);
         strawbJam.setDaysMade(7);
         assertEquals(4*0.9, strawbJam.getPrice());
     }
@@ -150,12 +150,12 @@ public class JamTest {
         assertEquals(2, strawbJam.getPrice());
 
         // 1.5x boost
-        strawbJam.setPromotion(true, 1.5);
-        // adjust getPromotion effects clause to not call promotion price
+        strawbJam.setPromotion(1.5);
         assertEquals(4*1.5, strawbJam.getPrice());
 
         // 0.5x tank
-        strawbJam.setPromotion(true, 0.5);
+        strawbJam.setPromotion(1);
+        strawbJam.setPromotion(0.5);
         assertEquals(4*0.5, strawbJam.getPrice());
 
     }
@@ -195,30 +195,30 @@ public class JamTest {
 
     @Test
     void testGetPromotion() {
-        assertEquals(false, strawbJam.getPromotion());
-        strawbJam.setPromotion(true, 0.5);
-        assertEquals(true, strawbJam.getPromotion());
-        strawbJam.setPromotion(false);
-        assertEquals(false, strawbJam.getPromotion());
+        assertEquals(1, strawbJam.getPromotion());
+        strawbJam.setPromotion(0.5);
+        assertEquals(0.5, strawbJam.getPromotion());
+        strawbJam.setPromotion(1);
+        assertEquals(1, strawbJam.getPromotion());
     }
 
     @Test
     void testSetPromotion() {
         assertEquals(false, strawbJam.getPromotion());
-        strawbJam.setPromotion(true, 0);
-        assertEquals(true, strawbJam.getPromotion);
+        strawbJam.setPromotion(1);
+        assertEquals(1, strawbJam.getPromotion());
         assertEquals(4, strawbJam.getPrice());
 
-        strawbJam.setPromotion(false);
+        strawbJam.setPromotion(1);
         assertEquals(4, strawbJam.getPrice());
-        assertEquals(false, strawbJam.getPromotion());
+        assertEquals(1, strawbJam.getPromotion());
 
-        strawbJam.setPromotion(true, 0.5);
-        assertEquals(true, strawbJam.getPromotion());
+        strawbJam.setPromotion(0.5);
+        assertEquals(0.5, strawbJam.getPromotion());
         assertEquals(4*0.5, strawbJam.getPrice());
 
-        strawbJam.setPromotion(false);
+        strawbJam.setPromotion(1);
         assertEquals(4, strawbJam.getPrice());
-        assertEquals(false, strawbJam.getPromotion());
+        assertEquals(1, strawbJam.getPromotion());
     }
 }
