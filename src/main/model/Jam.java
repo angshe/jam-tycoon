@@ -66,7 +66,9 @@ public class Jam {
     // EFFECTS: adds a flavour to the current list of fruit flavours
     //          if the flavour is already in the list don't add it again
     public void addFlavours(Fruit flavour) {
-        flavours.add(flavour);
+        if (!flavours.contains(flavour)) {
+            flavours.add(flavour);
+        }
     }
 
     // MODIFIES: this
