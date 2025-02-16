@@ -13,74 +13,92 @@ public class Fruit {
 
     // EFFECTS: fruit constructor
     public Fruit(String name) {
-        //stub
+        this.name = name;
+        growingStatus = true;
+        wateredStatus = false;
+        daysGrown = 0;
+
+        // add try catch
+        if (name.equals("Strawberry")) {
+            value = 2;
+            growTime = 3;
+        } else if (name.equals("Blueberry")) {
+            value = 1;
+            growTime = 1;
+        } else if (name.equals("Grape")) {
+            value = 1.2;
+            growTime = 2;
+        } else if (name.equals("Peach")) {
+            value = 4.5;
+            growTime = 6;
+        }
     }
 
     // EFFECTS: returns false if plant is ready to be harvested else true
     //          if it's still growing
     public boolean getGrowingStatus() {
-        return false; //stub
+        return growingStatus;
     }
 
     // MODIFIES: this
     // EFFECTS: uses growingStatus to set if the plant can be harvested (false)
     //          or if it's still growing (true)
     public void setGrowingStatus(boolean growingStatus) {
-        //stub
+        this.growingStatus = growingStatus;
     }
 
     // EFFECTS: returns true if plant has been watered for the day else false
     public boolean getWateredStatus() {
-        return false; //stub
+        return wateredStatus;
     }
 
     // MODIFIES: this
     // EFFECTS: sets the status of the plant if they have been watered for the day
     public void setWateredStatus(boolean wateredStatus) {
-        //stub
+        this.wateredStatus = wateredStatus;
     }
 
     // EFFECTS: returns the name of the fruit
     public String getName() {
-        return ""; //stub
+        return name;
     }
 
     // MODIFIES: this
     // EFFECTS: sets the name of the fruit
     public void setName(String name) {
-        //stub
+        this.name = name;
     }
 
     // EFFECTS: returns the value of the fruit
     public double getValue() {
-        return 0.1; //stub
+        return value;
     }
 
     // MODIFIES: this
     // EFFECTS: sets the value of the fruit
     public void setValue(double value) {
-        //stub
+        this.value = value;
     }
 
     // EFFECTS: returns the total days needed for the plant to mature
     public int getGrowTime() {
-        return -1; //stub
+        return growTime;
     }
 
     // MODIFIES: this
     // EFFECTS: sets the total days needed for the plant to mature
     public void setGrowTime(int growTIme) {
-        //stub
+        this.growTime = growTIme;
     }
 
     // EFFECTS: returns the days it has been planted
     public int getDaysGrown() {
-        return -1; //stub
+        return daysGrown;
     }
 
     // MODIFIES: this
     // EFFECTS: sets the days it has been planted
     public void setDaysGrown(int daysGrown) {
-        //stub
+        this.daysGrown = daysGrown;
     }
 }
