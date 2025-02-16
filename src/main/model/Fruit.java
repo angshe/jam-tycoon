@@ -16,13 +16,15 @@ public class Fruit {
         //stub
     }
 
-    // EFFECTS: returns true if plant is ready to be harvested else false
+    // EFFECTS: returns false if plant is ready to be harvested else true
+    //          if it's still growing
     public boolean getGrowingStatus() {
         return false; //stub
     }
 
     // MODIFIES: this
-    // EFFECTS: uses growingStatus to set if the plant can be harvested or not
+    // EFFECTS: uses growingStatus to set if the plant can be harvested (false)
+    //          or if it's still growing (true)
     public void setGrowingStatus(boolean growingStatus) {
         //stub
     }
@@ -61,13 +63,13 @@ public class Fruit {
     }
 
     // EFFECTS: returns the total days needed for the plant to mature
-    public int getGrowTime(int growTime) {
+    public int getGrowTime() {
         return -1; //stub
     }
 
     // MODIFIES: this
     // EFFECTS: sets the total days needed for the plant to mature
-    public void setGrowTime() {
+    public void setGrowTime(int growTIme) {
         //stub
     }
 
