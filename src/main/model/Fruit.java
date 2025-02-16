@@ -28,7 +28,7 @@ public class Fruit {
         } else if (name.equals("Grape")) {
             value = 1.2;
             growTime = 2;
-        } else if (name.equals("Peach")) {
+        } else {
             value = 4.5;
             growTime = 6;
         }
