@@ -111,10 +111,11 @@ public class JamTest {
         assertEquals(blueberry, strawbJam.getFlavours().get(0));
         assertEquals(1, strawbJam.getFlavours().size());
 
-        // removing a fruit that's not there does nothinng
+        // removing a fruit that's not there does nothing
+        strawbJam.addFlavours(strawb);
         strawbJam.removeFlavours(grape);
         assertEquals(blueberry, strawbJam.getFlavours().get(0));
-        assertEquals(1, strawbJam.getFlavours().size());
+        assertEquals(2, strawbJam.getFlavours().size());
     }
 
     @Test
