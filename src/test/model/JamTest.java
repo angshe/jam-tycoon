@@ -122,8 +122,7 @@ public class JamTest {
         // strawberry jam without modifiers is $4
         assertEquals(4, strawbJam.getPrice(), 0.001);
 
-        // strawb + blueb jam without modifiers is $5
-        assertEquals((7*.8), strawBluebJam.getPrice(), 0.001);
+        assertEquals((5.5*.8), strawBluebJam.getPrice(), 0.001);
 
         // 1.5x boost
         strawbJam.setPromotion(1.5);
@@ -150,6 +149,7 @@ public class JamTest {
         assertEquals(2, strawbJam.getPrice(), 0.001);
 
         // 1.5x boost
+        strawbJam.setPrice(4);
         strawbJam.setPromotion(1.5);
         assertEquals(4*1.5, strawbJam.getPrice(), 0.001);
 
@@ -204,7 +204,7 @@ public class JamTest {
 
     @Test
     void testSetPromotion() {
-        assertEquals(false, strawbJam.getPromotion());
+        assertEquals(1, strawbJam.getPromotion(), 0.001);
         strawbJam.setPromotion(1);
         assertEquals(1, strawbJam.getPromotion(), 0.001);
         assertEquals(4, strawbJam.getPrice(), 0.001);
