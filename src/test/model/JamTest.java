@@ -34,18 +34,18 @@ public class JamTest {
     @Test
     void testJam() {
         assertEquals(strawb, strawbJam.getFlavours().get(0));
-        assertEquals(50, strawbJam.getSugar());
+        assertEquals(50, strawbJam.getSugar(), 0.001);
         assertEquals(0, strawbJam.getDaysMade());
     
         assertEquals(strawb, strawBluebJam.getFlavours().get(0));
         assertEquals(blueberry, strawBluebJam.getFlavours().get(1));
-        assertEquals(75, strawBluebJam.getSugar());
+        assertEquals(75, strawBluebJam.getSugar(), 0.001);
         assertEquals(0, strawBluebJam.getDaysMade());
    
         assertEquals(strawb, strawBlueGraJam.getFlavours().get(0));
         assertEquals(blueberry, strawBlueGraJam.getFlavours().get(1));
         assertEquals(grape, strawBlueGraJam.getFlavours().get(2));
-        assertEquals(0, strawBlueGraJam.getSugar());
+        assertEquals(0, strawBlueGraJam.getSugar(), 0.001);
         assertEquals(0, strawBlueGraJam.getDaysMade());
     }
 
@@ -120,43 +120,43 @@ public class JamTest {
     @Test
     void testGetPrice() {
         // strawberry jam without modifiers is $4
-        assertEquals(4, strawbJam.getPrice());
+        assertEquals(4, strawbJam.getPrice(), 0.001);
 
         // strawb + blueb jam without modifiers is $5
-        assertEquals((7*.8), strawBluebJam.getPrice());
+        assertEquals((7*.8), strawBluebJam.getPrice(), 0.001);
 
         // 1.5x boost
         strawbJam.setPromotion(1.5);
-        assertEquals(4*1.5, strawbJam.getPrice());
+        assertEquals(4*1.5, strawbJam.getPrice(), 0.001);
 
         // 0.5x tank
         strawbJam.setPromotion(1);
         strawbJam.setPromotion(0.5);
-        assertEquals(4*0.5, strawbJam.getPrice());
+        assertEquals(4*0.5, strawbJam.getPrice(), 0.001);
 
         // after a week the jam decreases in value by 0.1
         strawbJam.setPromotion(1);
         strawbJam.setDaysMade(7);
-        assertEquals(4*0.9, strawbJam.getPrice());
+        assertEquals(4*0.9, strawbJam.getPrice(), 0.001);
     }
 
     @Test
     void testSetPrice() {
-        assertEquals(4, strawbJam.getPrice());
+        assertEquals(4, strawbJam.getPrice(), 0.001);
         strawbJam.setPrice(4);
-        assertEquals(4, strawbJam.getPrice());
+        assertEquals(4, strawbJam.getPrice(), 0.001);
 
         strawbJam.setPrice(2);
-        assertEquals(2, strawbJam.getPrice());
+        assertEquals(2, strawbJam.getPrice(), 0.001);
 
         // 1.5x boost
         strawbJam.setPromotion(1.5);
-        assertEquals(4*1.5, strawbJam.getPrice());
+        assertEquals(4*1.5, strawbJam.getPrice(), 0.001);
 
         // 0.5x tank
         strawbJam.setPromotion(1);
         strawbJam.setPromotion(0.5);
-        assertEquals(4*0.5, strawbJam.getPrice());
+        assertEquals(4*0.5, strawbJam.getPrice(), 0.001);
 
     }
 
@@ -178,47 +178,47 @@ public class JamTest {
 
     @Test 
     void testGetSugar() {
-        assertEquals(0, strawBlueGraJam.getSugar());
-        assertEquals(50, strawbJam.getSugar());
-        assertEquals(75, strawBluebJam.getSugar());
+        assertEquals(0, strawBlueGraJam.getSugar(), 0.001);
+        assertEquals(50, strawbJam.getSugar(), 0.001);
+        assertEquals(75, strawBluebJam.getSugar(), 0.001);
     }
 
     @Test
     void testSetSugar() {
-        assertEquals(0, strawBlueGraJam.getSugar());
+        assertEquals(0, strawBlueGraJam.getSugar(), 0.001);
         strawBlueGraJam.setSugar(0);
-        assertEquals(0, strawBlueGraJam.getSugar());
+        assertEquals(0, strawBlueGraJam.getSugar(), 0.001);
 
         strawBlueGraJam.setSugar(100);
-        assertEquals(100, strawBlueGraJam.getSugar());
+        assertEquals(100, strawBlueGraJam.getSugar(), 0.001);
     }
 
     @Test
     void testGetPromotion() {
-        assertEquals(1, strawbJam.getPromotion());
+        assertEquals(1, strawbJam.getPromotion(), 0.001);
         strawbJam.setPromotion(0.5);
-        assertEquals(0.5, strawbJam.getPromotion());
+        assertEquals(0.5, strawbJam.getPromotion(), 0.001);
         strawbJam.setPromotion(1);
-        assertEquals(1, strawbJam.getPromotion());
+        assertEquals(1, strawbJam.getPromotion(), 0.001);
     }
 
     @Test
     void testSetPromotion() {
         assertEquals(false, strawbJam.getPromotion());
         strawbJam.setPromotion(1);
-        assertEquals(1, strawbJam.getPromotion());
-        assertEquals(4, strawbJam.getPrice());
+        assertEquals(1, strawbJam.getPromotion(), 0.001);
+        assertEquals(4, strawbJam.getPrice(), 0.001);
 
         strawbJam.setPromotion(1);
-        assertEquals(4, strawbJam.getPrice());
-        assertEquals(1, strawbJam.getPromotion());
+        assertEquals(4, strawbJam.getPrice(), 0.001);
+        assertEquals(1, strawbJam.getPromotion(), 0.001);
 
         strawbJam.setPromotion(0.5);
-        assertEquals(0.5, strawbJam.getPromotion());
-        assertEquals(4*0.5, strawbJam.getPrice());
+        assertEquals(0.5, strawbJam.getPromotion(), 0.001);
+        assertEquals(4*0.5, strawbJam.getPrice(), 0.001);
 
         strawbJam.setPromotion(1);
-        assertEquals(4, strawbJam.getPrice());
-        assertEquals(1, strawbJam.getPromotion());
+        assertEquals(4, strawbJam.getPrice(), 0.001);
+        assertEquals(1, strawbJam.getPromotion(), 0.001);
     }
 }
