@@ -62,7 +62,7 @@ public class JamGame {
             }
         }
 
-        quit();
+        gameOver();
     }
 
     // MODIFIES: this
@@ -574,7 +574,11 @@ public class JamGame {
     // EFFECTS: ends the current day and goes onto the next
     public void sleep() throws InputMismatchException {
         System.out.println("You drift off to sleep...");
-        days++;
+        if (days == 7 && quota > 0) {
+            isRunning = false;
+        } else if (days == 1 && quota == 0) {
+            quota = (weeks + 1) * 5;
+        }
         weeks = weeks + days / 7;
         days = days % 7 + 1;
         for (Fruit current : crops) {
@@ -589,12 +593,6 @@ public class JamGame {
         }
         for (Jam current : cellarStorage) {
             current.setPromotion(1);
-        }
-
-        if (days == 1 && quota > 0) {
-            gameOver();
-        } else if (days == 1 && quota == 0) {
-            quota = (weeks + 1) * 5;
         }
     }
 
@@ -616,15 +614,6 @@ public class JamGame {
         } else {
             System.out.println("Not enough funds :(");
         }
-    }
-    
-    // MODIFIES: this
-    // EFFECTS: ends the program
-    public void quit() {
-        System.out.println("Jam Simulator                Day " + days + ", Week " + weeks);
-        System.out.println("===========================================");
-        System.out.println("Thank you for playing!");
-        isRunning = false;
     }
 
     // EFFECTS: displays the game over screen
