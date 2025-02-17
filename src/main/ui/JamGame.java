@@ -5,8 +5,6 @@ import model.Jam;
 
 import java.util.Scanner;
 
-import javax.crypto.spec.RC2ParameterSpec;
-
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Random;
@@ -29,8 +27,12 @@ public class JamGame {
     private double money;
     private double quota;
     private double totalMoney;
-
     private boolean promoChecked;
+
+    private Fruit strawberry;
+    private Fruit blueberry;
+    private Fruit grape;
+    private Fruit peach;
 
     // EFFECTS: creates the JamGame object in the console + introduction
     public JamGame() throws InputMismatchException {
@@ -81,6 +83,11 @@ public class JamGame {
         quota = 0;
         totalMoney = 5; 
         promoChecked = false;
+
+        strawberry = new Fruit("Strawberry");
+        blueberry = new Fruit("Blueberry");
+        grape = new Fruit("Grape");
+        peach = new Fruit("Peach");
 
     }
 
@@ -227,7 +234,7 @@ public class JamGame {
         } else if (input == 2) {
             clear();
             viewRecipes();
-        }else if (input == 3) {
+        } else if (input == 3) {
             clear();
             inventory();
         } else if (input == 0) {
@@ -474,17 +481,13 @@ public class JamGame {
         if (input == 0) {
             store();
         } else if (input == 1 && money >= 2) {
-            Fruit strawberry = new Fruit("Strawberry");
             crops.add(strawberry);
         } else if (input == 2 && money >= 1) {
-            Fruit Blueberry = new Fruit("Blueberry");
-            crops.add(Blueberry);
+            crops.add(blueberry);
         } else if (input == 3 && money >= 1.2) {
-            Fruit Grape = new Fruit("Grape");
-            crops.add(Grape);
+            crops.add(grape);
         } else if (input == 4 && money >= 4.5) {
-            Fruit Peach = new Fruit("Peach");
-            crops.add(Peach);
+            crops.add(peach);
         } else {
             System.out.println("You don't have enough funds!");
         }
@@ -584,7 +587,7 @@ public class JamGame {
         for (Jam current : jamInventory) {
             current.setPromotion(1);
         }
-        for(Jam current : cellarStorage) {
+        for (Jam current : cellarStorage) {
             current.setPromotion(1);
         }
 

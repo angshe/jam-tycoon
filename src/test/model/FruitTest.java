@@ -38,6 +38,7 @@ public class FruitTest {
         assertEquals(1, blueberry.getValue(), 0.001);
         assertEquals(1, blueberry.getGrowTime());
         assertEquals(0, blueberry.getDaysGrown());
+
     }
 
     @Test
