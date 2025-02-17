@@ -6,6 +6,7 @@ import model.Jam;
 import java.util.Scanner;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 
 // a game where you make and sell jam
 public class JamGame {
@@ -25,7 +26,7 @@ public class JamGame {
     private double totalMoney;
 
     // EFFECTS: creates the JamGame object in the console + introduction
-    public JamGame() {
+    public JamGame() throws InputMismatchException{
         init();
 
         System.out.println("Welcome to Jam Simulator!     Day " + days + ", Week " + weeks);
@@ -46,8 +47,8 @@ public class JamGame {
             while(isRunning) {
                 handleMenu();
             }
-        catch (IOException e) {
-            System.out.println("an error ocurred with the input");
+        } catch (InputMismatchException e) {
+            System.out.println("error in the input");
         }
 
         quit();
@@ -88,7 +89,7 @@ public class JamGame {
     }
 
     // EFFECTS: handles the user inputs in the main menu
-    public void handleMenu() {
+    public void handleMenu() throws InputMismatchException{
         menu();
 
         int input = scanner.nextInt();
@@ -116,7 +117,7 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: retreive or store jam
-    public void cellar() {
+    public void cellar() throws InputMismatchException{
         System.out.println("Jam Cellar                   Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Please select what you would like to do.");
@@ -143,7 +144,7 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: lets the user take jam from their inventory and store it in the cellar
-    public void storeJam() {
+    public void storeJam() throws InputMismatchException{
         System.out.println("Jam Cellar                   Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Please select the jam you'd like to store.");
@@ -171,7 +172,7 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: lets the user take jam from the cellar and store it in their inventory
-    public void retreiveJam() {
+    public void retreiveJam() throws InputMismatchException{
         System.out.println("Jam Cellar                   Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Please select the jam you'd like to retreive.");
@@ -199,7 +200,7 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: make jam and store the recipe
-    public void kitchen() {
+    public void kitchen() throws InputMismatchException{
         System.out.println("Kitchen                      Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Please select what you would like to do.");
@@ -222,7 +223,7 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: make Jam and store it in your cellar, inventory, or sell it
-    public void makeJam(ArrayList<Fruit> flavours) {
+    public void makeJam(ArrayList<Fruit> flavours) throws InputMismatchException{
         Jam jam;
 
         System.out.println("Kitchen                      Day " + days + ", Week " + weeks);
@@ -286,7 +287,7 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: plant and harvest crops
-    public void greenhouse() {
+    public void greenhouse() throws InputMismatchException{
         int cropsNeedWatering = getCropsNeedWatering();
         int plots = 0;
 
@@ -311,25 +312,25 @@ public class JamGame {
     }
 
     // EFFECTS: returns the amount of crops that are planted and need to be watered
-    public int getCropsNeedWatering() {
+    public int getCropsNeedWatering() throws InputMismatchException{
        return -1; //stub
     }
 
     // MODIFIES: this
     // EFFECTS: water growing crops and harvest any fully grown crops
-    public void tendCrops() {
+    public void tendCrops() throws InputMismatchException{
         //stub
     }
 
     // MODIFIES: this
     // EFFECTS: choose plants to harvest
-    public void harvest() {
+    public void harvest() throws InputMismatchException{
         //stub
     }
 
     // MODIFIES: this
     // EFFECTS: sell jam or buy crops
-    public void store() {
+    public void store() throws InputMismatchException{
         System.out.println("Store                        Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Please select what you would like to do.");
@@ -356,24 +357,24 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: select a Jam from your inventory and sell it
-    public void sellJam() {
+    public void sellJam() throws InputMismatchException{
         //stub
     }
 
     // MODIFIES: this
     // EFFECTS: select a seed to buy if you have enough money
-    public void buySeeds() {
+    public void buySeeds() throws InputMismatchException{
         //stub
     }
 
     // EFFECTS: check the most popular and least popular jam flavours right now
-    public void checkPromo() {
+    public void checkPromo() throws InputMismatchException{
         //stub
     }
 
     // MODIFIES: this
     // EFFECTS: pass the day
-    public void bedroom() {
+    public void bedroom() throws InputMismatchException{
         System.out.println("Bedroom                      Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Please select what you would like to do.");
@@ -396,13 +397,13 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: ends the current day and goes onto the next
-    public void sleep() {
+    public void sleep() throws InputMismatchException{
         //stub
     }
 
     // MODIFIES: this
     // EFFECTS: check and pay your weekly bills
-    public void checkBills() {
+    public void checkBills() throws InputMismatchException{
         //stub
     }
     
@@ -415,7 +416,7 @@ public class JamGame {
     }
 
     // EFFECTS: displays the user's current inventory of jam, fruit, and money
-    public void inventory() {
+    public void inventory() throws InputMismatchException{
         System.out.println("1. See all of the jam in you inventory.");
         System.out.println("2. See all of the crops in your inventory.");
         System.out.println("0. Return to main menu.");
