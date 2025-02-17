@@ -111,6 +111,6 @@ public class Fruit {
     // MODIFIES: this
     // EFFECTS: sets the quantity of this fruit
     public void setQuantity(int quantity) {
-        //stub
+        this.quantity = quantity;
     }
 }
