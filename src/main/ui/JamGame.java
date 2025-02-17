@@ -306,7 +306,15 @@ public class JamGame {
     // MODIFIES: this
     // EFFECTS: stores the current jam into the recipe book
     public void recipes(Jam jam) throws InputMismatchException {
-        // stub
+        System.out.println("Would you like to record the recipe?");
+        System.out.println("1. Yes");
+        System.out.println("2. No");
+        int input = scanner.nextInt();
+        if (input == 1) {
+            recipes.add(jam);
+        } else if (input == 2) {
+            kitchen();
+        }
     }
 
     // MODIFIES: this
