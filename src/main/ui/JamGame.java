@@ -4,8 +4,12 @@ import model.Fruit;
 import model.Jam;
 
 import java.util.Scanner;
+
+import javax.crypto.spec.RC2ParameterSpec;
+
 import java.util.ArrayList;
 import java.util.InputMismatchException;
+import java.util.Random;
 
 // a game where you make and sell jam
 public class JamGame {
@@ -20,10 +24,13 @@ public class JamGame {
     private ArrayList<Fruit> fruitInventory;
     private ArrayList<Fruit> crops;
     private ArrayList<Jam> recipes;
+    private ArrayList<Jam> sold;
 
     private double money;
     private double quota;
     private double totalMoney;
+
+    private boolean promoChecked;
 
     // EFFECTS: creates the JamGame object in the console + introduction
     public JamGame() throws InputMismatchException {
@@ -43,12 +50,14 @@ public class JamGame {
         System.out.println("\033[2J");
         System.out.flush();
 
-        try {
-            while (isRunning) {
+        while (isRunning) {
+            try {
                 handleMenu();
+            } catch (InputMismatchException e) {
+                System.out.println("Please type a number!");
+            } catch (IndexOutOfBoundsException e) {
+                System.out.println("Please type the proper number!");
             }
-        } catch (InputMismatchException e) {
-            System.out.println("error in the input");
         }
 
         quit();
@@ -58,7 +67,6 @@ public class JamGame {
     // EFFECTS: initializes the application
     public void init() {
         scanner = new Scanner(System.in);
-
         days = 1;
         weeks = 1;
         isRunning = true;
@@ -67,10 +75,12 @@ public class JamGame {
         jamInventory = new ArrayList<>();
         fruitInventory = new ArrayList<>();
         recipes = new ArrayList<>();
+        crops = new ArrayList<>();
 
         money = 5;
-        quota = 10;
+        quota = 0;
         totalMoney = 5; 
+        promoChecked = false;
 
     }
 
@@ -144,7 +154,7 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: lets the user take jam from their inventory and store it in the cellar
-    public void storeJam() throws InputMismatchException {
+    public void storeJam() throws InputMismatchException, IndexOutOfBoundsException {
         System.out.println("Jam Cellar                   Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Please select the jam you'd like to store.");
@@ -172,7 +182,7 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: lets the user take jam from the cellar and store it in their inventory
-    public void retreiveJam() throws InputMismatchException {
+    public void retreiveJam() throws InputMismatchException, IndexOutOfBoundsException {
         System.out.println("Jam Cellar                   Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Please select the jam you'd like to retreive.");
@@ -223,7 +233,7 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: make Jam and store it in your cellar, inventory, or sell it
-    public void makeJam(ArrayList<Fruit> flavours) throws InputMismatchException {
+    public void makeJam(ArrayList<Fruit> flavours) throws InputMismatchException, IndexOutOfBoundsException {
         System.out.println("Kitchen                      Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Select the fruits you would like to use.");
@@ -300,7 +310,7 @@ public class JamGame {
         System.out.println("Greenhouse                   Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Please select what you would like to do.");
-        System.out.println("1. Tend to crops: " + cropsNeedWatering + " crops need watering");
+        System.out.println("1. Water crops " + cropsNeedWatering + " crops need watering");
         System.out.println("2. Harvest plants" + cropsHarvestable + " crops can be harvested");
         System.out.println("0. Return to main menu");
         
@@ -342,13 +352,32 @@ public class JamGame {
     // MODIFIES: this
     // EFFECTS: water growing crops and harvest any fully grown crops
     public void tendCrops() throws InputMismatchException {
-        //stub
+        for (Fruit current : crops) {
+            if (!current.getWateredStatus()) {
+                current.setWateredStatus(true);
+            }
+        }
+        System.out.println("All crops were watered!");
     }
 
     // MODIFIES: this
     // EFFECTS: choose plants to harvest
     public void harvest() throws InputMismatchException {
-        //stub
+        for (Fruit current : crops) {
+            if (!current.getGrowingStatus()) {
+                if (fruitInventory.contains(current)) {
+                    for (int x = 0; x < fruitInventory.size(); x++) {
+                        if (fruitInventory.get(x).equals(current)) {
+                            fruitInventory.get(x).setQuantity(fruitInventory.get(x).getQuantity() + 1);
+                            break;
+                        }
+                    }
+                } else {
+                    fruitInventory.add(current);
+                }
+            }
+        }
+        System.out.println("All crops were harvested!");
     }
 
     // MODIFIES: this
@@ -372,7 +401,7 @@ public class JamGame {
             buySeeds();
         } else if (input == 3) {
             clear();
-            checkPromo();
+            checkPromo(promoChecked);
         } else if (input == 0) {
             clear();
         }
@@ -380,19 +409,111 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: select a Jam from your inventory and sell it
-    public void sellJam() throws InputMismatchException {
-        //stub
+    public void sellJam() throws InputMismatchException, IndexOutOfBoundsException {
+        System.out.println("Select a jam to sell.");
+
+        int counter = 1;
+        for (Jam current : jamInventory) {
+            System.out.println(counter + ". " + current.getFlavours());
+            counter++;
+        }
+        System.out.println("0. Cancel");
+
+        int input = scanner.nextInt();
+
+        if (input == 0) {
+            store();
+        } else {
+            money = money + jamInventory.get(input - 1).getPrice();
+            sold.add(jamInventory.get(input - 1));
+            jamInventory.remove(jamInventory.get(input - 1));
+        }
+        System.out.println("Sold!");
     }
 
     // MODIFIES: this
     // EFFECTS: select a seed to buy if you have enough money
     public void buySeeds() throws InputMismatchException {
-        //stub
+        System.out.println("You have $" + money);
+        System.out.println("1. ($2.00) Strawberry seeds - 3 days");
+        System.out.println("2. ($1.00) Blueberry seeds  - 1 day");
+        System.out.println("3. ($1.20) Grape seeds      - 2 days");
+        System.out.println("4. ($4.50) Peach seeds      - 6 days");
+        System.out.println("0. Cancel");
+
+        int input = scanner.nextInt();
+
+        if (input == 0) {
+            store();
+        } else if (input == 1 && money >= 2) {
+            Fruit strawberry = new Fruit("Strawberry");
+            crops.add(strawberry);
+        } else if (input == 2 && money >= 1) {
+            Fruit Blueberry = new Fruit("Blueberry");
+            crops.add(Blueberry);
+        } else if (input == 3 && money >= 1.2) {
+            Fruit Grape = new Fruit("Grape");
+            crops.add(Grape);
+        } else if (input == 4 && money >= 4.5) {
+            Fruit Peach = new Fruit("Peach");
+            crops.add(Peach);
+        } else {
+            System.out.println("You don't have enough funds!");
+        }
     }
 
-    // EFFECTS: check the most popular and least popular jam flavours right now
-    public void checkPromo() throws InputMismatchException {
-        //stub
+    // EFFECTS: check the most popular jam flavour right now
+    public void checkPromo(boolean promoChecked) throws InputMismatchException {
+        if (!promoChecked) {
+            Fruit promoFruit = generateDailyPromo();
+            double promoRate = generatePromoRate();
+            promoChecked = false;
+
+            System.out.println("Jams with " + promoFruit.getName() + "are very popular today!");
+            System.out.println("These jams are worth " + promoRate + "x more!");
+
+            for (Jam current : jamInventory) {
+                if (current.getFlavours().contains(promoFruit)) {
+                    current.setPromotion(promoRate);
+                }
+            }
+            for (Jam current : cellarStorage) {
+                if (current.getFlavours().contains(promoFruit)) {
+                    current.setPromotion(promoRate);
+                }
+            }
+        } else {
+            System.out.println("You have already applied today's promo!");
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: generates the daily promo and adjusts the price of jam
+    public Fruit generateDailyPromo() {
+        Random random = new Random();
+        int range = (3 - 0) + 1;
+        int value = (int)(Math.random() * range) + 0;
+
+        ArrayList<Fruit> randomFruit = new ArrayList<>();
+        Fruit strawberry = new Fruit("Strawberry");
+        Fruit blueberry = new Fruit("Blueberry");
+        Fruit grape = new Fruit("Grape");
+        Fruit peach = new Fruit("Peach");
+
+        randomFruit.add(strawberry);
+        randomFruit.add(blueberry);
+        randomFruit.add(grape);
+        randomFruit.add(peach);
+
+        return randomFruit.get(value);
+    }
+
+    public double generatePromoRate() {
+        Random random = new Random();
+        double range = (2 - 1) + 1;
+        double value = (double)(Math.random() * range) + 1;
+
+        return value;
     }
 
     // MODIFIES: this
@@ -421,13 +542,49 @@ public class JamGame {
     // MODIFIES: this
     // EFFECTS: ends the current day and goes onto the next
     public void sleep() throws InputMismatchException {
-        //stub
+        System.out.println("You drift off to sleep...");
+        days++;
+        weeks = weeks + days / 7;
+        days = days % 7 + 1;
+        for (Fruit current : crops) {
+            current.setWateredStatus(false);
+            current.setDaysGrown(current.getDaysGrown() + 1);
+            if (current.getDaysGrown() == current.getGrowTime()) {
+                current.setGrowingStatus(false);
+            }
+        }
+        for (Jam current : jamInventory) {
+            current.setPromotion(1);
+        }
+        for(Jam current : cellarStorage) {
+            current.setPromotion(1);
+        }
+
+        if (days == 1 && quota > 0) {
+            gameOver();
+        } else if (days == 1 && quota == 0) {
+            quota = (weeks + 1) * 5;
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: check and pay your weekly bills
     public void checkBills() throws InputMismatchException {
-        //stub
+        System.out.println("You need to pay $" + quota + " for this week.");
+        System.out.println("1. Pay your bills");
+        System.out.println("0. Cancel");
+
+        int input = scanner.nextInt();
+
+        if (input == 0) {
+            bedroom();
+        } else if (input == 1 && money >= quota) {
+            money = money - quota;
+            quota = 0;
+            System.out.println("Bills paid!");
+        } else {
+            System.out.println("Not enough funds :(");
+        }
     }
     
     // MODIFIES: this
@@ -436,6 +593,15 @@ public class JamGame {
         System.out.println("Jam Simulator                Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Thank you for playing!");
+        isRunning = false;
+    }
+
+    // EFFECTS: displays the game over screen
+    public void gameOver() {
+        System.out.println("GAME OVER                     Day " + days + ", Week " + weeks);
+        System.out.println("===========================================");
+        System.out.println("Thank you for playing!");
+        isRunning = false;
     }
 
     // EFFECTS: displays the user's current inventory of jam, fruit, and money
