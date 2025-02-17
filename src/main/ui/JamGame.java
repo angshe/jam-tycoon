@@ -485,7 +485,23 @@ public class JamGame {
     // MODIFIES: this
     // EFFECTS: subtracts the money spent from buying seeds
     public void spendMoney(int input) throws InputMismatchException{
-        //stub
+        if (input == 0) {
+            store();
+        } else if (input == 1 && money >= 2) {
+            crops.add(strawberry);
+            money -= 2;
+        } else if (input == 2 && money >= 1) {
+            crops.add(blueberry);
+            money -= 1;
+        } else if (input == 3 && money >= 1.2) {
+            crops.add(grape);
+            money -= 1.2;
+        } else if (input == 4 && money >= 4.5) {
+            crops.add(peach);
+            money -= 4.5;
+        } else {
+            System.out.println("You don't have enough funds!");
+        }
     }
 
     // EFFECTS: check the most popular jam flavour right now
