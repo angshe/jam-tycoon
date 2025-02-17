@@ -134,7 +134,18 @@ public class JamGame {
         } else if (input == 0) {
             clear();
         }
+    }
 
+    // MODIFIES: this
+    // EFFECTS: lets the user take jam from their inventory and store it in the cellar
+    public void storeJam() {
+        //stub
+    }
+
+    // MODIFIES: this
+    // EFFECTS: lets the user take jam from the cellar and store it in their inventory
+    public void retreiveJam() {
+        //stub
     }
 
     // MODIFIES: this
@@ -161,6 +172,12 @@ public class JamGame {
     }
 
     // MODIFIES: this
+    // EFFECTS: make Jam and store it in your cellar, inventory, or sell it
+    public void makeJam() {
+        //stub
+    }
+
+    // MODIFIES: this
     // EFFECTS: plant and harvest crops
     public void greenhouse() {
         int cropsNeedWatering = getCropsNeedWatering();
@@ -184,6 +201,23 @@ public class JamGame {
         } else if (input == 0) {
             clear();
         }
+    }
+
+    // EFFECTS: returns the amount of crops that are planted and need to be watered
+    public int getCropsNeedWatering() {
+       return -1; //stub
+    }
+
+    // MODIFIES: this
+    // EFFECTS: water growing crops and harvest any fully grown crops
+    public void tendCrops() {
+        //stub
+    }
+
+    // MODIFIES: this
+    // EFFECTS: choose seeds from your inventory to plant
+    public void plantCrops() {
+        //stub
     }
 
     // MODIFIES: this
@@ -214,6 +248,23 @@ public class JamGame {
     }
 
     // MODIFIES: this
+    // EFFECTS: select a Jam from your inventory and sell it
+    public void sellJam() {
+        //stub
+    }
+
+    // MODIFIES: this
+    // EFFECTS: select a seed to buy if you have enough money
+    public void buySeeds() {
+        //stub
+    }
+
+    // EFFECTS: check the most popular and least popular jam flavours right now
+    public void checkPromo() {
+        //stub
+    }
+
+    // MODIFIES: this
     // EFFECTS: pass the day
     public void bedroom() {
         System.out.println("Bedroom                      Day " + days + ", Week " + weeks);
@@ -235,6 +286,18 @@ public class JamGame {
             clear();
         }
     }
+
+    // MODIFIES: this
+    // EFFECTS: ends the current day and goes onto the next
+    public void sleep() {
+        //stub
+    }
+
+    // MODIFIES: this
+    // EFFECTS: check and pay your weekly bills
+    public void checkBills() {
+        //stub
+    }
     
     // MODIFIES: this
     // EFFECTS: ends the program
@@ -242,6 +305,11 @@ public class JamGame {
         System.out.println("Jam Simulator                Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Thank you for playing!");
+    }
+
+    // EFFECTS: displays the user's current inventory of jam, fruit, and money
+    public void inventory() {
+        //stub
     }
 
     // EFFECTS: clears the screen each time the user changes menus
