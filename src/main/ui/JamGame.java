@@ -270,14 +270,24 @@ public class JamGame {
             } else if (flavours.size() == 3) {
                 jam = new Jam(flavours.get(0), flavours.get(1), flavours.get(2));
             }
-            storeJamChoice();
+            storeJamChoice(jam);
         }    
     }
 
     // MODIFIES: this
     // EFFECTS: choose where to store jam after it's been made
-    public void storeJamChoice() {
-        //stub
+    public void storeJamChoice(Jam jam) throws InputMismatchException {
+        System.out.println("Where would you like to store your jam?");
+        System.out.println("1. Store in cellar");
+        System.out.println("2. Store in inventory");
+
+        int input = scanner.nextInt();
+
+        if (input == 1) {
+            cellarStorage.add(jam);
+        } else if (input == 2) {
+            jamInventory.add(jam);
+        }
     }
 
     // MODIFIES: this
