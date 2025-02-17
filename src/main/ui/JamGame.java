@@ -323,7 +323,10 @@ public class JamGame {
 
     // EFFECTS: view the recipes stored
     public void viewRecipes() {
-        //stub
+        int counter = 1;
+        for (Jam current : recipes) {
+            System.out.println(counter + ". " + current.getFlavours() + "jam | Price: " + current.getPrice());
+        }
     }
 
     // MODIFIES: this
