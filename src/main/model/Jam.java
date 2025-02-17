@@ -12,7 +12,7 @@ public class Jam {
     private double promotion;
 
     // EFFECTS: constructor for one fruit added and the sugar level
-    public Jam(Fruit fruit1, int sugar) {
+    public Jam(Fruit fruit1) {
         flavours = new ArrayList<>();
         flavours.add(fruit1);
         price = fruit1.getValue()*2;
@@ -23,7 +23,7 @@ public class Jam {
 
     // REQUIRES: !fruit1.equals(fruit2) 
     // EFFECTS: constructor for two different fruits added and the sugar level
-    public Jam(Fruit fruit1, Fruit fruit2, int sugar) {
+    public Jam(Fruit fruit1, Fruit fruit2) {
         flavours = new ArrayList<>();
         flavours.add(fruit1);
         flavours.add(fruit2);
@@ -35,7 +35,7 @@ public class Jam {
 
     // REQUIRES: !fruit1.equals(fruit2), !fruit1.equals(fruit3), !fruit2.equals(fruit3)
     // EFFECTS: constructor for three different fruits added and the sugar level
-    public Jam(Fruit fruit1, Fruit fruit2, Fruit fruit3, int sugar) {
+    public Jam(Fruit fruit1, Fruit fruit2, Fruit fruit3) {
         flavours = new ArrayList<>();
         flavours.add(fruit1);
         flavours.add(fruit2);
