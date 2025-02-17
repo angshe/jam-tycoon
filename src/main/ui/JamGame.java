@@ -18,6 +18,7 @@ public class JamGame {
     private ArrayList<Jam> cellarStorage;
     private ArrayList<Jam> jamInventory;
     private ArrayList<Fruit> fruitInventory;
+    private ArrayList<Fruit> crops;
     private ArrayList<Jam> recipes;
 
     private double money;
@@ -294,12 +295,13 @@ public class JamGame {
     // EFFECTS: plant and harvest crops
     public void greenhouse() throws InputMismatchException {
         int cropsNeedWatering = getCropsNeedWatering();
+        int cropsHarvestable = getCropsHarvestable();
 
         System.out.println("Greenhouse                   Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Please select what you would like to do.");
         System.out.println("1. Tend to crops: " + cropsNeedWatering + " crops need watering");
-        System.out.println("2. Harvest plants");
+        System.out.println("2. Harvest plants" + cropsHarvestable + " crops can be harvested");
         System.out.println("0. Return to main menu");
         
         int input = scanner.nextInt();
@@ -317,7 +319,13 @@ public class JamGame {
 
     // EFFECTS: returns the amount of crops that are planted and need to be watered
     public int getCropsNeedWatering() throws InputMismatchException {
-        return -1; //stub
+        int counter = 0;
+        for (Fruit current : crops) {
+            if (!current.getWateredStatus() && current.getGrowingStatus()) {
+                counter++;
+            }
+        }
+        return counter;
     }
 
     // MODIFIES: this
