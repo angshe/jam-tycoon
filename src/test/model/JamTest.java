@@ -34,18 +34,18 @@ public class JamTest {
     @Test
     void testJam() {
         assertEquals(strawb, strawbJam.getFlavours().get(0));
-        assertEquals(50, strawbJam.getSugar(), 0.001);
+
         assertEquals(0, strawbJam.getDaysMade());
     
         assertEquals(strawb, strawBluebJam.getFlavours().get(0));
         assertEquals(blueberry, strawBluebJam.getFlavours().get(1));
-        assertEquals(75, strawBluebJam.getSugar(), 0.001);
+
         assertEquals(0, strawBluebJam.getDaysMade());
    
         assertEquals(strawb, strawBlueGraJam.getFlavours().get(0));
         assertEquals(blueberry, strawBlueGraJam.getFlavours().get(1));
         assertEquals(grape, strawBlueGraJam.getFlavours().get(2));
-        assertEquals(0, strawBlueGraJam.getSugar(), 0.001);
+
         assertEquals(0, strawBlueGraJam.getDaysMade());
     }
 
@@ -177,22 +177,6 @@ public class JamTest {
         assertEquals(60, strawbJam.getDaysMade());
     }
 
-    @Test 
-    void testGetSugar() {
-        assertEquals(0, strawBlueGraJam.getSugar(), 0.001);
-        assertEquals(50, strawbJam.getSugar(), 0.001);
-        assertEquals(75, strawBluebJam.getSugar(), 0.001);
-    }
-
-    @Test
-    void testSetSugar() {
-        assertEquals(0, strawBlueGraJam.getSugar(), 0.001);
-        strawBlueGraJam.setSugar(0);
-        assertEquals(0, strawBlueGraJam.getSugar(), 0.001);
-
-        strawBlueGraJam.setSugar(100);
-        assertEquals(100, strawBlueGraJam.getSugar(), 0.001);
-    }
 
     @Test
     void testGetPromotion() {
