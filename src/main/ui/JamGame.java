@@ -318,7 +318,7 @@ public class JamGame {
     }
 
     // EFFECTS: returns the amount of crops that are planted and need to be watered
-    public int getCropsNeedWatering() throws InputMismatchException {
+    public int getCropsNeedWatering() {
         int counter = 0;
         for (Fruit current : crops) {
             if (!current.getWateredStatus() && current.getGrowingStatus()) {
@@ -326,6 +326,11 @@ public class JamGame {
             }
         }
         return counter;
+    }
+
+    // EFFECTS: returns the number of crops that are planted and can be harvested
+    public int getCropsHarvestable() {
+        return 0; //stub 
     }
 
     // MODIFIES: this
