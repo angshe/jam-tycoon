@@ -215,7 +215,8 @@ public class JamGame {
         System.out.println("===========================================");
         System.out.println("Please select what you would like to do.");
         System.out.println("1. Make jam!");
-        System.out.println("2. Check inventory");
+        System.out.println("2. View recipes");
+        System.out.println("3. Check inventory");
         System.out.println("0. Return to main menu");
         
         int input = scanner.nextInt();
@@ -224,6 +225,9 @@ public class JamGame {
             clear();
             makeJam(new ArrayList<>());
         } else if (input == 2) {
+            clear();
+            viewRecipes();
+        }else if (input == 3) {
             clear();
             inventory();
         } else if (input == 0) {
@@ -315,6 +319,11 @@ public class JamGame {
         } else if (input == 2) {
             kitchen();
         }
+    }
+
+    // EFFECTS: view the recipes stored
+    public void viewRecipes() {
+        //stub
     }
 
     // MODIFIES: this
