@@ -15,7 +15,6 @@ public class Jam {
     public Jam(Fruit fruit1, int sugar) {
         flavours = new ArrayList<>();
         flavours.add(fruit1);
-        this.sugar = sugar;
         price = fruit1.getValue()*2;
         defaultPrice = price;
         daysMade = 0;
@@ -28,7 +27,6 @@ public class Jam {
         flavours = new ArrayList<>();
         flavours.add(fruit1);
         flavours.add(fruit2);
-        this.sugar = sugar;
         price = (fruit1.getValue()*2 + fruit2.getValue()*1.5)*.8;
         defaultPrice = price;
         daysMade = 0;
@@ -42,7 +40,6 @@ public class Jam {
         flavours.add(fruit1);
         flavours.add(fruit2);
         flavours.add(fruit3);
-        this.sugar = sugar;
         price = (fruit1.getValue()*2 + fruit2.getValue()*1.5 + fruit3.getValue())*.5;
         defaultPrice = price;
         daysMade = 0;
@@ -114,18 +111,6 @@ public class Jam {
     // EFFECTS: sets the number of days this jam has been in storage
     public void setDaysMade(int daysMade) {
         this.daysMade = daysMade;
-    }
-
-    // EFFECTS: returns the percent of sugar added to this jam
-    public double getSugar() {
-        return sugar; //stub
-    }
-
-    // REQUIRES: sugar >= 0
-    // MODIFIES: this
-    // EFFECTS: sets the percent of sugar added to this jam
-    public void setSugar(int sugar) {
-        this.sugar = sugar;
     }
 
     // MODIFIES: this
