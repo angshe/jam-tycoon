@@ -4,7 +4,6 @@ import model.Fruit;
 import model.Jam;
 
 import java.util.Scanner;
-import java.io.InputMismatchException;
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 
@@ -26,7 +25,7 @@ public class JamGame {
     private double totalMoney;
 
     // EFFECTS: creates the JamGame object in the console + introduction
-    public JamGame() throws InputMismatchException{
+    public JamGame() throws InputMismatchException {
         init();
 
         System.out.println("Welcome to Jam Simulator!     Day " + days + ", Week " + weeks);
@@ -44,7 +43,7 @@ public class JamGame {
         System.out.flush();
 
         try {
-            while(isRunning) {
+            while (isRunning) {
                 handleMenu();
             }
         } catch (InputMismatchException e) {
@@ -89,7 +88,7 @@ public class JamGame {
     }
 
     // EFFECTS: handles the user inputs in the main menu
-    public void handleMenu() throws InputMismatchException{
+    public void handleMenu() throws InputMismatchException {
         menu();
 
         int input = scanner.nextInt();
@@ -144,7 +143,7 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: lets the user take jam from their inventory and store it in the cellar
-    public void storeJam() throws InputMismatchException{
+    public void storeJam() throws InputMismatchException {
         System.out.println("Jam Cellar                   Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Please select the jam you'd like to store.");
@@ -160,7 +159,7 @@ public class JamGame {
 
         int input = scanner.nextInt();
 
-        cellarStorage.add(jamInventory.get(input -1));
+        cellarStorage.add(jamInventory.get(input - 1));
         jamInventory.remove(jamInventory.get(input - 1));
 
         System.out.println("Jam has been stored!");
@@ -172,7 +171,7 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: lets the user take jam from the cellar and store it in their inventory
-    public void retreiveJam() throws InputMismatchException{
+    public void retreiveJam() throws InputMismatchException {
         System.out.println("Jam Cellar                   Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Please select the jam you'd like to retreive.");
@@ -200,7 +199,7 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: make jam and store the recipe
-    public void kitchen() throws InputMismatchException{
+    public void kitchen() throws InputMismatchException {
         System.out.println("Kitchen                      Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Please select what you would like to do.");
@@ -223,7 +222,7 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: make Jam and store it in your cellar, inventory, or sell it
-    public void makeJam(ArrayList<Fruit> flavours) throws InputMismatchException{
+    public void makeJam(ArrayList<Fruit> flavours) throws InputMismatchException {
         Jam jam = new Jam(null);
 
         System.out.println("Kitchen                      Day " + days + ", Week " + weeks);
@@ -244,50 +243,19 @@ public class JamGame {
             kitchen();
         }
 
-        Fruit fruit1 = fruitInventory.get(input - 1);
-        fruit1.setQuantity(fruit1.getQuantity() - 1);
-        flavours.add(fruit1);
-
-        if (fruit1.getQuantity() == 0) {
-            fruitInventory.remove(fruit1);
-        }
-
-        System.out.println("Would you like to select another flavour? You can have up to 3.");
-        System.out.println("Press 1 to add another flavour.");
-        System.out.println("Press 2 to finish making the jam.");
-
-        input = scanner.nextInt();
-
-        if (input == 1 && flavours.size() < 4) {
-            makeJam(flavours);
-        } else {
-            if (flavours.size() == 1) {
-                jam = new Jam(flavours.get(0));
-            } else if (flavours.size() == 2) {
-                jam = new Jam(flavours.get(0), flavours.get(1));
-            } else if (flavours.size() == 3) {
-                jam = new Jam(flavours.get(0), flavours.get(1), flavours.get(2));
-            }
-
-            System.out.println("Where would you like to store your jam?");
-            System.out.println("1. Store in cellar");
-            System.out.println("2. Store in inventory");
-
-            input = scanner.nextInt();
-
-            if (input == 1) {
-                cellarStorage.add(jam);
-            } else if (input == 2) {
-                jamInventory.add(jam);
-            }
-            
-        }
+        addFlavour(input, flavours);
 
     }
 
     // MODIFIES: this
+    // EFFECTS: adds a flavour to the jam
+    public void addFlavour(int input, ArrayList<Fruit> flavours) throws InputMismatchException {
+        //stub
+    }
+
+    // MODIFIES: this
     // EFFECTS: plant and harvest crops
-    public void greenhouse() throws InputMismatchException{
+    public void greenhouse() throws InputMismatchException {
         int cropsNeedWatering = getCropsNeedWatering();
         int plots = 0;
 
