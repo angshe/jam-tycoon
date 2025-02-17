@@ -246,6 +246,7 @@ public class JamGame {
 
     // EFFECTS: clears the screen each time the user changes menus
     public void clear() {
-        //stub
+        System.out.println("\033[2J");
+        System.out.flush();
     }
 }
