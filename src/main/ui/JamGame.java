@@ -330,7 +330,13 @@ public class JamGame {
 
     // EFFECTS: returns the number of crops that are planted and can be harvested
     public int getCropsHarvestable() {
-        return 0; //stub 
+        int counter = 0;
+        for (Fruit current : crops) {
+            if (!current.getGrowingStatus()) {
+                counter++;
+            }
+        }
+        return counter;
     }
 
     // MODIFIES: this
