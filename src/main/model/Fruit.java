@@ -10,6 +10,7 @@ public class Fruit {
     private double value;
     private int growTime; // how many days it takes to finish growing
     private int daysGrown; // # of days it has been planted
+    private int quantity;
 
     // EFFECTS: fruit constructor
     public Fruit(String name) {
@@ -100,5 +101,10 @@ public class Fruit {
     // EFFECTS: sets the days it has been planted
     public void setDaysGrown(int daysGrown) {
         this.daysGrown = daysGrown;
+    }
+
+    // EFFECTS: returns the amount of this fruit the user owns
+    public int getQuantity() {
+        return quantity; //stub
     }
 }

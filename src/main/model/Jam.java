@@ -8,8 +8,7 @@ public class Jam {
     private ArrayList<Fruit> flavours;
     private double price;
     private double defaultPrice;
-    private int daysMade;
-    private int sugar;    
+    private int daysMade; 
     private double promotion;
 
     // EFFECTS: constructor for one fruit added and the sugar level
@@ -145,9 +144,6 @@ public class Jam {
         }
     }
 
-    // EFFECTS: returns the amount of this fruit the user owns
-    public int getQuantity() {
-        return 0; //stub
-    }
+
 
 }
