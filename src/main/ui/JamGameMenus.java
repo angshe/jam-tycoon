@@ -7,7 +7,7 @@ import java.util.Scanner;
 import java.util.ArrayList;
 
 // a game where you make and sell jam
-public class JamGame {
+public class JamGameMenus {
     private int days;
     private int weeks;
 
@@ -24,7 +24,7 @@ public class JamGame {
     private double totalMoney;
 
     // EFFECTS: creates the JamGame object in the console + introduction
-    public JamGame() {
+    public JamGameMenus() {
         init();
 
         System.out.println("Welcome to Jam Simulator!     Day " + days + ", Week " + weeks);
