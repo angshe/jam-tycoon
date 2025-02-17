@@ -145,4 +145,9 @@ public class Jam {
         }
     }
 
+    // EFFECTS: returns the amount of this fruit the user owns
+    public int getQuantity() {
+        return 0; //stub
+    }
+
 }
