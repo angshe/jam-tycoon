@@ -25,7 +25,7 @@ public class JamGame {
 
     // EFFECTS: creates the JamGame object in the console + introduction
     public JamGame() {
-        Init();
+        init();
 
         System.out.println("Welcome to Jam Simulator!     Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
@@ -42,15 +42,15 @@ public class JamGame {
         System.out.flush();
 
         while(isRunning) {
-            HandleMenu();
+            handleMenu();
         }
 
-        Quit();
+        quit();
     }
 
     // MODIFIES: this
     // EFFECTS: initializes the application
-    public void Init() {
+    public void init() {
         scanner = new Scanner(System.in);
 
         days = 1;
@@ -69,7 +69,7 @@ public class JamGame {
     }
 
     // EFFECTS: displays the main menu's commands
-    public void Menu() {
+    public void menu() {
         System.out.println("Jam Simulator                Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Please select where you would like to go.");
@@ -83,26 +83,26 @@ public class JamGame {
     }
 
     // EFFECTS: handles the user inputs in the main menu
-    public void HandleMenu() {
-        Menu();
+    public void handleMenu() {
+        menu();
 
         int input = scanner.nextInt();
         
         if (input == 1) {
             clear();
-            Cellar();
+            cellar();
         } else if (input == 2) {
             clear();
-            Kitchen();
+            kitchen();
         } else if (input == 3) {
             clear();
-            Greenhouse();
+            greenhouse();
         } else if (input == 4) {
             clear();
-            Store();
+            store();
         } else if (input == 5) {
             clear();
-            Bedroom();
+            bedroom();
         } else if (input == 0) {
             clear();
             isRunning = false;
@@ -111,7 +111,7 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: retreive or store jam
-    public void Cellar() {
+    public void cellar() {
         System.out.println("Jam Cellar                   Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Please select what you would like to do.");
@@ -139,7 +139,7 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: make jam and store the recipe
-    public void Kitchen() {
+    public void kitchen() {
         System.out.println("Kitchen                      Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Please select what you would like to do.");
@@ -162,7 +162,7 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: plant and harvest crops
-    public void Greenhouse() {
+    public void greenhouse() {
         int cropsNeedWatering = getCropsNeedWatering();
         int plots = 0;
 
@@ -188,7 +188,7 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: sell jam or buy crops
-    public void Store() {
+    public void store() {
         System.out.println("Store                        Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Please select what you would like to do.");
@@ -215,7 +215,7 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: pass the day
-    public void Bedroom() {
+    public void bedroom() {
         System.out.println("Bedroom                      Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Please select what you would like to do.");
@@ -238,9 +238,14 @@ public class JamGame {
     
     // MODIFIES: this
     // EFFECTS: ends the program
-    public void Quit() {
+    public void quit() {
         System.out.println("Jam Simulator                Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Thank you for playing!");
+    }
+
+    // EFFECTS: clears the screen each time the user changes menus
+    public void clear() {
+        //stub
     }
 }
