@@ -6,7 +6,7 @@ import model.Jam;
 import java.util.Scanner;
 import java.util.ArrayList;
 
-// a game where you make and sell jam
+// displays for a game where you make and sell jam
 public class JamGameMenus {
     private int days;
     private int weeks;
