@@ -17,8 +17,8 @@ public class Fruit {
         this.name = name;
         growingStatus = true;
         wateredStatus = false;
-        daysGrown = 0;
-        quantity = 0;
+        daysGrown = 1;
+        quantity = 1;
 
         // add try catch
         if (name.equals("Strawberry")) {
