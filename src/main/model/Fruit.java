@@ -107,4 +107,10 @@ public class Fruit {
     public int getQuantity() {
         return quantity; //stub
     }
+
+    // MODIFIES: this
+    // EFFECTS: sets the quantity of this fruit
+    public void setQuantity(int quantity) {
+        //stub
+    }
 }

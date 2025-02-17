@@ -26,9 +26,9 @@ public class JamTest {
         blueberry = new Fruit("Blueberry");
         grape = new Fruit("Grape");
 
-        strawbJam = new Jam(strawb, 50);
-        strawBluebJam = new Jam(strawb, blueberry, 75);
-        strawBlueGraJam = new Jam(strawb, blueberry, grape, 0);
+        strawbJam = new Jam(strawb);
+        strawBluebJam = new Jam(strawb, blueberry);
+        strawBlueGraJam = new Jam(strawb, blueberry, grape);
     }
 
     @Test
@@ -206,4 +206,6 @@ public class JamTest {
         assertEquals(4, strawbJam.getPrice(), 0.001);
         assertEquals(1, strawbJam.getPromotion(), 0.001);
     }
+
 }
+
