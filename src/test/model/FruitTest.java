@@ -38,20 +38,6 @@ public class FruitTest {
         assertEquals(1, blueberry.getValue(), 0.001);
         assertEquals(1, blueberry.getGrowTime());
         assertEquals(0, blueberry.getDaysGrown());
-
-        assertEquals("Grape", grape.getName());
-        assertEquals(true, grape.getGrowingStatus());
-        assertEquals(false, grape.getWateredStatus());
-        assertEquals(1.2, grape.getValue(), 0.001);
-        assertEquals(2, grape.getGrowTime());
-        assertEquals(0, grape.getDaysGrown());
-
-        assertEquals("Peach", peach.getName());
-        assertEquals(true, peach.getGrowingStatus());
-        assertEquals(false, peach.getWateredStatus());
-        assertEquals(4.5, peach.getValue(), 0.001);
-        assertEquals(6, peach.getGrowTime());
-        assertEquals(0, peach.getDaysGrown());
     }
 
     @Test

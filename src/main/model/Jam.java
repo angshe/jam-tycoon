@@ -15,7 +15,7 @@ public class Jam {
     public Jam(Fruit fruit1) {
         flavours = new ArrayList<>();
         flavours.add(fruit1);
-        price = fruit1.getValue()*2;
+        price = fruit1.getValue() * 2;
         defaultPrice = price;
         daysMade = 0;
         promotion = 1;
@@ -27,7 +27,7 @@ public class Jam {
         flavours = new ArrayList<>();
         flavours.add(fruit1);
         flavours.add(fruit2);
-        price = (fruit1.getValue()*2 + fruit2.getValue()*1.5)*.8;
+        price = (fruit1.getValue() * 2 + fruit2.getValue() * 1.5) * .8;
         defaultPrice = price;
         daysMade = 0;
         promotion = 1;
@@ -40,7 +40,7 @@ public class Jam {
         flavours.add(fruit1);
         flavours.add(fruit2);
         flavours.add(fruit3);
-        price = (fruit1.getValue()*2 + fruit2.getValue()*1.5 + fruit3.getValue())*.5;
+        price = (fruit1.getValue() * 2 + fruit2.getValue() * 1.5 + fruit3.getValue()) * .5;
         defaultPrice = price;
         daysMade = 0;
         promotion = 1;
@@ -81,7 +81,7 @@ public class Jam {
 
     // EFFECTS: returns the daily price of this jam on the current day
     public double getPrice() {
-        double daysMadePrice = price * (1 - 0.1*(daysMade/7));
+        double daysMadePrice = price * (1 - 0.1 * (daysMade / 7));
 
         if (getPromotion() != 1) {
             price = Math.floor(daysMadePrice * 100) / 100;
@@ -129,7 +129,7 @@ public class Jam {
         }
     }
 
-    
+
 
 
 

@@ -116,7 +116,7 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: retreive or store jam
-    public void cellar() throws InputMismatchException{
+    public void cellar() throws InputMismatchException {
         System.out.println("Jam Cellar                   Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Please select what you would like to do.");
@@ -294,7 +294,6 @@ public class JamGame {
     // EFFECTS: plant and harvest crops
     public void greenhouse() throws InputMismatchException {
         int cropsNeedWatering = getCropsNeedWatering();
-        int plots = 0;
 
         System.out.println("Greenhouse                   Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
@@ -317,25 +316,25 @@ public class JamGame {
     }
 
     // EFFECTS: returns the amount of crops that are planted and need to be watered
-    public int getCropsNeedWatering() throws InputMismatchException{
-       return -1; //stub
+    public int getCropsNeedWatering() throws InputMismatchException {
+        return -1; //stub
     }
 
     // MODIFIES: this
     // EFFECTS: water growing crops and harvest any fully grown crops
-    public void tendCrops() throws InputMismatchException{
+    public void tendCrops() throws InputMismatchException {
         //stub
     }
 
     // MODIFIES: this
     // EFFECTS: choose plants to harvest
-    public void harvest() throws InputMismatchException{
+    public void harvest() throws InputMismatchException {
         //stub
     }
 
     // MODIFIES: this
     // EFFECTS: sell jam or buy crops
-    public void store() throws InputMismatchException{
+    public void store() throws InputMismatchException {
         System.out.println("Store                        Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Please select what you would like to do.");
@@ -362,24 +361,24 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: select a Jam from your inventory and sell it
-    public void sellJam() throws InputMismatchException{
+    public void sellJam() throws InputMismatchException {
         //stub
     }
 
     // MODIFIES: this
     // EFFECTS: select a seed to buy if you have enough money
-    public void buySeeds() throws InputMismatchException{
+    public void buySeeds() throws InputMismatchException {
         //stub
     }
 
     // EFFECTS: check the most popular and least popular jam flavours right now
-    public void checkPromo() throws InputMismatchException{
+    public void checkPromo() throws InputMismatchException {
         //stub
     }
 
     // MODIFIES: this
     // EFFECTS: pass the day
-    public void bedroom() throws InputMismatchException{
+    public void bedroom() throws InputMismatchException {
         System.out.println("Bedroom                      Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Please select what you would like to do.");
@@ -402,13 +401,13 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: ends the current day and goes onto the next
-    public void sleep() throws InputMismatchException{
+    public void sleep() throws InputMismatchException {
         //stub
     }
 
     // MODIFIES: this
     // EFFECTS: check and pay your weekly bills
-    public void checkBills() throws InputMismatchException{
+    public void checkBills() throws InputMismatchException {
         //stub
     }
     
@@ -421,7 +420,7 @@ public class JamGame {
     }
 
     // EFFECTS: displays the user's current inventory of jam, fruit, and money
-    public void inventory() throws InputMismatchException{
+    public void inventory() throws InputMismatchException {
         System.out.println("1. See all of the jam in you inventory.");
         System.out.println("2. See all of the crops in your inventory.");
         System.out.println("0. Return to main menu.");
@@ -441,7 +440,7 @@ public class JamGame {
                 System.out.println(counter + ". " + current.getName() + " Quantity: " + current.getQuantity());
                 counter++;
             }
-        } else {}
+        }
     }
 
     // EFFECTS: clears the screen each time the user changes menus
