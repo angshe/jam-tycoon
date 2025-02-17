@@ -299,6 +299,14 @@ public class JamGame {
         } else if (input == 2) {
             jamInventory.add(jam);
         }
+
+        recipes(jam);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: stores the current jam into the recipe book
+    public void recipes(Jam jam) throws InputMismatchException {
+        // stub
     }
 
     // MODIFIES: this
