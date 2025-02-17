@@ -4,7 +4,7 @@ import model.Fruit;
 import model.Jam;
 
 import java.util.Scanner;
-import java.io.IOException;
+import java.io.InputMismatchException;
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 
@@ -224,7 +224,7 @@ public class JamGame {
     // MODIFIES: this
     // EFFECTS: make Jam and store it in your cellar, inventory, or sell it
     public void makeJam(ArrayList<Fruit> flavours) throws InputMismatchException{
-        Jam jam;
+        Jam jam = new Jam(null);
 
         System.out.println("Kitchen                      Day " + days + ", Week " + weeks);
         System.out.println("===========================================");

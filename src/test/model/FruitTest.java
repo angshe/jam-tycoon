@@ -157,4 +157,16 @@ public class FruitTest {
         peach.setDaysGrown(1);
         assertEquals(1, peach.getDaysGrown());
     }
+
+    @Test
+    void testGetQuantity() {
+        assertEquals(0, peach.getQuantity());
+    }
+
+    @Test
+    void testSetQuantity() {
+        assertEquals(0, peach.getQuantity());
+        peach.setQuantity(1);
+        assertEquals(1, peach.getQuantity());
+    }
 }
