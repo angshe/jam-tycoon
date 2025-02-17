@@ -270,7 +270,6 @@ public class JamGame {
     // MODIFIES: this
     // EFFECTS: adds a flavour to the jam
     public void addFlavour(int input, ArrayList<Fruit> flavours) throws InputMismatchException {
-        Jam jam = new Jam(null);
         Fruit fruit1 = fruitInventory.get(input - 1);
         fruit1.setQuantity(fruit1.getQuantity() - 1);
         flavours.add(fruit1);
@@ -286,13 +285,15 @@ public class JamGame {
             makeJam(flavours);
         } else {
             if (flavours.size() == 1) {
-                jam = new Jam(flavours.get(0));
+                Jam jam = new Jam(flavours.get(0));
+                storeJamChoice(jam);
             } else if (flavours.size() == 2) {
-                jam = new Jam(flavours.get(0), flavours.get(1));
+                Jam jam = new Jam(flavours.get(0), flavours.get(1));
+                storeJamChoice(jam);
             } else if (flavours.size() == 3) {
-                jam = new Jam(flavours.get(0), flavours.get(1), flavours.get(2));
+                Jam jam = new Jam(flavours.get(0), flavours.get(1), flavours.get(2));
+                storeJamChoice(jam);
             }
-            storeJamChoice(jam);
         }    
     }
 
@@ -478,19 +479,13 @@ public class JamGame {
 
         int input = scanner.nextInt();
 
-        if (input == 0) {
-            store();
-        } else if (input == 1 && money >= 2) {
-            crops.add(strawberry);
-        } else if (input == 2 && money >= 1) {
-            crops.add(blueberry);
-        } else if (input == 3 && money >= 1.2) {
-            crops.add(grape);
-        } else if (input == 4 && money >= 4.5) {
-            crops.add(peach);
-        } else {
-            System.out.println("You don't have enough funds!");
-        }
+       spendMoney(input);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: subtracts the money spent from buying seeds
+    public void spendMoney(int input) throws InputMismatchException{
+        //stub
     }
 
     // EFFECTS: check the most popular jam flavour right now
