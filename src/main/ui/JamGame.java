@@ -255,7 +255,7 @@ public class JamGame {
             counter++;
         }
 
-        System.out.println("0. Cancel");
+        System.out.println("0. Throw away jam");
 
         int input = scanner.nextInt();
 
@@ -595,7 +595,7 @@ public class JamGame {
         for (Fruit current : crops) {
             current.setWateredStatus(false);
             current.setDaysGrown(current.getDaysGrown() + 1);
-            if (current.getDaysGrown() == current.getGrowTime()) {
+            if (current.getDaysGrown() >= current.getGrowTime()) {
                 current.setGrowingStatus(false);
             }
         }
@@ -644,18 +644,20 @@ public class JamGame {
         int input = scanner.nextInt();
 
         int counter = 1;
-        if (input == 1) {
+        if (input == 1 && !jamInventory.isEmpty()) {
             counter = 1;
             for (Jam current : jamInventory) {
                 System.out.println(counter + ". " + current.getFlavours());
                 counter++;
             }
-        } else if (input == 2) {
+        } else if (input == 2 && !fruitInventory.isEmpty()) {
             counter = 1;
             for (Fruit current : fruitInventory) {
                 System.out.println(counter + ". " + current.getName() + " Quantity: " + current.getQuantity());
                 counter++;
             }
+        } else {
+            System.out.println("Empty");
         }
     }
 
