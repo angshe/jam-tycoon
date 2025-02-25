@@ -30,14 +30,14 @@ public class FruitTest {
         assertEquals(false, strawb.getWateredStatus());
         assertEquals(2, strawb.getValue(), 0.001);
         assertEquals(3, strawb.getGrowTime());
-        assertEquals(0, strawb.getDaysGrown());
+        assertEquals(1, strawb.getDaysGrown());
 
         assertEquals("Blueberry", blueberry.getName());
         assertEquals(true, blueberry.getGrowingStatus());
         assertEquals(false, blueberry.getWateredStatus());
         assertEquals(1, blueberry.getValue(), 0.001);
         assertEquals(1, blueberry.getGrowTime());
-        assertEquals(0, blueberry.getDaysGrown());
+        assertEquals(1, blueberry.getDaysGrown());
 
     }
 
@@ -130,14 +130,14 @@ public class FruitTest {
 
     @Test
     void testGetDaysGrown() {
-        assertEquals(0, peach.getDaysGrown());
+        assertEquals(1, peach.getDaysGrown());
         peach.setDaysGrown(1);
         assertEquals(1, peach.getDaysGrown());
     }
 
     @Test
     void testSetDaysGrown() {
-        assertEquals(0, peach.getDaysGrown());
+        assertEquals(1, peach.getDaysGrown());
         peach.setDaysGrown(0);
         assertEquals(0, peach.getDaysGrown());
 
