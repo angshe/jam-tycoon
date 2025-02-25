@@ -215,6 +215,75 @@ public class JamGame {
         cellar();
     }
 
+    
+    // EFFECTS: displays the user's current inventory of jam, fruit, and money
+    public void inventory() throws InputMismatchException {
+        System.out.println("1. See all of the jam in you inventory.");
+        System.out.println("2. See all of the crops in your inventory.");
+        System.out.println("0. Return to main menu.");
+
+        int input;
+        do {
+            input = scanner.nextInt();
+
+            if (input == 1) {
+                jamInventory();
+            } else if (input == 2) {
+                fruitInventory();
+            } else if (input != 0) {
+                System.out.println("Please input a proper value!");
+            } 
+        } while (input != 0);
+
+        cellar();
+    }
+
+    // EFFECTS: displays the user's current inventory of jam
+    public void jamInventory() throws InputMismatchException {
+        int counter = 1;
+        if (!jamInventory.isEmpty()) {
+            counter = 1;
+            for (Jam current : jamInventory) {
+                System.out.println(counter + ". " + getStringFlavours(current));
+                counter++;
+            }
+        } else {
+            System.out.println("Empty");
+        }
+        inventory();
+    }
+
+    // EFFECTS: displays the user's current inventory of fruit
+    public void fruitInventory() throws InputMismatchException {
+        System.out.println("1. Strawberries: " + fruitAmount("Strawberry"));
+        System.out.println("2. Blueberries: " + fruitAmount("Blueberry"));
+        System.out.println("3. Grapes: " + fruitAmount("Grape"));
+        System.out.println("4. Peaches: " + fruitAmount("Peach"));
+        inventory();
+    }
+
+    // EFFECTS: takes in the name of a fruit and returns the index of the named fruit in fruitInventory
+    public int fruitAmount(String name) {
+        Fruit fruit = new Fruit(name);
+        for (int x = 0; x < fruitInventory.size(); x++) {
+            if (fruitInventory.get(x).equals(fruit)) {
+                return fruitInventory.get(x).getQuantity();
+            }
+        }
+        return 0;
+    }
+
+    // EFFECTS: takes a jam and returns a string of all of its flavours.
+    public String getStringFlavours(Jam jam) {
+        String flavours = "";
+
+        for (int x = 0; x < jam.getFlavours().size(); x++) {
+            flavours = flavours + ", " + jam.getFlavours().get(x).getName();
+        }
+
+        return flavours;
+    }
+
     // MODIFIES: this
     // EFFECTS: make jam and store the recipe
     public void kitchen() throws InputMismatchException {
@@ -419,19 +488,15 @@ public class JamGame {
     }
 
     // MODIFIES: this
-    // EFFECTS: choose plants to harvest
+    // EFFECTS: harvest all plants that can be harvested
     public void harvest() throws InputMismatchException {
         for (Fruit current : crops) {
             if (!current.getGrowingStatus()) {
-                if (fruitInventory.contains(current)) {
-                    for (int x = 0; x < fruitInventory.size(); x++) {
-                        if (fruitInventory.get(x).equals(current)) {
-                            fruitInventory.get(x).setQuantity(fruitInventory.get(x).getQuantity() + 1);
-                            break;
-                        }
+                for (int x = 0; x < fruitInventory.size(); x++) {
+                    if (fruitInventory.get(x).equals(current)) {
+                        fruitInventory.get(x).setQuantity(fruitAmount(current.getName()) + 1);
+                        break;
                     }
-                } else {
-                    fruitInventory.add(current);
                 }
             }
         }
@@ -510,19 +575,19 @@ public class JamGame {
         if (input == 0) {
             store();
         } else if (input == 1 && money >= 2) {
-            crops.add(strawberry);
+            crops.add(new Fruit("Strawberry"));
             money -= 2;
         } else if (input == 2 && money >= 1) {
-            crops.add(blueberry);
+            crops.add(new Fruit("Blueberry"));
             money -= 1;
         } else if (input == 3 && money >= 1.2) {
-            crops.add(grape);
+            crops.add(new Fruit("Grape"));
             money -= 1.2;
         } else if (input == 4 && money >= 4.5) {
-            crops.add(peach);
+            crops.add(new Fruit("Peach"));
             money -= 4.5;
         } else {
-            System.out.println("You don't have enough funds!");
+            System.out.println("You don't have enough money!");
         }
     }
 
@@ -655,71 +720,6 @@ public class JamGame {
         System.out.println("===========================================");
         System.out.println("Thank you for playing!");
         isRunning = false;
-    }
-
-    // EFFECTS: displays the user's current inventory of jam, fruit, and money
-    public void inventory() throws InputMismatchException {
-        System.out.println("1. See all of the jam in you inventory.");
-        System.out.println("2. See all of the crops in your inventory.");
-        System.out.println("0. Return to main menu.");
-
-        int input = scanner.nextInt();
-
-        do {
-            if (input == 1) {
-                jamInventory();
-            } else if (input == 2) {
-                fruitInventory();
-            } else if (input != 0) {
-                System.out.println("Please input a proper value!");
-            } 
-        } while (input != 0);
-    }
-
-    // EFFECTS: displays the user's current inventory of jam
-    public void jamInventory() throws InputMismatchException {
-        int counter = 1;
-        if (!jamInventory.isEmpty()) {
-            counter = 1;
-            for (Jam current : jamInventory) {
-                System.out.println(counter + ". " + getStringFlavours(current));
-                counter++;
-            }
-        } else {
-            System.out.println("Empty");
-        }
-        inventory();
-    }
-
-    // EFFECTS: displays the user's current inventory of fruit
-    public void fruitInventory() throws InputMismatchException {
-        System.out.println("1. Strawberries: " + fruitAmount("Strawberry"));
-        System.out.println("2. Blueberries: " + fruitAmount("Blueberry"));
-        System.out.println("3. Grapes: " + fruitAmount("Grape"));
-        System.out.println("4. Peaches: " + fruitAmount("Peach"));
-        inventory();
-    }
-
-    // EFFECTS: takes in the name of a fruit and returns the index of the named fruit in fruitInventory
-    public int fruitAmount(String name) {
-        Fruit fruit = new Fruit(name);
-        for (int x = 0; x < fruitInventory.size(); x++) {
-            if (fruitInventory.get(x).equals(fruit)) {
-                return fruitInventory.get(x).getQuantity();
-            }
-        }
-        return 0;
-    }
-
-    // EFFECTS: takes a jam and returns a string of all of its flavours.
-    public String getStringFlavours(Jam jam) {
-        String flavours = "";
-
-        for (int x = 0; x < jam.getFlavours().size(); x++) {
-            flavours = flavours + ", " + jam.getFlavours().get(x).getName();
-        }
-
-        return flavours;
     }
 
     // EFFECTS: clears the screen each time the user changes menus
