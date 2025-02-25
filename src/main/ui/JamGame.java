@@ -713,7 +713,13 @@ public class JamGame {
 
     // EFFECTS: takes a jam and returns a string of all of its flavours.
     public String getStringFlavours(Jam jam) {
-        return ""; // stub
+        String flavours = "";
+
+        for (int x = 0; x < jam.getFlavours().size(); x++) {
+            flavours = flavours + ", " + jam.getFlavours().get(x).getName();
+        }
+
+        return flavours;
     }
 
     // EFFECTS: clears the screen each time the user changes menus
