@@ -78,9 +78,8 @@ public class JamGame {
         crops = new ArrayList<>();
 
         money = 5;
-        quota = 0;
+        quota = 7;
         totalMoney = 5; 
-        promoChecked = false;
 
         fruitInventory.add(new Fruit("Strawberry"));
         fruitInventory.add(new Fruit("Blueberry"));
@@ -505,29 +504,32 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: water growing crops and harvest any fully grown crops
-    public void tendCrops() throws InputMismatchException {
+    public void tendCrops() throws InputMismatchException, notOption {
         for (Fruit current : crops) {
             if (!current.getWateredStatus()) {
                 current.setWateredStatus(true);
             }
         }
         System.out.println("All crops were watered!");
+        greenhouse();
     }
 
     // MODIFIES: this
     // EFFECTS: harvest all plants that can be harvested
-    public void harvest() throws InputMismatchException {
+    public void harvest() throws InputMismatchException, notOption{
         for (Fruit current : crops) {
             if (!current.getGrowingStatus()) {
                 for (int x = 0; x < fruitInventory.size(); x++) {
                     if (fruitInventory.get(x).equals(current)) {
-                        fruitInventory.get(x).setQuantity(fruitAmount(current.getName()) + 1);
+                        fruitInventory.get(x).setQuantity(fruitInventory.get(x).getQuantity() + 1);
+                        crops.remove(current);
                         break;
                     }
                 }
             }
         }
         System.out.println("All crops were harvested!");
+        greenhouse();
     }
 
     // MODIFIES: this
@@ -627,24 +629,18 @@ public class JamGame {
 
     // EFFECTS: check the most popular jam flavour right now
     public void checkPromo(boolean promoChecked) throws InputMismatchException, notOption {
-        if (!promoChecked) {
-            promoChecked = true;
+        System.out.println( promoFruit.getName() + " jams are very popular today!");
+        System.out.println("These jams are worth " + promoRate + "x more!");
 
-            System.out.println("Jams with " + promoFruit.getName() + "are very popular today!");
-            System.out.println("These jams are worth " + promoRate + "x more!");
-
-            for (Jam current : jamInventory) {
-                if (current.getFlavours().contains(promoFruit)) {
-                    current.setPromotion(promoRate);
-                }
+        for (Jam current : jamInventory) {
+            if (current.getFlavours().contains(promoFruit)) {
+                current.setPromotion(promoRate);
             }
-            for (Jam current : cellarStorage) {
-                if (current.getFlavours().contains(promoFruit)) {
-                    current.setPromotion(promoRate);
-                }
+        }
+        for (Jam current : cellarStorage) {
+            if (current.getFlavours().contains(promoFruit)) {
+                current.setPromotion(promoRate);
             }
-        } else {
-            System.out.println("You have already applied today's promo: " + promoFruit.getName() + " x" + promoRate);
         }
         store();
     }
@@ -671,10 +667,7 @@ public class JamGame {
     }
 
     public double generatePromoRate() {
-        Random random = new Random();
-        double range = (2 - 1) + 1;
-        double value = (double)(Math.random() * range) + 1;
-
+        double value = new Random().nextDouble() + 1;
         return value;
     }
 
@@ -728,7 +721,7 @@ public class JamGame {
             current.setPromotion(1);
         }
         promoFruit = generateDailyPromo();
-        promoRate = generatePromoRate();
+        promoRate = Math.floor(generatePromoRate() * 100) / 100;
     }
 
     // MODIFIES: this
@@ -757,6 +750,7 @@ public class JamGame {
         System.out.println("GAME OVER                     Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Thank you for playing!");
+        System.out.println("You made a total of $" + totalMoney + ".");
         isRunning = false;
     }
 
