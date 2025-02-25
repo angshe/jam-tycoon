@@ -2,6 +2,7 @@ package ui;
 
 import model.Fruit;
 import model.Jam;
+import exceptions.*;
 
 import java.util.Scanner;
 
