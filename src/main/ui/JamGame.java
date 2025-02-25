@@ -171,7 +171,7 @@ public class JamGame {
 
         int counter = 1;
         for (Jam current : jamInventory) {
-            System.out.println(counter + ". " + current.getFlavours());
+            System.out.println(counter + ". " + getStringFlavours(current));
             counter++;
         }
         
@@ -202,7 +202,7 @@ public class JamGame {
 
         int counter = 1;
         for (Jam current : cellarStorage) {
-            System.out.println(counter + ". " + current.getFlavours());
+            System.out.println(counter + ". " + getStringFlavours(current));
             counter++;
         }
 
@@ -570,7 +570,7 @@ public class JamGame {
 
         int counter = 1;
         for (Jam current : jamInventory) {
-            System.out.println(counter + ". " + current.getFlavours());
+            System.out.println(counter + ". " + getStringFlavours(current));
             counter++;
         }
         System.out.println("0. Cancel");
