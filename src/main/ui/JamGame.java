@@ -80,6 +80,7 @@ public class JamGame {
         money = 5;
         quota = 7;
         totalMoney = 5; 
+        sold = new ArrayList<>();
 
         fruitInventory.add(new Fruit("Strawberry"));
         fruitInventory.add(new Fruit("Blueberry"));
@@ -342,7 +343,7 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: adds a flavour to the jam and returns the list of flavours (up to 3) after recursion
-    public ArrayList<Fruit> addFlavour(ArrayList<Fruit> flavours) throws InputMismatchException, notOption {
+    public ArrayList<Fruit> addFlavour(ArrayList<Fruit> flavours) throws InputMismatchException {
         int input = -1;
         do {
             if (flavours.size() < 3) {
@@ -364,7 +365,7 @@ public class JamGame {
                     System.out.println("You don't have enough fruit! Please select something else.");
                 }
             } else if (input != 0) {
-                throw new notOption();
+                System.out.println("Please choose one of the provided options."); // I'm not using notOption so the user does not lose the jam they're making
             }
         } while (input != 0 && flavours.size() < 3);
         
@@ -578,9 +579,10 @@ public class JamGame {
         int input = scanner.nextInt();
 
         if (input <= jamInventory.size() && input > 0) {
-            money = money + jamInventory.get(input - 1).getPrice();
-            sold.add(jamInventory.get(input - 1));
-            jamInventory.remove(jamInventory.get(input - 1));
+            Jam soldJam = jamInventory.get(input - 1);
+            money = money + soldJam.getPrice();
+            sold.add(soldJam);
+            jamInventory.remove(soldJam);
             System.out.println("Sold!");
         } else if (input != 0) {
             throw new notOption();
