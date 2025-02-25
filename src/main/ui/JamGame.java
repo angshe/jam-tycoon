@@ -656,6 +656,16 @@ public class JamGame {
         }
     }
 
+    // EFFECTS: displays the user's current inventory of jam
+    public void jamInventory() throws InputMismatchException {
+        //stub
+    }
+
+    // EFFECTS: displays the user's current inventory of fruit
+    public void fruitInventory() throws InputMismatchException {
+        //stub
+    }
+
     // EFFECTS: takes in the name of a fruit and returns the index of the named fruit in fruitInventory
     public int fruitAmount(String name) {
         Fruit fruit = new Fruit(name);
