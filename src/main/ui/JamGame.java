@@ -85,11 +85,10 @@ public class JamGame {
         totalMoney = 5; 
         promoChecked = false;
 
-        strawberry = new Fruit("Strawberry");
-        blueberry = new Fruit("Blueberry");
-        grape = new Fruit("Grape");
-        peach = new Fruit("Peach");
-
+        fruitInventory.add(new Fruit("Strawberry"));
+        fruitInventory.add(new Fruit("Blueberry"));
+        fruitInventory.add(new Fruit("Grape"));
+        fruitInventory.add(new Fruit("Peach"));
     }
 
     // EFFECTS: displays the main menu's commands
@@ -683,7 +682,7 @@ public class JamGame {
         if (!jamInventory.isEmpty()) {
             counter = 1;
             for (Jam current : jamInventory) {
-                System.out.println(counter + ". " + current.getStringFlavours());
+                System.out.println(counter + ". " + getStringFlavours(current));
                 counter++;
             }
         } else {
@@ -710,6 +709,11 @@ public class JamGame {
             }
         }
         return 0;
+    }
+
+    // EFFECTS: takes a jam and returns a string of all of its flavours.
+    public String getStringFlavours(Jam jam) {
+        return ""; // stub
     }
 
     // EFFECTS: clears the screen each time the user changes menus
