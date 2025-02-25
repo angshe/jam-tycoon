@@ -711,8 +711,10 @@ public class JamGame {
         weeks = weeks + days / 7;
         days = days % 7 + 1;
         for (Fruit current : crops) {
+            if (current.getWateredStatus()) {
+                current.setDaysGrown(current.getDaysGrown() + 1);
+            }
             current.setWateredStatus(false);
-            current.setDaysGrown(current.getDaysGrown() + 1);
             if (current.getDaysGrown() >= current.getGrowTime()) {
                 current.setGrowingStatus(false);
             }
