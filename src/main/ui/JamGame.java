@@ -321,41 +321,36 @@ public class JamGame {
     public void makeJam() throws InputMismatchException, IndexOutOfBoundsException, notOption {
         System.out.println("Kitchen                      Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
-        System.out.println("Select the fruits you would like to use.");
 
-        fruitInventory();
-
-        System.out.println("0. Cancel");
-
-        int input = scanner.nextInt();
-
-        if (input <= 4 && input >= 1) {
-            Jam jam;
-            ArrayList<Fruit> currentFlavours = addFlavour(input, new ArrayList<>());
-            if (currentFlavours.size() == 1) {
-                jam = new Jam(currentFlavours.get(0));
-            } else if (currentFlavours.size() == 2) {
-                jam = new Jam(currentFlavours.get(0), currentFlavours.get(1));
-            } else {
-                jam = new Jam(currentFlavours.get(0), currentFlavours.get(1), currentFlavours.get(2));
-            }
-            storeJamChoice(jam);
-        } else if (input != 0) {
-            throw new notOption();
+        Jam jam;
+        ArrayList<Fruit> currentFlavours = addFlavour(new ArrayList<>());
+        if (currentFlavours.size() == 1) {
+            jam = new Jam(currentFlavours.get(0));
+        } else if (currentFlavours.size() == 2) {
+            jam = new Jam(currentFlavours.get(0), currentFlavours.get(1));
+        } else {
+            jam = new Jam(currentFlavours.get(0), currentFlavours.get(1), currentFlavours.get(2));
         }
+        storeJamChoice(jam);
+
         kitchen();
     }
 
     // MODIFIES: this
     // EFFECTS: adds a flavour to the jam and returns the list of flavours (up to 3) after recursion
-    public ArrayList<Fruit> addFlavour(int input, ArrayList<Fruit> flavours) throws InputMismatchException, notOption {
+    public ArrayList<Fruit> addFlavour(ArrayList<Fruit> flavours) throws InputMismatchException, notOption {
+        int input = -1;
         do {
             if (flavours.size() < 3) {
-                System.out.println("\n You can have up to 3 flavours, please select the fruit you'd like to add!");
+                System.out.println("\nYou can have up to 3 flavours, please select the fruit you'd like to add!");
                 fruitInventory();
             }
-            System.out.println("0. Finish making the jam.");
-
+            if (flavours.size() > 0) {
+                System.out.println("0. Finish making the jam");
+            } else {
+                System.out.println("0. Cancel");
+            }
+            
             input = scanner.nextInt();
 
             if (input <= 4 && input >= 1) {
