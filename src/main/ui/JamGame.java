@@ -230,7 +230,7 @@ public class JamGame {
 
         if (input == 1) {
             clear();
-            makeJam(new ArrayList<>());
+            makeJam();
         } else if (input == 2) {
             clear();
             viewRecipes();
@@ -244,57 +244,53 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: make Jam and store it in your cellar, inventory, or sell it
-    public void makeJam(ArrayList<Fruit> flavours) throws InputMismatchException, IndexOutOfBoundsException {
+    public void makeJam() throws InputMismatchException, IndexOutOfBoundsException {
         System.out.println("Kitchen                      Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
         System.out.println("Select the fruits you would like to use.");
 
-        int counter = 1;
-        for (Fruit current : fruitInventory) {
-            System.out.println(counter + ". " + current.getName() + " Quantity: " + current.getQuantity());
-            counter++;
-        }
+        printFruitInv();
 
-        System.out.println("0. Throw away jam");
+        System.out.println("0. Cancel");
 
         int input = scanner.nextInt();
 
         if (input == 0) {
             kitchen();
+        } else {
+            Jam jam;
+            ArrayList<Fruit> currentFlavours = addFlavour(new ArrayList<>());
+            if (currentFlavours.size() == 1) {
+                jam = new Jam(currentFlavours.get(0));
+            } else if (currentFlavours.size() == 2) {
+                jam = new Jam(currentFlavours.get(0), currentFlavours.get(1));
+            } else {
+                jam = new Jam(currentFlavours.get(0), currentFlavours.get(1), currentFlavours.get(2));
+            }
+            storeJamChoice(jam);
         }
-
-        addFlavour(input, flavours);
 
     }
 
     // MODIFIES: this
-    // EFFECTS: adds a flavour to the jam
-    public void addFlavour(int input, ArrayList<Fruit> flavours) throws InputMismatchException {
-        Fruit fruit1 = fruitInventory.get(input - 1);
-        fruit1.setQuantity(fruit1.getQuantity() - 1);
-        flavours.add(fruit1);
-
-        if (fruit1.getQuantity() == 0) {
-            fruitInventory.remove(fruit1);
-        }
-        System.out.println("Would you like to select another flavour? You can have up to 3.");
-        System.out.println("Press 1 to add another flavour.");
-        System.out.println("Press 2 to finish making the jam.");
-        input = scanner.nextInt();
-        if (input == 1 && flavours.size() < 4) {
-            makeJam(flavours);
-        } else {
-            if (flavours.size() == 1) {
-                Jam jam = new Jam(flavours.get(0));
-                storeJamChoice(jam);
-            } else if (flavours.size() == 2) {
-                Jam jam = new Jam(flavours.get(0), flavours.get(1));
-                storeJamChoice(jam);
-            } else if (flavours.size() == 3) {
-                Jam jam = new Jam(flavours.get(0), flavours.get(1), flavours.get(2));
-                storeJamChoice(jam);
+    // EFFECTS: adds a flavour to the jam and returns the list of flavours (up to 3) after recursion
+    public ArrayList<Fruit> addFlavour(ArrayList<Fruit> flavours) throws InputMismatchException {
+        int input;
+        do {
+            System.out.println("You can have up to 3 flavours, please select the next fruit you'd like to add!");
+            if (flavours.size() < 3) {
+                printFruitInv();
             }
-        }    
+            System.out.println("0. Finish making the jam.");
+
+            input = scanner.nextInt();
+            if (input == 1 || input == 2 || input == 3 || input == 4) {
+                flavours.add(setJamFlavour(input));
+            } else if (input != 0) {
+                System.out.println("Please enter a valid input!");
+            }
+        } while (input != 0 || flavours.size() < 3);
+        return flavours;
     }
 
     // MODIFIES: this
@@ -479,12 +475,12 @@ public class JamGame {
 
         int input = scanner.nextInt();
 
-       spendMoney(input);
+        spendMoney(input);
     }
 
     // MODIFIES: this
     // EFFECTS: subtracts the money spent from buying seeds
-    public void spendMoney(int input) throws InputMismatchException{
+    public void spendMoney(int input) throws InputMismatchException {
         if (input == 0) {
             store();
         } else if (input == 1 && money >= 2) {
