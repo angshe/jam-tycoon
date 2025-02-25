@@ -249,7 +249,7 @@ public class JamGame {
         System.out.println("===========================================");
         System.out.println("Select the fruits you would like to use.");
 
-        inventory("Fruit");
+        fruitInventory();
 
         System.out.println("0. Cancel");
 
@@ -279,18 +279,27 @@ public class JamGame {
         do {
             System.out.println("You can have up to 3 flavours, please select the next fruit you'd like to add!");
             if (flavours.size() < 3) {
-                inventory("Fruit");
+                fruitInventory();
             }
             System.out.println("0. Finish making the jam.");
 
             input = scanner.nextInt();
             if (input == 1 || input == 2 || input == 3 || input == 4) {
-                flavours.add(setJamFlavour(input));
+                try {
+                flavours.add(selectedFlavour(input));
+                } catch (noFruit e) {
+                    System.out.println("You don't have enough fruit!");
+                }
             } else if (input != 0) {
                 System.out.println("Please enter a valid input!");
             }
         } while (input != 0 || flavours.size() < 3);
         return flavours;
+    }
+
+    // EFFECTS: takes an input and returns the associated fruit
+    public Fruit selectedFlavour(int input) {
+        return null; //stub
     }
 
     // MODIFIES: this
