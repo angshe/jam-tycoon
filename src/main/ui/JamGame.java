@@ -656,6 +656,11 @@ public class JamGame {
         }
     }
 
+    // EFFECTS: takes in the name of a fruit and returns the index of the named fruit in fruitInventory
+    public int fruitIndex(String name) {
+        return 0; // stub
+    }
+
     // EFFECTS: clears the screen each time the user changes menus
     public void clear() {
         System.out.println("\033[2J");
