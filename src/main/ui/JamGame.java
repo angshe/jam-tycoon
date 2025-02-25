@@ -342,7 +342,7 @@ public class JamGame {
         int input = -1;
         do {
             if (flavours.size() < 3) {
-                System.out.println("\nYou can have up to 3 flavours, please select the fruit you'd like to add!");
+                System.out.println("\nYou can have up to 3 flavours, please select the fruit you'd like to add! \n");
                 fruitInventory();
             }
             if (flavours.size() > 0) {
@@ -385,7 +385,7 @@ public class JamGame {
             throw new noFruit();
         } 
         
-        fruitInventory.get(input).setQuantity(fruitAmount(name) - 1);
+        fruitInventory.get(input - 1).setQuantity(fruitAmount(name) - 1);
         return new Fruit(name);
     }
 
@@ -432,7 +432,7 @@ public class JamGame {
             System.out.println("Empty");
         } else {
             for (Jam current : recipes) {
-                System.out.println(counter + ". " + current.getFlavours() + "jam | Price: " + current.getPrice());
+                System.out.println(counter + ". " + getStringFlavours(current) + "jam | Price: " + current.getPrice());
             }
         }
         System.out.println("0. Cancel");
