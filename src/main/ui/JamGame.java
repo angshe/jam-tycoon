@@ -249,7 +249,7 @@ public class JamGame {
         System.out.println("===========================================");
         System.out.println("Select the fruits you would like to use.");
 
-        printFruitInv();
+        inventory("Fruit");
 
         System.out.println("0. Cancel");
 
@@ -279,7 +279,7 @@ public class JamGame {
         do {
             System.out.println("You can have up to 3 flavours, please select the next fruit you'd like to add!");
             if (flavours.size() < 3) {
-                printFruitInv();
+                inventory("Fruit");
             }
             System.out.println("0. Finish making the jam.");
 
@@ -632,7 +632,7 @@ public class JamGame {
     }
 
     // EFFECTS: displays the user's current inventory of jam, fruit, and money
-    public void inventory() throws InputMismatchException {
+    public void inventory(String type) throws InputMismatchException {
         System.out.println("1. See all of the jam in you inventory.");
         System.out.println("2. See all of the crops in your inventory.");
         System.out.println("0. Return to main menu.");
@@ -640,18 +640,17 @@ public class JamGame {
         int input = scanner.nextInt();
 
         int counter = 1;
-        if (input == 1 && !jamInventory.isEmpty()) {
+        if (type.equals("Jam") && input == 1 && !jamInventory.isEmpty()) {
             counter = 1;
             for (Jam current : jamInventory) {
-                System.out.println(counter + ". " + current.getFlavours());
+                System.out.println(counter + ". " + current.getStringFlavours());
                 counter++;
             }
-        } else if (input == 2 && !fruitInventory.isEmpty()) {
-            counter = 1;
-            for (Fruit current : fruitInventory) {
-                System.out.println(counter + ". " + current.getName() + " Quantity: " + current.getQuantity());
-                counter++;
-            }
+        } else if (type.equals("Fruit") && input == 2 && !fruitInventory.isEmpty()) {
+            System.out.println("1. Strawberries: " + fruitInventory.get(fruitIndex("Strawberry")).getQuantity());
+            System.out.println("2. Blueberries: " + fruitInventory.get(fruitIndex("Blueberry")).getQuantity());
+            System.out.println("3. Grapes: " + fruitInventory.get(fruitIndex("Grape")).getQuantity());
+            System.out.println("2. Peaches: " + fruitInventory.get(fruitIndex("Peach")).getQuantity());
         } else {
             System.out.println("Empty");
         }
