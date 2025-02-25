@@ -632,38 +632,46 @@ public class JamGame {
     }
 
     // EFFECTS: displays the user's current inventory of jam, fruit, and money
-    public void inventory(String type) throws InputMismatchException {
+    public void inventory() throws InputMismatchException {
         System.out.println("1. See all of the jam in you inventory.");
         System.out.println("2. See all of the crops in your inventory.");
         System.out.println("0. Return to main menu.");
 
         int input = scanner.nextInt();
 
+        do {
+            if (input == 1) {
+                jamInventory();
+            } else if (input == 2) {
+                fruitInventory();
+            } else if (input != 0) {
+                System.out.println("Please input a proper value!");
+            } 
+        } while (input != 0);
+    }
+
+    // EFFECTS: displays the user's current inventory of jam
+    public void jamInventory() throws InputMismatchException {
         int counter = 1;
-        if (type.equals("Jam") && input == 1 && !jamInventory.isEmpty()) {
+        if (!jamInventory.isEmpty()) {
             counter = 1;
             for (Jam current : jamInventory) {
                 System.out.println(counter + ". " + current.getStringFlavours());
                 counter++;
             }
-        } else if (type.equals("Fruit") && input == 2 && !fruitInventory.isEmpty()) {
-            System.out.println("1. Strawberries: " + fruitAmount("Strawberry"));
-            System.out.println("2. Blueberries: " + fruitAmount("Blueberry"));
-            System.out.println("3. Grapes: " + fruitAmount("Grape"));
-            System.out.println("4. Peaches: " + fruitAmount("Peach"));
         } else {
             System.out.println("Empty");
         }
-    }
-
-    // EFFECTS: displays the user's current inventory of jam
-    public void jamInventory() throws InputMismatchException {
-        //stub
+        inventory();
     }
 
     // EFFECTS: displays the user's current inventory of fruit
     public void fruitInventory() throws InputMismatchException {
-        //stub
+        System.out.println("1. Strawberries: " + fruitAmount("Strawberry"));
+        System.out.println("2. Blueberries: " + fruitAmount("Blueberry"));
+        System.out.println("3. Grapes: " + fruitAmount("Grape"));
+        System.out.println("4. Peaches: " + fruitAmount("Peach"));
+        inventory();
     }
 
     // EFFECTS: takes in the name of a fruit and returns the index of the named fruit in fruitInventory
