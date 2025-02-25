@@ -227,9 +227,9 @@ public class JamGame {
         int input;
         
         do {
-            System.out.println("1. See all of the jam in you inventory.");
-            System.out.println("2. See all of the crops in your inventory.");
-            System.out.println("0. Return to main menu.");
+            System.out.println("1. See all of the jam in your inventory");
+            System.out.println("2. See all of the crops in your inventory");
+            System.out.println("0. Return to main menu");
 
             input = scanner.nextInt();
 
@@ -280,8 +280,12 @@ public class JamGame {
     public String getStringFlavours(Jam jam) {
         String flavours = "";
 
-        for (int x = 0; x < jam.getFlavours().size(); x++) {
-            flavours = flavours + ", " + jam.getFlavours().get(x).getName();
+        if (jam.getFlavours().size() == 1) {
+            flavours = jam.getFlavours().get(0).getName();
+        } else {
+            for (int x = 0; x < jam.getFlavours().size(); x++) {
+                flavours = flavours + ", " + jam.getFlavours().get(x).getName();
+            }
         }
 
         return flavours;
@@ -432,10 +436,10 @@ public class JamGame {
             System.out.println("Empty");
         } else {
             for (Jam current : recipes) {
-                System.out.println(counter + ". " + getStringFlavours(current) + "jam | Price: " + current.getPrice());
+                System.out.println(counter + ". " + getStringFlavours(current) + " jam | Price: " + current.getPrice());
             }
         }
-        System.out.println("0. Cancel");
+        System.out.println("0. Return to main menu");
 
         int input = scanner.nextInt();
         if (input == 0) {
