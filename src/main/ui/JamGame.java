@@ -426,7 +426,6 @@ public class JamGame {
         } else if (input != 2) {
             throw new notOption();
         }
-        kitchen();
     }
 
     // EFFECTS: view the recipes stored
@@ -581,6 +580,7 @@ public class JamGame {
         if (input <= jamInventory.size() && input > 0) {
             Jam soldJam = jamInventory.get(input - 1);
             money = money + soldJam.getPrice();
+            totalMoney = totalMoney + soldJam.getPrice();
             sold.add(soldJam);
             jamInventory.remove(soldJam);
             System.out.println("Sold!");
