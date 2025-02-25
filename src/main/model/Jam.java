@@ -11,7 +11,7 @@ public class Jam {
     private int daysMade; 
     private double promotion;
 
-    // EFFECTS: constructor for one fruit added and the sugar level
+    // EFFECTS: constructor for one fruit added
     public Jam(Fruit fruit1) {
         flavours = new ArrayList<>();
         flavours.add(fruit1);
@@ -21,8 +21,7 @@ public class Jam {
         promotion = 1;
     } 
 
-    // REQUIRES: !fruit1.equals(fruit2) 
-    // EFFECTS: constructor for two different fruits added and the sugar level
+    // EFFECTS: constructor for two fruits added
     public Jam(Fruit fruit1, Fruit fruit2) {
         flavours = new ArrayList<>();
         flavours.add(fruit1);
@@ -33,8 +32,7 @@ public class Jam {
         promotion = 1;
     } 
 
-    // REQUIRES: !fruit1.equals(fruit2), !fruit1.equals(fruit3), !fruit2.equals(fruit3)
-    // EFFECTS: constructor for three different fruits added and the sugar level
+    // EFFECTS: constructor for three fruits added
     public Jam(Fruit fruit1, Fruit fruit2, Fruit fruit3) {
         flavours = new ArrayList<>();
         flavours.add(fruit1);
@@ -60,11 +58,8 @@ public class Jam {
 
     // MODIFIES: this
     // EFFECTS: adds a flavour to the current list of fruit flavours
-    //          if the flavour is already in the list don't add it again
     public void addFlavours(Fruit flavour) {
-        if (!flavours.contains(flavour)) {
-            flavours.add(flavour);
-        }
+        flavours.add(flavour);
     }
 
     // MODIFIES: this
