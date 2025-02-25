@@ -218,12 +218,13 @@ public class JamGame {
     
     // EFFECTS: displays the user's current inventory of jam, fruit, and money
     public void inventory() throws InputMismatchException {
-        System.out.println("1. See all of the jam in you inventory.");
-        System.out.println("2. See all of the crops in your inventory.");
-        System.out.println("0. Return to main menu.");
-
         int input;
+        
         do {
+            System.out.println("1. See all of the jam in you inventory.");
+            System.out.println("2. See all of the crops in your inventory.");
+            System.out.println("0. Return to main menu.");
+
             input = scanner.nextInt();
 
             if (input == 1) {
@@ -234,8 +235,6 @@ public class JamGame {
                 System.out.println("Please input a proper value!");
             } 
         } while (input != 0);
-
-        cellar();
     }
 
     // EFFECTS: displays the user's current inventory of jam
@@ -250,7 +249,6 @@ public class JamGame {
         } else {
             System.out.println("Empty");
         }
-        inventory();
     }
 
     // EFFECTS: displays the user's current inventory of fruit
@@ -259,7 +257,6 @@ public class JamGame {
         System.out.println("2. Blueberries: " + fruitAmount("Blueberry"));
         System.out.println("3. Grapes: " + fruitAmount("Grape"));
         System.out.println("4. Peaches: " + fruitAmount("Peach"));
-        inventory();
     }
 
     // EFFECTS: takes in the name of a fruit and returns the index of the named fruit in fruitInventory
@@ -328,7 +325,7 @@ public class JamGame {
             kitchen();
         } else {
             Jam jam;
-            ArrayList<Fruit> currentFlavours = addFlavour(new ArrayList<>());
+            ArrayList<Fruit> currentFlavours = addFlavour(input, new ArrayList<>());
             if (currentFlavours.size() == 1) {
                 jam = new Jam(currentFlavours.get(0));
             } else if (currentFlavours.size() == 2) {
@@ -343,26 +340,27 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: adds a flavour to the jam and returns the list of flavours (up to 3) after recursion
-    public ArrayList<Fruit> addFlavour(ArrayList<Fruit> flavours) throws InputMismatchException {
-        int input;
+    public ArrayList<Fruit> addFlavour(int input, ArrayList<Fruit> flavours) throws InputMismatchException {
         do {
-            System.out.println("You can have up to 3 flavours, please select the next fruit you'd like to add!");
+            if (input == 1 || input == 2 || input == 3 || input == 4) {
+                try {
+                    flavours.add(selectedFlavour(input));
+                } catch (noFruit e) {
+                    System.out.println("You don't have enough fruit! Please select something else.");
+                }
+            } else if (input != 0) {
+                System.out.println("Please enter a valid input!");
+            }
+
+            System.out.println("You can have up to 3 flavours, please select the fruit you'd like to add!");
             if (flavours.size() < 3) {
                 fruitInventory();
             }
             System.out.println("0. Finish making the jam.");
 
             input = scanner.nextInt();
-            if (input == 1 || input == 2 || input == 3 || input == 4) {
-                try {
-                    flavours.add(selectedFlavour(input));
-                } catch (noFruit e) {
-                    System.out.println("You don't have enough fruit!");
-                }
-            } else if (input != 0) {
-                System.out.println("Please enter a valid input!");
-            }
-        } while (input != 0 || flavours.size() < 3);
+        } while (input != 0 && flavours.size() < 3);
+        
         return flavours;
     }
 
@@ -423,8 +421,13 @@ public class JamGame {
     // EFFECTS: view the recipes stored
     public void viewRecipes() {
         int counter = 1;
-        for (Jam current : recipes) {
-            System.out.println(counter + ". " + current.getFlavours() + "jam | Price: " + current.getPrice());
+
+        if(recipes.isEmpty()) {
+            System.out.println("Empty");
+        } else {
+            for (Jam current : recipes) {
+                System.out.println(counter + ". " + current.getFlavours() + "jam | Price: " + current.getPrice());
+            }
         }
     }
 
