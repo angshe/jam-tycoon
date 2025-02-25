@@ -268,10 +268,8 @@ public class JamGame {
 
     // EFFECTS: takes in the name of a fruit and returns the index of the named fruit in fruitInventory
     public int fruitAmount(String name) {
-        Fruit fruit = new Fruit(name);
-
         for (int x = 0; x < fruitInventory.size(); x++) {
-            if (fruitInventory.get(x).equals(fruit)) {
+            if (fruitInventory.get(x).getName().equals(name)) {
                 return fruitInventory.get(x).getQuantity();
             }
         }
@@ -517,17 +515,22 @@ public class JamGame {
     // MODIFIES: this
     // EFFECTS: harvest all plants that can be harvested
     public void harvest() throws InputMismatchException, notOption{
+        ArrayList<Fruit> remove = new ArrayList<>();
         for (Fruit current : crops) {
             if (!current.getGrowingStatus()) {
                 for (int x = 0; x < fruitInventory.size(); x++) {
-                    if (fruitInventory.get(x).equals(current)) {
-                        fruitInventory.get(x).setQuantity(fruitInventory.get(x).getQuantity() + 1);
-                        crops.remove(current);
-                        break;
+                    if (fruitInventory.get(x).getName().equals(current.getName())) {
+                        fruitInventory.get(x).setQuantity(fruitAmount(current.getName()) + 1);
+                        remove.add(current);
                     }
                 }
             }
         }
+
+        for (int x = 0; x < remove.size(); x++) {
+            crops.remove(remove.get(x));
+        }
+
         System.out.println("All crops were harvested!");
         greenhouse();
     }
