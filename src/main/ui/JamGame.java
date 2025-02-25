@@ -286,7 +286,7 @@ public class JamGame {
             input = scanner.nextInt();
             if (input == 1 || input == 2 || input == 3 || input == 4) {
                 try {
-                flavours.add(selectedFlavour(input));
+                    flavours.add(selectedFlavour(input));
                 } catch (noFruit e) {
                     System.out.println("You don't have enough fruit!");
                 }
@@ -298,8 +298,25 @@ public class JamGame {
     }
 
     // EFFECTS: takes an input and returns the associated fruit
-    public Fruit selectedFlavour(int input) {
-        return null; //stub
+    public Fruit selectedFlavour(int input) throws noFruit{
+        String name = "";
+
+        if (input == 1) {
+            name = "Strawberry";
+        } else if (input == 2) {
+            name = "Blueberry";
+        } else if (input == 3) {
+            name = "Grape";
+        } else {
+            name = "Peach";
+        }
+
+        if (fruitAmount(name) == 0) {
+            throw new noFruit();
+        } 
+        
+        fruitInventory.get(input).setQuantity(fruitAmount(name) - 1);
+        return new Fruit(name);
     }
 
     // MODIFIES: this
