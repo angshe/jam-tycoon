@@ -647,18 +647,24 @@ public class JamGame {
                 counter++;
             }
         } else if (type.equals("Fruit") && input == 2 && !fruitInventory.isEmpty()) {
-            System.out.println("1. Strawberries: " + fruitInventory.get(fruitIndex("Strawberry")).getQuantity());
-            System.out.println("2. Blueberries: " + fruitInventory.get(fruitIndex("Blueberry")).getQuantity());
-            System.out.println("3. Grapes: " + fruitInventory.get(fruitIndex("Grape")).getQuantity());
-            System.out.println("2. Peaches: " + fruitInventory.get(fruitIndex("Peach")).getQuantity());
+            System.out.println("1. Strawberries: " + fruitAmount("Strawberry"));
+            System.out.println("2. Blueberries: " + fruitAmount("Blueberry"));
+            System.out.println("3. Grapes: " + fruitAmount("Grape"));
+            System.out.println("4. Peaches: " + fruitAmount("Peach"));
         } else {
             System.out.println("Empty");
         }
     }
 
     // EFFECTS: takes in the name of a fruit and returns the index of the named fruit in fruitInventory
-    public int fruitIndex(String name) {
-        return 0; // stub
+    public int fruitAmount(String name) {
+        Fruit fruit = new Fruit(name);
+        for (int x = 0; x < fruitInventory.size(); x++) {
+            if (fruitInventory.get(x).equals(fruit)) {
+                return fruitInventory.get(x).getQuantity();
+            }
+        }
+        return 0;
     }
 
     // EFFECTS: clears the screen each time the user changes menus
