@@ -211,7 +211,7 @@ public class JamGame {
 
         int input = scanner.nextInt();
 
-         if (input <= counter && input > 0) {
+        if (input <= counter && input > 0) {
             jamInventory.add(cellarStorage.get(input - 1));
             cellarStorage.remove(cellarStorage.get(input - 1));
 
@@ -365,7 +365,7 @@ public class JamGame {
                     System.out.println("You don't have enough fruit! Please select something else.");
                 }
             } else if (input != 0) {
-                System.out.println("Please choose one of the provided options."); // I'm not using notOption so the user does not lose the jam they're making
+                System.out.println("Please choose one of the provided options."); // not using NotOption so user doesn't lose current jam
             }
         } while (input != 0 && flavours.size() < 3);
         
@@ -373,7 +373,7 @@ public class JamGame {
     }
 
     // EFFECTS: takes an input and returns the associated fruit
-    public Fruit selectedFlavour(int input) throws NoFruit{
+    public Fruit selectedFlavour(int input) throws NoFruit {
         String name = "";
 
         if (input == 1) {
@@ -432,7 +432,7 @@ public class JamGame {
     public void viewRecipes() throws NotOption {
         int counter = 1;
 
-        if(recipes.isEmpty()) {
+        if (recipes.isEmpty()) {
             System.out.println("Empty");
         } else {
             for (Jam current : recipes) {
@@ -513,7 +513,7 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: harvest all plants that can be harvested
-    public void harvest() throws InputMismatchException, NotOption{
+    public void harvest() throws InputMismatchException, NotOption {
         ArrayList<Fruit> remove = new ArrayList<>();
         for (Fruit current : crops) {
             if (!current.getGrowingStatus()) {
@@ -633,7 +633,7 @@ public class JamGame {
 
     // EFFECTS: check the most popular jam flavour right now
     public void checkPromo(boolean promoChecked) throws InputMismatchException, NotOption {
-        System.out.println( promoFruit.getName() + " jams are very popular today!");
+        System.out.println(promoFruit.getName() + " jams are very popular today!");
         System.out.println("These jams are worth " + promoRate + "x more!");
 
         for (Jam current : jamInventory) {
@@ -720,15 +720,16 @@ public class JamGame {
                 current.setGrowingStatus(false);
             }
         }
-        for (Jam current : jamInventory) {
-            current.setPromotion(1);
-        }
-        for (Jam current : cellarStorage) {
-            current.setPromotion(1);
-        }
-        promoFruit = generateDailyPromo();
-        promoRate = Math.floor(generatePromoRate() * 100) / 100;
+
+        setDailyPromo();
     }
+
+    // MODIFIES: this
+    // EFFECTS: resets and sets the daily promos
+    public void setDailyPromo() {
+        // stub
+    }
+
 
     // MODIFIES: this
     // EFFECTS: check and pay your weekly bills
