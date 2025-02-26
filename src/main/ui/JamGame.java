@@ -365,7 +365,8 @@ public class JamGame {
                     System.out.println("You don't have enough fruit! Please select something else.");
                 }
             } else if (input != 0) {
-                System.out.println("Please choose one of the provided options."); // not using NotOption so user doesn't lose current jam
+                System.out.println("Please choose one of the provided options."); 
+                // not using NotOption so user doesn't lose fruit used to make current jam
             }
         } while (input != 0 && flavours.size() < 3);
         
@@ -652,7 +653,6 @@ public class JamGame {
     // MODIFIES: this
     // EFFECTS: generates the daily promo and adjusts the price of jam
     public Fruit generateDailyPromo() {
-        Random random = new Random();
         int range = (3 - 0) + 1;
         int value = (int)(Math.random() * range) + 0;
 

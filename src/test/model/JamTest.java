@@ -1,7 +1,6 @@
 package model;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -17,8 +16,6 @@ public class JamTest {
     private Jam strawbJam;
     private Jam strawBluebJam;
     private Jam strawBlueGraJam;
-    private Jam blankJam;
-
 
     @BeforeEach
     void setUp() {

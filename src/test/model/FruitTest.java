@@ -11,14 +11,12 @@ public class FruitTest {
 
     private Fruit strawb;
     private Fruit blueberry;
-    private Fruit grape;
     private Fruit peach;
 
     @BeforeEach
     void setup() {
         strawb = new Fruit("Strawberry");
         blueberry = new Fruit("Blueberry");
-        grape = new Fruit("Grape");
         peach = new Fruit("Peach");
 
     }
