@@ -727,7 +727,14 @@ public class JamGame {
     // MODIFIES: this
     // EFFECTS: resets and sets the daily promos
     public void setDailyPromo() {
-        // stub
+        for (Jam current : jamInventory) {
+            current.setPromotion(1);
+        }
+        for (Jam current : cellarStorage) {
+            current.setPromotion(1);
+        }
+        promoFruit = generateDailyPromo();
+        promoRate = Math.floor(generatePromoRate() * 100) / 100;
     }
 
 
