@@ -22,9 +22,6 @@ I actually originally had this idea from when I was in grade ten, but I didn't k
 - As a user, I want to be able to view my entire inventory of current useable crops, including their harvested date, expiry, quality, and price.
 - As a user, I want to be able to view a list of all of my sold jams with their prices and types, as well as my current budget.
 - As a user, I want to be able to save a recipe of the current jam after I finish making it. I would need to document the sugar level, mixing intensity, and temperature used.
-
-
-## Disclaimer!!
-I know this commit is past the deadline for phase 0, but my Git was having tons of issues with committing my changes (it kept telling me to sync?? and then pull?? but it just wouldn't??) so I had to redo the project setup to update the readme. T_T
-
-I still have the archived version of my project where I did commit a version of phase 0 on time!! So I can prove I at least did it before the due date T_T
+** New user stories for phase 2**
+- As a user, I want to be able to retain my inventory when I opt to select the save option from the main menu.
+- As a user, I want to be able to choose to load into my last save with my previous inventory from file.
