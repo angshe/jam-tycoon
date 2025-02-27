@@ -23,8 +23,8 @@ public class JamGame {
     public JamGame() {
         init();
 
-        System.out.println("Welcome to Jam Simulator!     Day " + days + ", Week " + weeks);
-        System.out.println("===========================================");
+        System.out.println("Welcome to Jam Simulator!     ");
+        divider("");
         System.out.println("Make and sell jam to meet your weekly quota! ($5) \n");
         System.out.println("You've received $5 to start ^_^ \n \n");
         System.out.println("Press any button to continue.");
@@ -192,7 +192,7 @@ public class JamGame {
             throw new NoFruit();
         } 
         
-        fruitInventory.get(input - 1).setQuantity(fruitAmount(name) - 1);
+        inventory.getFruitInventory().get(input - 1).setQuantity(fruitAmount(name) - 1);
         return new Fruit(name);
     }
 
@@ -204,7 +204,7 @@ public class JamGame {
         System.out.println("2. No");
         int input = scanner.nextInt();
         if (input == 1) {
-            recipes.add(jam);
+            inventory.getRecipes().add(jam);
         } else if (input != 2) {
             throw new NotOption();
         }
@@ -214,10 +214,10 @@ public class JamGame {
     public void viewRecipes() throws NotOption {
         int counter = 1;
 
-        if (recipes.isEmpty()) {
+        if (inventory.getRecipes().isEmpty()) {
             System.out.println("Empty");
         } else {
-            for (Jam current : recipes) {
+            for (Jam current : inventory.getRecipes()) {
                 System.out.println(counter + ". " + getStringFlavours(current) + " jam | Price: " + current.getPrice());
             }
         }
@@ -257,9 +257,9 @@ public class JamGame {
     // EFFECTS: displays the user's current inventory of jam
     public void jamInventory() throws InputMismatchException {
         int counter = 1;
-        if (!jamInventory.isEmpty()) {
+        if (!inventory.getJamInventory().isEmpty()) {
             counter = 1;
-            for (Jam current : jamInventory) {
+            for (Jam current : inventory.getJamInventory()) {
                 System.out.println(counter + ". " + getStringFlavours(current));
                 counter++;
             }
@@ -277,11 +277,11 @@ public class JamGame {
         System.out.println("4. Peaches: " + fruitAmount("Peach") + "\n");
     }
 
-    // EFFECTS: takes in the name of a fruit and returns the index of the named fruit in fruitInventory
+    // EFFECTS: takes in the name of a fruit and returns the amount of the named fruit owned
     public int fruitAmount(String name) {
-        for (int x = 0; x < fruitInventory.size(); x++) {
-            if (fruitInventory.get(x).getName().equals(name)) {
-                return fruitInventory.get(x).getQuantity();
+        for (int x = 0; x < inventory.getFruitInventory().size(); x++) {
+            if (inventory.getFruitInventory().get(x).getName().equals(name)) {
+                return inventory.getFruitInventory().get(x).getQuantity();
             }
         }
         return 0;
@@ -331,7 +331,7 @@ public class JamGame {
     // EFFECTS: returns the amount of crops that are planted and need to be watered
     public int getCropsNeedWatering() {
         int counter = 0;
-        for (Fruit current : crops) {
+        for (Fruit current : inventory.getCrops()) {
             if (!current.getWateredStatus() && current.getGrowingStatus()) {
                 counter++;
             }
@@ -342,7 +342,7 @@ public class JamGame {
     // EFFECTS: returns the number of crops that are planted and can be harvested
     public int getCropsHarvestable() {
         int counter = 0;
-        for (Fruit current : crops) {
+        for (Fruit current : inventory.getCrops()) {
             if (!current.getGrowingStatus()) {
                 counter++;
             }
@@ -353,7 +353,7 @@ public class JamGame {
     // MODIFIES: this
     // EFFECTS: water growing crops and harvest any fully grown crops
     public void tendCrops() throws InputMismatchException, NotOption {
-        for (Fruit current : crops) {
+        for (Fruit current : inventory.getCrops()) {
             if (!current.getWateredStatus()) {
                 current.setWateredStatus(true);
             }
@@ -365,20 +365,23 @@ public class JamGame {
     // MODIFIES: this
     // EFFECTS: harvest all plants that can be harvested
     public void harvest() throws InputMismatchException, NotOption {
-        ArrayList<Fruit> remove = new ArrayList<>();
-        for (Fruit current : crops) {
+        ArrayList<Fruit> removeCrops = new ArrayList<>();
+
+        for (Fruit current : inventory.getCrops()) {
             if (!current.getGrowingStatus()) {
-                for (int x = 0; x < fruitInventory.size(); x++) {
-                    if (fruitInventory.get(x).getName().equals(current.getName())) {
-                        fruitInventory.get(x).setQuantity(fruitAmount(current.getName()) + 1);
-                        remove.add(current);
+                for (int x = 0; x < inventory.getFruitInventory().size(); x++) {
+                    Fruit fruit = inventory.getFruitInventory().get(x);
+
+                    if (fruit.getName().equals(current.getName())) {
+                        fruit.setQuantity(fruitAmount(current.getName()) + 1);
+                        removeCrops.add(current);
                     }
                 }
             }
         }
 
-        for (int x = 0; x < remove.size(); x++) {
-            crops.remove(remove.get(x));
+        for (int x = 0; x < removeCrops.size(); x++) {
+            inventory.getCrops().remove(removeCrops.get(x));
         }
 
         System.out.println("All crops were harvested!");
@@ -418,7 +421,7 @@ public class JamGame {
         System.out.println("Select a jam to sell.");
 
         int counter = 1;
-        for (Jam current : jamInventory) {
+        for (Jam current : inventory.getJamInventory()) {
             System.out.println(counter + ". " + getStringFlavours(current));
             counter++;
         }
@@ -426,24 +429,26 @@ public class JamGame {
 
         int input = scanner.nextInt();
 
-        if (input <= jamInventory.size() && input > 0) {
-            Jam soldJam = jamInventory.get(input - 1);
-            money = money + soldJam.getPrice();
-            totalMoney = totalMoney + soldJam.getPrice();
-            sold.add(soldJam);
-            jamInventory.remove(soldJam);
+        if (input <= inventory.getJamInventory().size() && input > 0) {
+            Jam soldJam = inventory.getJamInventory().get(input - 1);
+
+            inventory.setMoney(inventory.getMoney() + soldJam.getPrice());
+            gameState.setTotalMoney(gameState.getTotalMoney() + soldJam.getPrice());
+            gameState.getSold().add(soldJam);
+            inventory.getJamInventory().remove(soldJam);
+
             System.out.println("Sold!");
         } else if (input != 0) {
             throw new NotOption();
         }
-        store();
-        
+
+        store();    
     }
 
     // MODIFIES: this
     // EFFECTS: select a seed to buy if you have enough money
     public void buySeeds() throws InputMismatchException, NotOption {
-        System.out.println("You have $" + money);
+        System.out.println("You have $" + inventory.getMoney());
         System.out.println("1. ($2.00) Strawberry seeds - 3 days");
         System.out.println("2. ($1.00) Blueberry seeds  - 1 day");
         System.out.println("3. ($1.20) Grape seeds      - 2 days");
@@ -463,18 +468,18 @@ public class JamGame {
     // MODIFIES: this
     // EFFECTS: subtracts the money spent from buying seeds
     public void spendMoney(int input) throws InputMismatchException {
-        if (input == 1 && money >= 2) {
-            crops.add(new Fruit("Strawberry"));
-            money -= 2;
-        } else if (input == 2 && money >= 1) {
-            crops.add(new Fruit("Blueberry"));
-            money -= 1;
-        } else if (input == 3 && money >= 1.2) {
-            crops.add(new Fruit("Grape"));
-            money -= 1.2;
-        } else if (input == 4 && money >= 4.5) {
-            crops.add(new Fruit("Peach"));
-            money -= 4.5;
+        if (input == 1 && inventory.getMoney() >= 2) {
+            inventory.getCrops().add(new Fruit("Strawberry"));
+            inventory.setMoney(inventory.getMoney() - 2);
+        } else if (input == 2 && inventory.getMoney() >= 1) {
+            inventory.getCrops().add(new Fruit("Blueberry"));
+            inventory.setMoney(inventory.getMoney() - 1);
+        } else if (input == 3 && inventory.getMoney() >= 1.2) {
+            inventory.getCrops().add(new Fruit("Grape"));
+            inventory.setMoney(inventory.getMoney() - 1.2);
+        } else if (input == 4 && inventory.getMoney() >= 4.5) {
+            inventory.getCrops().add(new Fruit("Peach"));
+            inventory.setMoney(inventory.getMoney() - 4.5);
         } else {
             System.out.println("You don't have enough money!");
         }
@@ -482,12 +487,12 @@ public class JamGame {
 
     // EFFECTS: check the most popular jam flavour right now
     public void checkPromo() throws InputMismatchException, NotOption {
-        System.out.println(promoFruit.getName() + " jams are very popular today!");
-        System.out.println("These jams are worth " + promoRate + "x more!");
+        System.out.println(gameState.getPromoFruit().getName() + " jams are very popular today!");
+        System.out.println("These jams are worth " + gameState.getPromoRate() + "x more!");
 
-        for (Jam current : jamInventory) {
-            if (current.getFlavours().contains(promoFruit)) {
-                current.setPromotion(promoRate);
+        for (Jam current : inventory.getJamInventory()) {
+            if (current.getFlavours().contains(gameState.getPromoFruit())) {
+                current.setPromotion(gameState.getPromoRate());
             }
         }
         store();
@@ -545,14 +550,17 @@ public class JamGame {
     // EFFECTS: ends the current day and goes onto the next
     public void sleep() throws InputMismatchException {
         System.out.println("You drift off to sleep...");
-        if (days == 7 && quota > 0) {
+
+        if (gameState.getDays() == 7 && gameState.getQuota() > 0) {
             isRunning = false;
-        } else if (days == 1 && quota == 0) {
-            quota = (weeks + 1) * 5;
+        } else if (gameState.getDays() == 1 && gameState.getQuota() == 0) {
+            gameState.setQuota((gameState.getWeeks() + 1) * 5);
         }
-        weeks = weeks + days / 7;
-        days = days % 7 + 1;
-        for (Fruit current : crops) {
+
+        gameState.setWeeks(gameState.getWeeks() + gameState.getDays() / 7);
+        gameState.setDays(gameState.getDays() % 7 + 1);
+
+        for (Fruit current : inventory.getCrops()) {
             if (current.getWateredStatus()) {
                 current.setDaysGrown(current.getDaysGrown() + 1);
             }
@@ -568,28 +576,29 @@ public class JamGame {
     // MODIFIES: this
     // EFFECTS: resets and sets the daily promos
     public void setDailyPromo() {
-        for (Jam current : jamInventory) {
+        for (Jam current : inventory.getJamInventory()) {
             current.setPromotion(1);
         }
-        promoFruit = generateDailyPromo();
-        promoRate = Math.floor(generatePromoRate() * 100) / 100;
+
+        gameState.setPromoFruit(generateDailyPromo());
+        gameState.setPromoRate(Math.floor(generatePromoRate() * 100) / 100);
     }
 
 
     // MODIFIES: this
     // EFFECTS: check and pay your weekly bills
     public void checkBills() throws InputMismatchException, NotOption {
-        System.out.println("You need to pay $" + quota + " for this week.");
+        System.out.println("You need to pay $" + gameState.getQuota() + " for this week.");
         System.out.println("1. Pay your bills");
         System.out.println("0. Cancel");
 
         int input = scanner.nextInt();
 
-        if (input == 1 && money >= quota) {
-            money = money - quota;
-            quota = 0;
+        if (input == 1 && inventory.getMoney() >= gameState.getQuota()) {
+            inventory.setMoney(inventory.getMoney() - gameState.getQuota());
+            gameState.setQuota(0);
             System.out.println("Bills paid!");
-        } else if (input == 1 && money < quota) {
+        } else if (input == 1 && inventory.getMoney() < gameState.getQuota()) {
             System.out.println("Not enough funds :(");
         } else if (input != 0) {
             throw new NotOption();
@@ -599,10 +608,10 @@ public class JamGame {
 
     // EFFECTS: displays the game over screen
     public void gameOver() {
-        System.out.println("GAME OVER                     Day " + days + ", Week " + weeks);
-        System.out.println("===========================================");
+        System.out.println("GAME OVER                     ");
+        divider("");
         System.out.println("Thank you for playing!");
-        System.out.println("You made a total of $" + totalMoney + ".");
+        System.out.println("You made a total of $" + gameState.getTotalMoney() + ".");
         isRunning = false;
     }
 
@@ -626,7 +635,7 @@ public class JamGame {
             System.out.print("Store                        ");
         } else if (location.equals("bedroom")) {
             System.out.print("Bedroom                      ");
-        } else {
+        } else if (location.equals("save")) {
             System.out.print("SAVE/LOAD                    ");
         }
         System.out.println("Day " + gameState.getDays() + ", Week " + gameState.getWeeks());
