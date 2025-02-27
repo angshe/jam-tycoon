@@ -1,6 +1,8 @@
 package ui;
 
 import model.Fruit;
+import model.GameState;
+import model.Inventory;
 import model.Jam;
 import exceptions.*;
 
@@ -14,6 +16,8 @@ import java.util.Random;
 public class JamGame {
     private Scanner scanner;
     private boolean isRunning;
+    private GameState gameState;
+    private Inventory inventory;
 
     // EFFECTS: creates the JamGame object in the console + introduction
     public JamGame() {
@@ -21,7 +25,7 @@ public class JamGame {
 
         System.out.println("Welcome to Jam Simulator!     Day " + days + ", Week " + weeks);
         System.out.println("===========================================");
-        System.out.println("Make and sell jam to meet your weekly quota! \n");
+        System.out.println("Make and sell jam to meet your weekly quota! ($5) \n");
         System.out.println("You've received $5 to start ^_^ \n \n");
         System.out.println("Press any button to continue.");
 
@@ -49,35 +53,14 @@ public class JamGame {
     // EFFECTS: initializes the application
     public void init() {
         scanner = new Scanner(System.in);
-        days = 1;
-        weeks = 1;
         isRunning = true;
-
-        jamInventory = new ArrayList<>();
-        fruitInventory = new ArrayList<>();
-        recipes = new ArrayList<>();
-        crops = new ArrayList<>();
-
-        money = 5;
-        quota = 7;
-        totalMoney = 5; 
-        sold = new ArrayList<>();
-
-        fruitInventory.add(new Fruit("Strawberry"));
-        fruitInventory.add(new Fruit("Blueberry"));
-        fruitInventory.add(new Fruit("Grape"));
-        fruitInventory.add(new Fruit("Peach"));
-
-        promoFruit = generateDailyPromo();
-        promoRate = generatePromoRate();
+        gameState = new GameState();
+        inventory = new Inventory();
     }
 
     // EFFECTS: displays the main menu's commands
     public void menu() {
-        System.out.println("Jam Simulator                Day " + days + ", Week " + weeks);
-        System.out.println("===========================================");
-        System.out.println("Please select where you would like to go.");
-        System.out.println("");
+        divider("main");
         System.out.println("1. Kitchen    - make some jam!");
         System.out.println("2. Jam Cellar - check your inventory");
         System.out.println("3. Greenhouse - check on your crops");
@@ -118,9 +101,7 @@ public class JamGame {
     // MODIFIES: this
     // EFFECTS: make jam and store the recipe
     public void kitchen() throws InputMismatchException, NotOption {
-        System.out.println("Kitchen                      Day " + days + ", Week " + weeks);
-        System.out.println("===========================================");
-        System.out.println("Please select what you would like to do.");
+        divider("kitchen");
         System.out.println("1. Make jam!");
         System.out.println("2. View recipes");
         System.out.println("3. Check fruit stock");
@@ -147,9 +128,7 @@ public class JamGame {
     // MODIFIES: this
     // EFFECTS: make Jam and store it in your cellar, inventory, or sell it
     public void makeJam() throws InputMismatchException, IndexOutOfBoundsException, NotOption {
-        System.out.println("Kitchen                      Day " + days + ", Week " + weeks);
-        System.out.println("===========================================");
-
+        divider("kitchen");
         Jam jam;
         ArrayList<Fruit> currentFlavours = addFlavour(new ArrayList<>());
         if (currentFlavours.size() == 1) {
@@ -160,7 +139,6 @@ public class JamGame {
             jam = new Jam(currentFlavours.get(0), currentFlavours.get(1), currentFlavours.get(2));
         }
         recipes(jam);
-
         kitchen();
     }
 
@@ -257,9 +235,7 @@ public class JamGame {
     // MODIFIES: this
     // EFFECTS: retreive or store jam
     public void cellar() throws InputMismatchException, NotOption {
-        System.out.println("Jam Cellar                   Day " + days + ", Week " + weeks);
-        System.out.println("===========================================");
-        System.out.println("Please select what you would like to do.");
+        divider("cellar");
         int input;
         
         do {
@@ -332,10 +308,7 @@ public class JamGame {
     public void greenhouse() throws InputMismatchException, NotOption {
         int cropsNeedWatering = getCropsNeedWatering();
         int cropsHarvestable = getCropsHarvestable();
-
-        System.out.println("Greenhouse                   Day " + days + ", Week " + weeks);
-        System.out.println("===========================================");
-        System.out.println("Please select what you would like to do.");
+        divider("greenhouse");
         System.out.println("1. Water crops    - " + cropsNeedWatering + " crops need watering");
         System.out.println("2. Harvest plants - " + cropsHarvestable + " crops can be harvested");
         System.out.println("0. Return to main menu");
@@ -415,9 +388,7 @@ public class JamGame {
     // MODIFIES: this
     // EFFECTS: sell jam or buy crops
     public void store() throws InputMismatchException, NotOption {
-        System.out.println("Store                        Day " + days + ", Week " + weeks);
-        System.out.println("===========================================");
-        System.out.println("Please select what you would like to do.");
+        divider("store");
         System.out.println("1. Sell jam");
         System.out.println("2. Buy seeds");
         System.out.println("3. Check promotions");
@@ -550,9 +521,7 @@ public class JamGame {
     // MODIFIES: this
     // EFFECTS: pass the day
     public void bedroom() throws InputMismatchException, NotOption {
-        System.out.println("Bedroom                      Day " + days + ", Week " + weeks);
-        System.out.println("===========================================");
-        System.out.println("Please select what you would like to do.");
+        divider("bedroom");
         System.err.println("1. Sleep");
         System.out.println("2. Check bills");
         System.out.println("0. Return to main menu");
@@ -645,7 +614,24 @@ public class JamGame {
 
     // EFFECTS: generates the screen title, divider, and dates
     public void divider(String location) {
-        //stub
+        if (location.equals("main")) {
+            System.out.print("Jam Simulator                ");
+        } else if (location.equals("kitchen")) {
+            System.out.print("Kitchen                      ");
+        } else if (location.equals("cellar")) {
+            System.out.print("Cellar                       ");
+        } else if (location.equals("greenhouse")) {
+            System.out.print("Greenhouse                   ");
+        } else if (location.equals("store")) {
+            System.out.print("Store                        ");
+        } else if (location.equals("bedroom")) {
+            System.out.print("Bedroom                      ");
+        } else {
+            System.out.print("SAVE/LOAD                    ");
+        }
+        System.out.println("Day " + gameState.getDays() + ", Week " + gameState.getWeeks());
+        System.out.println("===========================================");
+        System.out.println("Please select what you would like to do.");
     }
 
 }
