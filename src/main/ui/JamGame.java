@@ -12,25 +12,8 @@ import java.util.Random;
 
 // a game where you make and sell jam
 public class JamGame {
-    private int days;
-    private int weeks;
-
     private Scanner scanner;
     private boolean isRunning;
-
-    private ArrayList<Jam> cellarStorage;
-    private ArrayList<Jam> jamInventory;
-    private ArrayList<Fruit> fruitInventory;
-    private ArrayList<Fruit> crops;
-    private ArrayList<Jam> recipes;
-    private ArrayList<Jam> sold;
-
-    private double money;
-    private double quota;
-    private double totalMoney;
-    
-    private Fruit promoFruit;
-    private double promoRate;
 
     // EFFECTS: creates the JamGame object in the console + introduction
     public JamGame() {
@@ -70,7 +53,6 @@ public class JamGame {
         weeks = 1;
         isRunning = true;
 
-        cellarStorage = new ArrayList<>();
         jamInventory = new ArrayList<>();
         fruitInventory = new ArrayList<>();
         recipes = new ArrayList<>();
@@ -177,7 +159,7 @@ public class JamGame {
         } else {
             jam = new Jam(currentFlavours.get(0), currentFlavours.get(1), currentFlavours.get(2));
         }
-        storeJamChoice(jam);
+        recipes(jam);
 
         kitchen();
     }
@@ -234,26 +216,6 @@ public class JamGame {
         
         fruitInventory.get(input - 1).setQuantity(fruitAmount(name) - 1);
         return new Fruit(name);
-    }
-
-    // MODIFIES: this
-    // EFFECTS: choose where to store jam after it's been made
-    public void storeJamChoice(Jam jam) throws InputMismatchException, NotOption {
-        System.out.println("Where would you like to store your jam?");
-        System.out.println("1. Store in cellar");
-        System.out.println("2. Store in inventory \n");
-
-        int input = scanner.nextInt();
-
-        if (input == 1) {
-            cellarStorage.add(jam);
-        } else if (input == 2) {
-            jamInventory.add(jam);
-        } else if (input != 0) {
-            throw new NotOption();
-        }
-
-        recipes(jam);
     }
 
     // MODIFIES: this
@@ -557,11 +519,6 @@ public class JamGame {
                 current.setPromotion(promoRate);
             }
         }
-        for (Jam current : cellarStorage) {
-            if (current.getFlavours().contains(promoFruit)) {
-                current.setPromotion(promoRate);
-            }
-        }
         store();
     }
 
@@ -645,9 +602,6 @@ public class JamGame {
         for (Jam current : jamInventory) {
             current.setPromotion(1);
         }
-        for (Jam current : cellarStorage) {
-            current.setPromotion(1);
-        }
         promoFruit = generateDailyPromo();
         promoRate = Math.floor(generatePromoRate() * 100) / 100;
     }
@@ -687,6 +641,11 @@ public class JamGame {
     public void clear() {
         System.out.println("\033[2J");
         System.out.flush();
+    }
+
+    // EFFECTS: generates the screen title, divider, and dates
+    public void divider(String location) {
+        //stub
     }
 
 }
