@@ -27,46 +27,46 @@ public class Inventory {
     }
 
     
-    // EFFECTS:
+    // EFFECTS: returns the fruit in the users inventory
     public ArrayList<Fruit> getFruitInventory() {
         return null; //stub
     }
 
     // MODIFIES: this
-    // EFFECTS:
+    // EFFECTS: sets the fruitInventory of the user
     public void setFruitInventory(ArrayList<Fruit> fruitInventory) {
         //stub
     }
 
-    // EFFECTS:
+    // EFFECTS: returns the current crops of the user
     public ArrayList<Fruit> getCrops() {
         return null; //stub
     }
 
-    // MODIFIES:
-    // EFFECTS:
+    // MODIFIES: this
+    // EFFECTS: sets the current crops of user
     public void setCrops(ArrayList<Fruit> crops) {
         //stub
     }
 
-    // EFFECTS:
+    // EFFECTS: returns the recipes saved by the user
     public ArrayList<Jam> getRecipes() {
         return null; //stub
     }
 
-    // MODIFIES:
-    // EFFECTS:
+    // MODIFIES: this
+    // EFFECTS: sets the recipes of the user
     public void setRecipes(ArrayList<Jam> recipes) {
         //stub
     }
 
-    // EFFECTS:
+    // EFFECTS: returns the amount of money the user currently owns
     public double getMoney() {
         return 0; //stub
     }
 
-    // MODIFIES:
-    // EFFECTS:
+    // MODIFIES: this
+    // EFFECTS: sets the amount of money the user currently owns
     public void setMoney(double money) {
         //stub
     }
