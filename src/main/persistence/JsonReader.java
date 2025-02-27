@@ -1,6 +1,8 @@
 package persistence;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.stream.Stream;
 
 import org.json.JSONObject;
 
@@ -16,24 +18,34 @@ public class JsonReader {
 
     // EFFECTS: constructs a reader which will read the given source file
     public JsonReader(String source) {
-        //stub
+        this.source = source;
     }
 
 
     // EFFECTS: reads jamgame from file and returns it, throwing an
     //          IOException if an error occurs while reading data from file
     public JamGame read() throws IOException {
-        return null; //stub
+        String jsonData = readFile(source);
+        JSONObject jsonObject = new JSONObject(jsonData);
+        return parseJamGame(jsonObject);
     }
 
     // EFFECTS: reads source file and returns it as a string
     private String readFile(String source) throws IOException {
+        StringBuilder contentBuilder = new StringBuilder();
+
+        try (Stream<String> stream = Files.lines(Paths.get(source), StandardCharsets.UTF_8)) {
+            stream.forEach(s -> contentBuilder.append(s));
+        }
+
+        return contentBuilder.toString();
+    }
+
+    // EFFECTS: parses save from JSON object and returns it
+    private JamGame parseSave(JSONObject jsonObject) {
         return null; //stub
     }
 
-    // EFFECTS: parses jamgame from JSON object and returns jamgame on file
-    private JamGame parseJamGame(JSONObject jsonObject) {
-        return null; //stub
-    }
+
 
 }
