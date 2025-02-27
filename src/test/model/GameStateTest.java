@@ -19,8 +19,14 @@ public class GameStateTest {
     }
 
     @Test
-    void testInventory() {
-
+    void testGameState() {
+        assertEquals(1, test.getDays());
+        assertEquals(1, test.getWeeks());
+        assertEquals(new Fruit("Strawberry"), test.getPromoFruit());
+        assertEquals(1, test.getPromoRate(), 0.0001);
+        assertEquals(5, test.getQuota(), 0.0001);
+        assertEquals(new ArrayList<>(), test.getSold());
+        assertEquals(0, test.getTotalMoney(), 0.0001);
     }
 
     @Test
@@ -122,7 +128,7 @@ public class GameStateTest {
 
         ArrayList<Jam> temp = new ArrayList<>();
         temp.add(new Jam(new Fruit("Strawberry")));
-        
+
         test.setSold(temp);
         assertEquals(temp, test.getSold());
     }
