@@ -22,11 +22,11 @@ public class GameStateTest {
     void testGameState() {
         assertEquals(1, test.getDays());
         assertEquals(1, test.getWeeks());
-        assertEquals(new Fruit("Strawberry"), test.getPromoFruit());
+        assertEquals(null, test.getPromoFruit());
         assertEquals(1, test.getPromoRate(), 0.0001);
         assertEquals(5, test.getQuota(), 0.0001);
         assertEquals(new ArrayList<>(), test.getSold());
-        assertEquals(0, test.getTotalMoney(), 0.0001);
+        assertEquals(5, test.getTotalMoney(), 0.0001);
     }
 
     @Test
@@ -59,18 +59,17 @@ public class GameStateTest {
 
     @Test
     void testGetPromoFruit() {
-        assertEquals(new Fruit("Strawberry"), test.getPromoFruit());
-        // default promo fruit starts as a strawberry, gets changed as soon as
-        // program is run
+        assertEquals(null, test.getPromoFruit());
     }
 
     @Test
     void testSetPromoFruit() {
-        assertEquals(new Fruit("Strawberry"), test.getPromoFruit());
-        test.setPromoFruit(new Fruit("Strawberry"));
-        assertEquals(new Fruit("Strawberry"), test.getPromoFruit());
-        test.setPromoFruit(new Fruit("Blueberry"));
-        assertEquals(new Fruit("Blueberry"), test.getPromoFruit());
+        assertEquals(null, test.getPromoFruit());
+        test.setPromoFruit(null);
+        assertEquals(null, test.getPromoFruit());
+        Fruit fruit = new Fruit("Blueberry");
+        test.setPromoFruit(fruit);
+        assertEquals(fruit, test.getPromoFruit());
     }
 
     @Test
@@ -117,14 +116,14 @@ public class GameStateTest {
 
     @Test
     void testGetSold() {
-        assertEquals(null, test.getSold());
+        assertEquals(new ArrayList<>(), test.getSold());
     }
 
     @Test
     void testSetSold() {
-        assertEquals(null, test.getSold());
-        test.setSold(null);
-        assertEquals(null, test.getSold());
+        assertEquals(new ArrayList<>(), test.getSold());
+        test.setSold(new ArrayList<>());
+        assertEquals(new ArrayList<>(), test.getSold());
 
         ArrayList<Jam> temp = new ArrayList<>();
         temp.add(new Jam(new Fruit("Strawberry")));

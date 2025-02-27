@@ -16,8 +16,6 @@ public class GameState {
     public GameState() {
         days = 1;
         weeks = 1;
-        promoFruit = new Fruit("Strawberry");
-        // promoFruit starts as Strawberry for testing purposes
         promoRate = 1;
         quota = 5;
         totalMoney = 5;
