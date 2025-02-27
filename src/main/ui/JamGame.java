@@ -4,23 +4,32 @@ import model.Fruit;
 import model.GameState;
 import model.Inventory;
 import model.Jam;
+import model.Save;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 import exceptions.*;
 
 import java.util.Scanner;
-
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Random;
 
 // a game where you make and sell jam
 public class JamGame {
+    private static final String JSON_STORE = "./data/save.json";
+    private Save save;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
+
     private Scanner scanner;
     private boolean isRunning;
     private GameState gameState;
     private Inventory inventory;
 
     // EFFECTS: creates the JamGame object in the console + introduction
-    public JamGame() {
+    public JamGame() throws FileNotFoundException {
         init();
 
         System.out.print("Welcome to Jam Simulator!     ");
@@ -52,7 +61,11 @@ public class JamGame {
 
     // MODIFIES: this
     // EFFECTS: initializes the application
-    public void init() {
+    public void init() throws FileNotFoundException {
+        save = new Save(1);
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
+
         scanner = new Scanner(System.in);
         isRunning = true;
         gameState = new GameState();
@@ -626,18 +639,43 @@ public class JamGame {
 
     // EFFECTS: prints the save and load menu
     public void printSave() throws InputMismatchException, NotOption{
-        //stub
+        int input = scanner.nextInt();
+
+        divider("save");
+        System.out.println("1. Save current progress");
+        System.out.println("2. Load previous progress");
+        System.out.println("0. Cancel");
+
+        if (input == 1) {
+            saveJamGame();
+        } else if (input == 2) {
+            loadJamGame();
+        } else if (input != 0) {
+            throw new NotOption();
+        }
     }
 
     // EFFECTS: saves current user progress to a file
-    private void save() {
-        //stub
+    private void saveJamGame() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(save);
+            jsonWriter.close();
+            System.out.println("Saved SAVE FILE " + save.getSaveNumber() + " to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Cannot find file " + JSON_STORE);
+        }
     }
 
     // MODIFIES: this
     // EFFECTS: loads past user data from a file
-    private void load() {
-        //stub
+    private void loadJamGame() {
+        try {
+            save = jsonReader.read();
+            System.out.println("Loaded SAVE FILE " + save.getSaveNumber() + " from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Cannot read from file " + JSON_STORE);
+        }
     }
 
     // MODIFIES: this
