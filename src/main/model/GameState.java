@@ -14,83 +14,90 @@ public class GameState {
 
     // EFFECTS: constructs the current state of the game
     public GameState() {
-        //stub
+        days = 1;
+        weeks = 1;
+        promoFruit = new Fruit("Strawberry");
+        // promoFruit starts as Strawberry for testing purposes
+        promoRate = 1;
+        quota = 5;
+        totalMoney = 5;
+        sold = new ArrayList<>();
     }
 
     // EFFECTS: returns the current day
     public int getDays() {
-        return 0; //stub
+        return days;
     }
 
     // MODIFIES: this
     // EFFECTS: sets the current day
     public void setDays(int days) {
-        //stub
+        this.days = days;
     }
 
     // EFFECTS: returns the current week
     public int getWeeks() {
-        return 0; //stub
+        return weeks;
     }
 
     // MODIFIES: this
     // EFFECTS: sets the current week
     public void setWeeks(int weeks) {
-        //stub
+        this.weeks = weeks;
     }
 
     // EFFECTS: returns the current fruit that has a promotion
     public Fruit getPromoFruit() {
-        return null; //stub
+        return promoFruit;
     }
 
     // MODIFIES: this
     // EFFECTS: sets the current fruit that has a promotion
     public void setPromoFruit(Fruit promoFruit) {
-        //stub
+        this.promoFruit = promoFruit;
     }
 
     // EFFECTS: returns the daily promo rate for the promo fruit
     public double getPromoRate() {
-        return 0; //stub
+        return promoRate;
     }
 
     // MODIFIES: this
     // EFFECTS: sets the daily rate for the promo fruit
     public void setPromoRate(double promoRate) {
-        //stub
+        this.promoRate = promoRate;
     }
 
     // EFFECTS: returns the weekly quote
     public double getQuota() {
-        return 0; //stub
+        return quota;
     }
 
     // MODIFIES: this
     // EFFECTS: sets the weekly quota
     public void setQuota(double quota) {
-        //stub
+        this.quota = quota;
     }
 
     // EFFECTS: returns the total money the user has made
     public double getTotalMoney() {
-        return 0; //stub
+        return totalMoney;
     }
 
     // MODIFIES: this
     // EFFECTS: sets the total money the user has made
     public void setTotalMoney(double totalMoney) {
-        //stub
+        this.totalMoney = totalMoney;
     }
 
     // EFFECTS:
     public ArrayList<Jam> getSold() {
-        return null; //stub
+        return sold;
     }
 
     // MODIFIES: this
     // EFFECTS: sets the jam sold
-    public void setSold() {
-        //stub
+    public void setSold(ArrayList<Jam> sold) {
+        this.sold = sold;
     }
 }
