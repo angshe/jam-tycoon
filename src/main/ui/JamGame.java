@@ -624,6 +624,23 @@ public class JamGame {
         bedroom();
     }
 
+    // EFFECTS: prints the save and load menu
+    public void printSave() throws InputMismatchException, NotOption{
+        //stub
+    }
+
+    // EFFECTS: saves current user progress to a file
+    private void save() {
+        //stub
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads past user data from a file
+    private void load() {
+        //stub
+    }
+
+    // MODIFIES: this
     // EFFECTS: displays the game over screen
     public void gameOver() {
         System.out.print("GAME OVER                     ");
