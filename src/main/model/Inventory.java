@@ -13,7 +13,13 @@ public class Inventory {
     // EFFECTS: inventory constructor
     public Inventory() {
         jamInventory = new ArrayList<>();
+
         fruitInventory = new ArrayList<>();
+        fruitInventory.add(new Fruit("Strawberry"));
+        fruitInventory.add(new Fruit("Blueberry"));
+        fruitInventory.add(new Fruit("Grape"));
+        fruitInventory.add(new Fruit("Peach"));
+        
         crops = new ArrayList<>();
         recipes = new ArrayList<>();
         money = 5.00;

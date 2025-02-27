@@ -12,19 +12,30 @@ import java.util.ArrayList;
 
 public class InventoryTest {
     Inventory test;
+    ArrayList<Fruit> fruit;
 
     @BeforeEach
     void setup() {
         test = new Inventory();
+        fruit = new ArrayList<>();
+        fruit.add(new Fruit("Strawberry"));
+        fruit.add(new Fruit("Blueberry"));
+        fruit.add(new Fruit("Grape"));
+        fruit.add(new Fruit("Peach"));
+
     }
 
     @Test
     void testInventory() {
         assertEquals(new ArrayList<>(), test.getJamInventory());
-        assertEquals(new ArrayList<>(), test.getFruitInventory());
         assertEquals(new ArrayList<>(), test.getCrops());
         assertEquals(new ArrayList<>(), test.getRecipes());
         assertEquals(5, test.getMoney(), 0.0001);
+
+        assertEquals(fruit.get(0).getName(), test.getFruitInventory().get(0).getName());
+        assertEquals(fruit.get(1).getName(), test.getFruitInventory().get(1).getName());
+        assertEquals(fruit.get(2).getName(), test.getFruitInventory().get(2).getName());
+        assertEquals(fruit.get(3).getName(), test.getFruitInventory().get(3).getName());
     }
 
     @Test
@@ -46,19 +57,28 @@ public class InventoryTest {
 
     @Test
     void testGetFruitInventory() {
-        assertEquals(new ArrayList<>(), test.getFruitInventory());
+        assertEquals(fruit.get(0).getName(), test.getFruitInventory().get(0).getName());
+        assertEquals(fruit.get(1).getName(), test.getFruitInventory().get(1).getName());
+        assertEquals(fruit.get(2).getName(), test.getFruitInventory().get(2).getName());
+        assertEquals(fruit.get(3).getName(), test.getFruitInventory().get(3).getName());
     }
 
     @Test
     void testSetFruitInventory() {
-        assertEquals(new ArrayList<>(), test.getFruitInventory());
-        test.setFruitInventory(new ArrayList<>());
-        assertEquals(new ArrayList<>(), test.getFruitInventory());
-
-        ArrayList<Fruit> fruit = new ArrayList<>();
-        fruit.add(new Fruit("Strawberry"));
+        assertEquals(fruit.get(0).getName(), test.getFruitInventory().get(0).getName());
+        assertEquals(fruit.get(1).getName(), test.getFruitInventory().get(1).getName());
+        assertEquals(fruit.get(2).getName(), test.getFruitInventory().get(2).getName());
+        assertEquals(fruit.get(3).getName(), test.getFruitInventory().get(3).getName());
         test.setFruitInventory(fruit);
-        assertEquals(fruit, test.getFruitInventory());
+        assertEquals(fruit.get(0).getName(), test.getFruitInventory().get(0).getName());
+        assertEquals(fruit.get(1).getName(), test.getFruitInventory().get(1).getName());
+        assertEquals(fruit.get(2).getName(), test.getFruitInventory().get(2).getName());
+        assertEquals(fruit.get(3).getName(), test.getFruitInventory().get(3).getName());
+
+        ArrayList<Fruit> fruit2 = new ArrayList<>();
+        fruit2.add(new Fruit("Strawberry"));
+        test.setFruitInventory(fruit2);
+        assertEquals(fruit2, test.getFruitInventory());
     }
 
     @Test
