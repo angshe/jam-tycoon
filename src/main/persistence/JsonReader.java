@@ -46,6 +46,10 @@ public class JsonReader {
         return null; //stub
     }
 
-
+    // MODIFIES: save
+    // EFFECTS: parses data from JSON object and adds them to save
+    private void loadSave(Save save, JSONObject jsonObject) {
+        //stub
+    }
 
 }
