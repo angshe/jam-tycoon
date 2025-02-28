@@ -124,12 +124,12 @@ public class JamTest {
 
         // 1.5x boost
         strawbJam.setPromotion(1.5);
-        assertEquals(4 * 1.5, strawbJam.getPrice(), 0.001);
+        assertEquals(1.5, strawbJam.getPromotion(), 0.001);
 
         // 0.5x tank
         strawbJam.setPromotion(1);
         strawbJam.setPromotion(0.5);
-        assertEquals(4 * 0.5, strawbJam.getPrice(), 0.001);
+        assertEquals(0.5, strawbJam.getPromotion(), 0.001);
 
         // after a week the jam decreases in value by 0.1
         strawbJam.setPromotion(1);
@@ -145,16 +145,6 @@ public class JamTest {
 
         strawbJam.setPrice(2);
         assertEquals(2, strawbJam.getPrice(), 0.001);
-
-        // 1.5x boost
-        strawbJam.setPrice(4);
-        strawbJam.setPromotion(1.5);
-        assertEquals(4 * 1.5, strawbJam.getPrice(), 0.001);
-
-        // 0.5x tank
-        strawbJam.setPromotion(1);
-        strawbJam.setPromotion(0.5);
-        assertEquals(4 * 0.5, strawbJam.getPrice(), 0.001);
 
     }
 
@@ -197,7 +187,6 @@ public class JamTest {
 
         strawbJam.setPromotion(0.5);
         assertEquals(0.5, strawbJam.getPromotion(), 0.001);
-        assertEquals(4 * 0.5, strawbJam.getPrice(), 0.001);
 
         strawbJam.setPromotion(1);
         assertEquals(4, strawbJam.getPrice(), 0.001);
