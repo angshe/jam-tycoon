@@ -93,26 +93,21 @@ public class JamGameApp {
 
         input = scanner.nextInt();
         
+        clear();
+        
         if (input == 1) {
-            clear();
             kitchen();
         } else if (input == 2) {
-            clear();
             cellar();
         } else if (input == 3) {
-            clear();
             greenhouse();
         } else if (input == 4) {
-            clear();
             store();
         } else if (input == 5) {
-            clear();
             bedroom();
         } else if (input == 6) {
-            clear();
             printSave();
         } else if (input == 0) {
-            clear();
             isRunning = false;
         } else {
             throw new NotOption();
@@ -130,21 +125,18 @@ public class JamGameApp {
         
         input = scanner.nextInt();
 
+        clear();
         if (input == 1) {
-            clear();
             makeJam();
         } else if (input == 2) {
-            clear();
             viewRecipes();
         } else if (input == 3) {
-            clear();
             fruitInventory();
             kitchen();
-        } else if (input == 0) {
-            clear();
-        } else {
+        } else if (input != 0) {
             throw new NotOption();
         }
+        clear();
     }
 
     // MODIFIES: this
@@ -338,14 +330,12 @@ public class JamGameApp {
 
         input = scanner.nextInt();
 
+        clear();
         if (input == 1) {
-            clear();
             tendCrops();
         } else if (input == 2) {
-            clear();
             harvest();
         } else if (input == 3) {
-            clear();
             cropInventory();
         } else if (input != 0) {
             throw new NotOption();
@@ -376,7 +366,8 @@ public class JamGameApp {
             System.out.println("No crops planted");
         }
         for (Fruit current : jamGame.getInv().getCrops()) {
-            System.out.println(counter + ". " + current.getName() + " | Days Left: " + (current.getGrowTime() - current.getDaysGrown()) + 1);
+            int daysLeft = (current.getGrowTime() - current.getDaysGrown()) + 1;
+            System.out.println(counter + ". " + current.getName() + " | Days Left: " + daysLeft);
             counter++;
         }
         greenhouse();
@@ -393,18 +384,14 @@ public class JamGameApp {
 
         input = scanner.nextInt();
 
+        clear();
         if (input == 1) {
-            clear();
             sellJam();
         } else if (input == 2) {
-            clear();
             buySeeds();
         } else if (input == 3) {
-            clear();
             checkPromo();
-        } else if (input == 0) {
-            clear();
-        } else {
+        } else if (input != 0) {
             throw new NotOption();
         }
         clear();
@@ -449,7 +436,7 @@ public class JamGameApp {
         if (input <= 4 && input > 0) {
             try {
                 jamGame.spendMoney(input);
-            } catch(NoMoney e) {
+            } catch (NoMoney e) {
                 System.out.println("You don't have enough money!");
             }
         } else if (input != 0) {
@@ -478,11 +465,10 @@ public class JamGameApp {
         
         input = scanner.nextInt();
 
+        clear();
         if (input == 1) {
-            clear();
             sleep();
         } else if (input == 2) {
-            clear();
             checkBills();
         } else if (input != 0) {
             throw new NotOption();
@@ -546,6 +532,7 @@ public class JamGameApp {
         } else if (input != 0) {
             throw new NotOption();
         }
+        clear();
     }
 
     // EFFECTS: saves current user progress to a file
