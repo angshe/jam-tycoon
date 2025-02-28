@@ -64,7 +64,7 @@ public class GameStateTest {
         assertEquals(null, test.getPromoFruit());
         test.setPromoFruit(null);
         assertEquals(null, test.getPromoFruit());
-        Fruit fruit = new Fruit("Blueberry");
+        String fruit = "Blueberry";
         test.setPromoFruit(fruit);
         assertEquals(fruit, test.getPromoFruit());
     }
