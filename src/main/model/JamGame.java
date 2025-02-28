@@ -11,40 +11,43 @@ public class JamGame implements Writable {
     private Inventory inv;
 
     // EFFECTS: constructor for JamGame
-    public JamGame() {
-        //stub
+    public JamGame(GameState gameState, Inventory inv) {
+        this.gameState = gameState;
+        this.inv = inv;
     }
 
     // EFFECTS: returns the gameState
     public GameState getGameState() {
-        return null; //stub
+        return gameState;
     }
 
 
     // MODIFIES: this
     // EFFECTS: sets the gameState
     public void setGameState(GameState gameState) {
-        //stub
+        this.gameState = gameState;
     }
 
 
     // EFFECTS: returns the inventory
     public Inventory getInv() {
-        return null; //stub
+        return inv;
     }
 
 
     // MODIFIES: this
     // EFFECTS: sets the gameState
     public void setInv(Inventory inv) {
-        //stub
+        this.inv = inv;
     }
 
     // EFFECTS: implementing writable method
     @Override
     public JSONObject toJson() {
-        return null; //stub
-
+        JSONObject json = new JSONObject();
+        json.put("game state", gameState.toJson());
+        json.put("inv", inv.toJson());
+        return json;
     }
 
 }
