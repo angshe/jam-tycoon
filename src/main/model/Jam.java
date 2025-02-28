@@ -134,12 +134,24 @@ public class Jam implements Writable {
     // EFFECTS: implementing writable method
     @Override
     public JSONObject toJson() {
-        return null; //stub
+        JSONObject json = new JSONObject();
+        json.put("flavours", flavoursToJson());
+        json.put("price", price);
+        json.put("default price", defaultPrice);
+        json.put("days made", daysMade);
+        json.put("promo", promotion);
+        return json;
     }
 
     // EFFECTS: returns list of flavours as a JSON array
     private JSONArray flavoursToJson() {
-        return null; //stub
+        JSONArray jsonArray = new JSONArray();
+        
+        for (Fruit f : flavours) {
+            jsonArray.put(f.toJson());
+        }
+
+        return jsonArray;
     }
 
 

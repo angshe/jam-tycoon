@@ -122,6 +122,14 @@ public class Fruit implements Writable {
     // EFFECTS: implementing writable method
     @Override
     public JSONObject toJson() {
-        return null;//stub
+        JSONObject json = new JSONObject();
+        json.put("grow status", growingStatus);
+        json.put("watered status", wateredStatus);
+        json.put("name", name);
+        json.put("value", value);
+        json.put("grow time", growTime);
+        json.put("days grown", daysGrown);
+        json.put("quantity", quantity);
+        return json;
     }
 }

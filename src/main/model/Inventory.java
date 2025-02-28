@@ -89,26 +89,56 @@ public class Inventory implements Writable {
     // EFFECTS: implementing writable method
     @Override
     public JSONObject toJson() {
-        return null; //stub
+        JSONObject json = new JSONObject();
+        json.put("jam inv", jamInvToJson());
+        json.put("fruit inv", fruitInvToJson());
+        json.put("crops", cropsToJson());
+        json.put("recipes", recipesToJson());
+        json.put("money", money);
+        return json;
     }
 
     // EFFECTS: returns list of jam inventory as a JSON array
     private JSONArray jamInvToJson() {
-        return null; //stub
+        JSONArray jsonArray = new JSONArray();
+
+        for (Jam j : jamInventory) {
+            jsonArray.put(j.toJson());
+        }
+        
+        return jsonArray;
     }
 
     // EFFECTS: returns list of fruit inventory as a JSON array
     private JSONArray fruitInvToJson() {
-        return null; //stub
+        JSONArray jsonArray = new JSONArray();
+
+        for (Fruit f : fruitInventory) {
+            jsonArray.put(f.toJson());
+        }
+        
+        return jsonArray;
     }
 
     // EFFECTS: returns list of crops as a JSON array
     private JSONArray cropsToJson() {
-        return null; //stub
+        JSONArray jsonArray = new JSONArray();
+
+        for (Fruit c : crops) {
+            jsonArray.put(c.toJson());
+        }
+        
+        return jsonArray;
     }
 
     // EFFECTS: returns list of recipes as a JSON array
     private JSONArray recipesToJson() {
-        return null; //stub
+        JSONArray jsonArray = new JSONArray();
+
+        for (Jam j : recipes) {
+            jsonArray.put(j.toJson());
+        }
+        
+        return jsonArray;
     }
 }

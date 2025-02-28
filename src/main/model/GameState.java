@@ -11,7 +11,7 @@ import persistence.Writable;
 public class GameState implements Writable {
     private int days; 
     private int weeks; 
-    private Fruit promoFruit; 
+    private String promoFruit; 
     private double promoRate;
     private double quota;
     private double totalMoney;
@@ -50,13 +50,13 @@ public class GameState implements Writable {
     }
 
     // EFFECTS: returns the current fruit that has a promotion
-    public Fruit getPromoFruit() {
+    public String getPromoFruit() {
         return promoFruit;
     }
 
     // MODIFIES: this
     // EFFECTS: sets the current fruit that has a promotion
-    public void setPromoFruit(Fruit promoFruit) {
+    public void setPromoFruit(String promoFruit) {
         this.promoFruit = promoFruit;
     }
 
@@ -107,11 +107,26 @@ public class GameState implements Writable {
     // EFFECTS: implementing writable method
     @Override
     public JSONObject toJson() {
-        return null; //stub
+        JSONObject json = new JSONObject();
+        json.put("days", days);
+        json.put("weeks", weeks);
+        json.put("promo fruit", promoFruit);
+        json.put("promo rate", promoRate);
+        json.put("quota", quota);
+        json.put("total money", totalMoney);
+        json.put("sold", soldToJson());
+        return json;
+
     }
 
     // EFFECTS: returns list of sold items as a JSON array
     private JSONArray soldToJson() {
-        return null; //stub
+        JSONArray jsonArray = new JSONArray();
+
+        for (Jam j : sold) {
+            jsonArray.put(j.toJson());
+        }
+        
+        return jsonArray;
     }
 }
