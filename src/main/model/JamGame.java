@@ -3,7 +3,6 @@ package model;
 import java.util.ArrayList;
 import java.util.Random;
 
-import org.json.JSONArray;
 import org.json.JSONObject;
 
 import exceptions.NoMoney;
@@ -13,6 +12,7 @@ import persistence.Writable;
 public class JamGame implements Writable {
     private GameState gameState;
     private Inventory inventory;
+    private int name;
 
     // EFFECTS: constructor for JamGame
     public JamGame(GameState gameState, Inventory inventory) {
@@ -43,6 +43,17 @@ public class JamGame implements Writable {
     // EFFECTS: sets the gameState
     public void setInv(Inventory inventory) {
         this.inventory = inventory;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: sets the save file name of the current jamGame
+    public void setSaveName(int name) {
+        this.name = name;
+    }
+
+    // EFFECTS: returns the name of the current save file
+    public int getSaveName() {
+        return name;
     }
 
     // EFFECTS: takes in the name of a fruit and returns the amount of the named fruit owned
@@ -232,6 +243,7 @@ public class JamGame implements Writable {
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
+        json.put("save name", name);
         json.put("game state", gameState.toJson());
         json.put("inv", inventory.toJson());
         return json;

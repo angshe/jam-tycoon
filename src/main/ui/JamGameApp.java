@@ -516,7 +516,7 @@ public class JamGameApp {
     }
 
     // EFFECTS: prints the save and load menu
-    public void printSave() throws InputMismatchException, NotOption{
+    public void printSave() throws InputMismatchException, NotOption {
         divider("save");
         System.out.println("Please note that the program only saves after you close it!");
         System.out.println("1. Save current progress");

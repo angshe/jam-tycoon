@@ -21,7 +21,7 @@ import model.Jam;
 // https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo.git
 public class JsonReader {
     private String source;
-
+ 
     // EFFECTS: constructs a reader which will read the given source file
     public JsonReader(String source) {
         this.source = source;
@@ -49,6 +49,7 @@ public class JsonReader {
     // EFFECTS: parses JamGame from JSON object and returns it
     private JamGame parseJamGame(JSONObject jsonObject) {
         JamGame jg = new JamGame(new GameState(), new Inventory());
+        jg.setSaveName(jsonObject.getInt("save name"));
         addGameState(jg, jsonObject);
         addInventory(jg, jsonObject);
         return jg;
