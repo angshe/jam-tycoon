@@ -82,16 +82,8 @@ public class Jam implements Writable {
     // EFFECTS: returns the daily price of this jam on the current day
     public double getPrice() {
         double daysMadePrice = price * (1 - 0.1 * (daysMade / 7));
-
-        if (getPromotion() != 1) {
-            price = Math.floor(daysMadePrice * 100) / 100;
-            price = price * promotion;
-
-        } else {
-            price = Math.floor(daysMadePrice * 100) / 100;
-        }
         
-        return price;
+        return daysMadePrice;
     }
 
     // REQUIRES: price >= 0
