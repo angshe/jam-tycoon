@@ -2,14 +2,16 @@ package persistence;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.stream.Stream;
 
 import org.json.JSONObject;
 
-import ui.JamGame;
+import model.JamGame;
 import model.Fruit;
+import model.GameState;
+import model.Inventory;
 import model.Jam;
-import model.Save;
 
 // a reader that reads JamGame from JSON data stored in file
 // code is based on the example provided by the 210 Github: 
@@ -19,50 +21,60 @@ public class JsonReader {
 
     // EFFECTS: constructs a reader which will read the given source file
     public JsonReader(String source) {
-        this.source = source;
+        //stub
     }
-
 
     // EFFECTS: reads jamgame from file and returns it, throwing an
     //          IOException if an error occurs while reading data from file
     public JamGame read() throws IOException {
-        String jsonData = readFile(source);
-        JSONObject jsonObject = new JSONObject(jsonData);
-        return parseJamGame(jsonObject);
+        return null; //stub
     }
 
     // EFFECTS: reads source file and returns it as a string
     private String readFile(String source) throws IOException {
-        StringBuilder contentBuilder = new StringBuilder();
-
-        try (Stream<String> stream = Files.lines(Paths.get(source), StandardCharsets.UTF_8)) {
-            stream.forEach(s -> contentBuilder.append(s));
-        }
-
-        return contentBuilder.toString();
-    }
-
-    // EFFECTS: parses save from JSON object and returns it
-    private JamGame parseSave(JSONObject jsonObject) {
         return null; //stub
     }
 
-    // MODIFIES: save
-    // EFFECTS: parses data from JSON object and adds them to save
-    private void loadSave(Save save, JSONObject jsonObject) {
+    // EFFECTS: parses JamGame from JSON object and returns it
+    private JamGame parseJamGame(JSONObject jsonObject) {
+        return null; //stub
+    }
+
+    // MODIFIES: jg
+    // EFFECTS: parses gamestate from JSON object and adds them to workroom
+    private void addGameState(JamGame jg, JSONObject jsonObject) {
         //stub
     }
 
-    // MODIFIES: save
-    // EFFECTS: parses GameState info from JSON object and adds to save
-    private void addGameState() {
+    // MODIFIES: jg
+    // EFFECTS: parses inventory from JSON object and adds them to workroom
+    private void addInventory(JamGame jg, JSONObject jsonObject) {
         //stub
     }
 
-    // MODIFIES: save
-    // EFFECTS: parses Inventory info from JSON object and adds to save
-    private void addInventory() {
-        
+    // MODIFIES: jg
+    // EFFECTS: parses a jamList from JSON object and adds them to workroom
+    private void addJamList(JamGame jg, JSONObject jsonObject, String name) {
+        //stub
     }
+
+    // MODIFIES: jg
+    // EFFECTS: parses a fruitlist from JSON object and adds them to workroom
+    private void addFruitList(JamGame jg, JSONObject jsonObject, String name) {
+        //stub
+    }
+
+    // MODIFIES: jg
+    // EFFECTS:  parses jam from JSON object and adds them to workroom
+    private void addJam(JamGame jg, JSONObject jsonObject) {
+        //stub
+    }
+
+    // MODIFIES: jg
+    // EFFECTS: parses fruit from JSON object and adds them to workroom
+    private void addFruit(JamGame jg, JSONObject jsonObject) {
+        //stub
+    }
+
 
 }
