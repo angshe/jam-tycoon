@@ -2,8 +2,12 @@ package model;
 
 import java.util.ArrayList;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // a class which holds the values set for each day
-public class GameState {
+public class GameState implements Writable {
     private int days; 
     private int weeks; 
     private Fruit promoFruit; 
@@ -97,5 +101,12 @@ public class GameState {
     // EFFECTS: sets the jam sold
     public void setSold(ArrayList<Jam> sold) {
         this.sold = sold;
+    }
+
+    // EFFECTS: implementing writable method
+    // EFFECTS: implementing writable method
+    @Override
+    public JSONObject toJson() {
+        return null; //stub
     }
 }

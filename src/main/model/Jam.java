@@ -2,8 +2,12 @@ package model;
 
 import java.util.ArrayList;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // creates the properties of the jam objects
-public class Jam {
+public class Jam implements Writable {
 
     private ArrayList<Fruit> flavours;
     private double price;
@@ -122,8 +126,15 @@ public class Jam {
         if (promotion == 1) {
             price = defaultPrice;
         }
+
+    
     }
 
+    // EFFECTS: implementing writable method
+    @Override
+    public JSONObject toJson() {
+        return null; //stub
+    }
 
 
 

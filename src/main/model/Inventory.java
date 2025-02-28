@@ -2,8 +2,12 @@ package model;
 
 import java.util.ArrayList;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // a class which preserves all of the items in a user's inventory
-public class Inventory {
+public class Inventory implements Writable {
     private ArrayList<Jam> jamInventory;
     private ArrayList<Fruit> fruitInventory;
     private ArrayList<Fruit> crops;
@@ -79,5 +83,11 @@ public class Inventory {
     // EFFECTS: sets the amount of money the user currently owns
     public void setMoney(double money) {
         this.money = money;
+    }
+
+    // EFFECTS: implementing writable method
+    @Override
+    public JSONObject toJson() {
+        return null; //stub
     }
 }

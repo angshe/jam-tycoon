@@ -1,8 +1,12 @@
 
 package model;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // creates the properties of the fruit objects
-public class Fruit {
+public class Fruit implements Writable {
 
     private boolean growingStatus; // if the plant can be harvested or not
     private boolean wateredStatus;
@@ -113,5 +117,11 @@ public class Fruit {
     // EFFECTS: sets the quantity of this fruit
     public void setQuantity(int quantity) {
         this.quantity = quantity;
+    }
+
+    // EFFECTS: implementing writable method
+    @Override
+    public JSONObject toJson() {
+        return null;//stub
     }
 }
