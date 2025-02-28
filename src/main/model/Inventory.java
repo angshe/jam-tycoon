@@ -2,6 +2,7 @@ package model;
 
 import java.util.ArrayList;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import persistence.Writable;
@@ -88,6 +89,26 @@ public class Inventory implements Writable {
     // EFFECTS: implementing writable method
     @Override
     public JSONObject toJson() {
+        return null; //stub
+    }
+
+    // EFFECTS: returns list of jam inventory as a JSON array
+    private JSONArray jamInvToJson() {
+        return null; //stub
+    }
+
+    // EFFECTS: returns list of fruit inventory as a JSON array
+    private JSONArray fruitInvToJson() {
+        return null; //stub
+    }
+
+    // EFFECTS: returns list of crops as a JSON array
+    private JSONArray cropsToJson() {
+        return null; //stub
+    }
+
+    // EFFECTS: returns list of recipes as a JSON array
+    private JSONArray recipesToJson() {
         return null; //stub
     }
 }

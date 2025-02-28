@@ -2,6 +2,7 @@ package model;
 
 import java.util.ArrayList;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import persistence.Writable;
@@ -104,9 +105,13 @@ public class GameState implements Writable {
     }
 
     // EFFECTS: implementing writable method
-    // EFFECTS: implementing writable method
     @Override
     public JSONObject toJson() {
+        return null; //stub
+    }
+
+    // EFFECTS: returns list of sold items as a JSON array
+    private JSONArray soldToJson() {
         return null; //stub
     }
 }

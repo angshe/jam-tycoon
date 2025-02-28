@@ -2,6 +2,7 @@ package model;
 
 import java.util.ArrayList;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import persistence.Writable;
@@ -133,6 +134,11 @@ public class Jam implements Writable {
     // EFFECTS: implementing writable method
     @Override
     public JSONObject toJson() {
+        return null; //stub
+    }
+
+    // EFFECTS: returns list of flavours as a JSON array
+    private JSONArray flavoursToJson() {
         return null; //stub
     }
 
