@@ -10,7 +10,7 @@ public class Main {
         try {
             new JamGameApp();
         } catch (FileNotFoundException e) {
-            System.out.println("Load file could not be found!");
+            System.out.println("Save file could not be found!");
         }
         
     }
