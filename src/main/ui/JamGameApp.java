@@ -26,9 +26,8 @@ public class JamGameApp {
     private int input;
     private boolean isRunning;
 
-    private GameState gameState;
-    private Inventory inventory;
     private JamGame jamGame;
+    private int name;
 
     // EFFECTS: creates the JamGame object in the console + introduction
     public JamGameApp() throws FileNotFoundException {
@@ -69,13 +68,11 @@ public class JamGameApp {
 
         scanner = new Scanner(System.in);
         isRunning = true;
+        jamGame = new JamGame(new GameState(), new Inventory());
+        name = 1;
 
-        gameState = new GameState();
-        inventory = new Inventory();
-        jamGame = new JamGame(gameState, inventory);
-
-        gameState.setPromoFruit(jamGame.generateDailyPromo());
-        gameState.setPromoRate(Math.floor((new Random().nextDouble() + 1) * 100) / 100);
+        jamGame.getGameState().setPromoFruit(jamGame.generateDailyPromo());
+        jamGame.getGameState().setPromoRate(Math.floor((new Random().nextDouble() + 1) * 100) / 100);
     }
 
     // EFFECTS: displays the main menu's commands
@@ -142,6 +139,7 @@ public class JamGameApp {
         } else if (input == 3) {
             clear();
             fruitInventory();
+            kitchen();
         } else if (input == 0) {
             clear();
         } else {
@@ -153,6 +151,7 @@ public class JamGameApp {
     // EFFECTS: starts the jam making process for the user
     public void makeJam() throws InputMismatchException, IndexOutOfBoundsException, NotOption {
         divider("kitchen");
+
         Jam jam;
         ArrayList<Fruit> currentFlavours = addFlavour(new ArrayList<>());
         if (currentFlavours.size() == 1) {
@@ -162,6 +161,7 @@ public class JamGameApp {
         } else {
             jam = new Jam(currentFlavours.get(0), currentFlavours.get(1), currentFlavours.get(2));
         }
+        jamGame.getInv().getJamInventory().add(jam);
         recipes(jam);
         kitchen();
     }
@@ -219,7 +219,7 @@ public class JamGameApp {
         } 
         
         // minuses one from the quantity of the fruit used
-        inventory.getFruitInventory().get(input2 - 1).setQuantity(jamGame.fruitAmount(name) - 1);
+        jamGame.getInv().getFruitInventory().get(input2 - 1).setQuantity(jamGame.fruitAmount(name) - 1);
 
         return new Fruit(name);
     }
@@ -234,7 +234,7 @@ public class JamGameApp {
         input = scanner.nextInt();
 
         if (input == 1) {
-            inventory.getRecipes().add(jam);
+            jamGame.getInv().getRecipes().add(jam);
         } else if (input != 2) {
             throw new NotOption();
         }
@@ -244,16 +244,16 @@ public class JamGameApp {
     public void viewRecipes() throws NotOption {
         int counter = 1;
         
-        input = scanner.nextInt();
-
-        if (inventory.getRecipes().isEmpty()) {
+        if (jamGame.getInv().getRecipes().isEmpty()) {
             System.out.println("Empty");
         } else {
-            for (Jam current : inventory.getRecipes()) {
+            for (Jam current : jamGame.getInv().getRecipes()) {
                 System.out.println(counter + ". " + getStringFlavours(current) + " jam | Price: " + current.getPrice());
             }
         }
         System.out.println("0. Return to main menu");
+                
+        input = scanner.nextInt();
 
         if (input == 0) {
             kitchen();
@@ -289,11 +289,11 @@ public class JamGameApp {
     public void jamInventory() throws InputMismatchException {
         int counter = 1;
 
-        if (!inventory.getJamInventory().isEmpty()) {
+        if (!jamGame.getInv().getJamInventory().isEmpty()) {
             counter = 1;
 
-            for (Jam current : inventory.getJamInventory()) {
-                System.out.println(counter + ". " + getStringFlavours(current));
+            for (Jam current : jamGame.getInv().getJamInventory()) {
+                System.out.println(counter + ". " + getStringFlavours(current) + " jam | Price: " + current.getPrice());
                 counter++;
             }
         } else {
@@ -313,11 +313,9 @@ public class JamGameApp {
 
     // EFFECTS: takes a jam and returns a string of all of its flavours.
     public String getStringFlavours(Jam jam) {
-        String flavours = "";
+        String flavours = jam.getFlavours().get(0).getName();
 
-        if (jam.getFlavours().size() == 1) {
-            flavours = jam.getFlavours().get(0).getName();
-        } else {
+        if (jam.getFlavours().size() > 1) {
             for (int x = 0; x < jam.getFlavours().size(); x++) {
                 flavours = flavours + ", " + jam.getFlavours().get(x).getName();
             }
@@ -335,6 +333,7 @@ public class JamGameApp {
         divider("greenhouse");
         System.out.println("1. Water crops    - " + cropsNeedWatering + " crops need watering");
         System.out.println("2. Harvest plants - " + cropsHarvestable + " crops can be harvested");
+        System.out.println("3. Inspect crops  - " + "check growing crops");
         System.out.println("0. Return to main menu");
 
         input = scanner.nextInt();
@@ -345,11 +344,13 @@ public class JamGameApp {
         } else if (input == 2) {
             clear();
             harvest();
-        } else if (input == 0) {
+        } else if (input == 3) {
             clear();
-        } else {
+            cropInventory();
+        } else if (input != 0) {
             throw new NotOption();
         }
+        clear();
     }
 
     // MODIFIES: this
@@ -365,6 +366,19 @@ public class JamGameApp {
     public void harvest() throws InputMismatchException, NotOption {
         jamGame.harvestCrops();
         System.out.println("All crops were harvested!");
+        greenhouse();
+    }
+
+    // EFFECTS: displays all crops with their names and days til grown
+    public void cropInventory() throws InputMismatchException, NotOption {
+        int counter = 1;
+        if (jamGame.getInv().getCrops().isEmpty()) {
+            System.out.println("No crops planted");
+        }
+        for (Fruit current : jamGame.getInv().getCrops()) {
+            System.out.println(counter + ". " + current.getName() + " | Days Left: " + (current.getGrowTime() - current.getDaysGrown()) + 1);
+            counter++;
+        }
         greenhouse();
     }
 
@@ -393,6 +407,7 @@ public class JamGameApp {
         } else {
             throw new NotOption();
         }
+        clear();
     }
 
     // MODIFIES: this
@@ -401,16 +416,16 @@ public class JamGameApp {
         int counter = 1;
 
         System.out.println("Select a jam to sell.");
-        for (Jam current : inventory.getJamInventory()) {
-            System.out.println(counter + ". " + getStringFlavours(current));
+        for (Jam current : jamGame.getInv().getJamInventory()) {
+            System.out.println(counter + ". " + getStringFlavours(current) + " jam | Price: " + current.getPrice());
             counter++;
         }
         System.out.println("0. Cancel");
 
         input = scanner.nextInt();
 
-        if (input <= inventory.getJamInventory().size() && input > 0) {
-            jamGame.sell(inventory.getJamInventory().get(input - 1));
+        if (input <= jamGame.getInv().getJamInventory().size() && input > 0) {
+            jamGame.sell(jamGame.getInv().getJamInventory().get(input - 1));
             System.out.println("Sold!");
         } else if (input != 0) {
             throw new NotOption();
@@ -422,7 +437,7 @@ public class JamGameApp {
     // MODIFIES: this
     // EFFECTS: displays storefront and allows users to select a seed to buy
     public void buySeeds() throws InputMismatchException, NotOption {
-        System.out.println("You have $" + inventory.getMoney());
+        System.out.println("You have $" + jamGame.getInv().getMoney());
         System.out.println("1. ($2.00) Strawberry seeds - 3 days");
         System.out.println("2. ($1.00) Blueberry seeds  - 1 day");
         System.out.println("3. ($1.20) Grape seeds      - 2 days");
@@ -446,8 +461,8 @@ public class JamGameApp {
 
     // EFFECTS: check the most popular jam flavour right now
     public void checkPromo() throws InputMismatchException, NotOption {
-        System.out.println(gameState.getPromoFruit() + " jams are very popular today!");
-        System.out.println("These jams are worth " + gameState.getPromoRate() + "x more!");
+        System.out.println(jamGame.getGameState().getPromoFruit() + " jams are very popular today!");
+        System.out.println("These jams are worth " + jamGame.getGameState().getPromoRate() + "x more!");
 
         jamGame.updateJamPrices();
         store();
@@ -469,11 +484,10 @@ public class JamGameApp {
         } else if (input == 2) {
             clear();
             checkBills();
-        } else if (input == 0) {
-            clear();
-        } else {
+        } else if (input != 0) {
             throw new NotOption();
         }
+        clear();
     }
 
     // MODIFIES: this
@@ -495,7 +509,7 @@ public class JamGameApp {
     // MODIFIES: this
     // EFFECTS: check and pay your weekly bills
     public void checkBills() throws InputMismatchException, NotOption {
-        System.out.println("You need to pay $" + gameState.getQuota() + " for this week.");
+        System.out.println("You need to pay $" + jamGame.getGameState().getQuota() + " for this week.");
         System.out.println("1. Pay your bills");
         System.out.println("0. Cancel");
 
@@ -540,9 +554,11 @@ public class JamGameApp {
             jsonWriter.open();
             jsonWriter.write(jamGame);
             jsonWriter.close();
-            System.out.println("Saved to " + JSON_STORE);
+            jamGame.setSaveName(name);
+            System.out.println("Saved to SAVE FILE " + jamGame.getSaveName() + " from " + JSON_STORE);
+            name++;
         } catch (FileNotFoundException e) {
-            System.out.println("Cannot find file " + JSON_STORE);
+            System.out.println("Cannot find SAVE FILE " + jamGame.getSaveName() + JSON_STORE);
         }
     }
 
@@ -551,9 +567,9 @@ public class JamGameApp {
     private void loadJamGame() {
         try {
             jamGame = jsonReader.read();
-            System.out.println("Loaded save from " + JSON_STORE);
+            System.out.println("Loaded SAVE FILE " + jamGame.getSaveName() + JSON_STORE);
         } catch (IOException e) {
-            System.out.println("Cannot read from file " + JSON_STORE);
+            System.out.println("Cannot read from SAVE FILE " + jamGame.getSaveName() + JSON_STORE);
         }
     }
 
@@ -561,9 +577,9 @@ public class JamGameApp {
     // EFFECTS: displays the game over screen
     public void gameOver() {
         System.out.print("GAME OVER                     ");
-        divider("");
+        System.out.println("===========================================");
         System.out.println("Thank you for playing!");
-        System.out.println("You made a total of $" + gameState.getTotalMoney() + ".");
+        System.out.println("You made a total of $" + jamGame.getGameState().getTotalMoney() + ".");
         isRunning = false;
     }
 
@@ -590,7 +606,7 @@ public class JamGameApp {
         } else if (location.equals("save")) {
             System.out.print("SAVE/LOAD                    ");
         }
-        System.out.println("Day " + gameState.getDays() + ", Week " + gameState.getWeeks());
+        System.out.println("Day " + jamGame.getGameState().getDays() + ", Week " + jamGame.getGameState().getWeeks());
         System.out.println("===========================================");
         System.out.println("Please select what you would like to do.");
     }
