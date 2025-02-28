@@ -15,6 +15,31 @@ public class JamGame implements Writable {
         //stub
     }
 
+    // EFFECTS: returns the gameState
+    public GameState getGameState() {
+        return null; //stub
+    }
+
+
+    // MODIFIES: this
+    // EFFECTS: sets the gameState
+    public void setGameState(GameState gameState) {
+        //stub
+    }
+
+
+    // EFFECTS: returns the inventory
+    public Inventory getInv() {
+        return null; //stub
+    }
+
+
+    // MODIFIES: this
+    // EFFECTS: sets the gameState
+    public void setInv(Inventory inv) {
+        //stub
+    }
+
     // EFFECTS: implementing writable method
     @Override
     public JSONObject toJson() {
