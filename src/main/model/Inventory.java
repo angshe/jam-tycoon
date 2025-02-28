@@ -90,19 +90,19 @@ public class Inventory implements Writable {
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
-        json.put("jam inv", jamInvToJson());
-        json.put("fruit inv", fruitInvToJson());
-        json.put("crops", cropsToJson());
-        json.put("recipes", recipesToJson());
+        json.put("jam inv", jamToJson(jamInventory));
+        json.put("fruit inv", fruitToJson(fruitInventory));
+        json.put("crops", fruitToJson(crops));
+        json.put("recipes", jamToJson(recipes));
         json.put("money", money);
         return json;
     }
 
     // EFFECTS: returns list of jam inventory as a JSON array
-    private JSONArray jamInvToJson() {
+    private JSONArray jamToJson(ArrayList<Jam> jamList) {
         JSONArray jsonArray = new JSONArray();
 
-        for (Jam j : jamInventory) {
+        for (Jam j : jamList) {
             jsonArray.put(j.toJson());
         }
         
@@ -110,33 +110,11 @@ public class Inventory implements Writable {
     }
 
     // EFFECTS: returns list of fruit inventory as a JSON array
-    private JSONArray fruitInvToJson() {
+    private JSONArray fruitToJson(ArrayList<Fruit> fruitList) {
         JSONArray jsonArray = new JSONArray();
 
-        for (Fruit f : fruitInventory) {
+        for (Fruit f : fruitList) {
             jsonArray.put(f.toJson());
-        }
-        
-        return jsonArray;
-    }
-
-    // EFFECTS: returns list of crops as a JSON array
-    private JSONArray cropsToJson() {
-        JSONArray jsonArray = new JSONArray();
-
-        for (Fruit c : crops) {
-            jsonArray.put(c.toJson());
-        }
-        
-        return jsonArray;
-    }
-
-    // EFFECTS: returns list of recipes as a JSON array
-    private JSONArray recipesToJson() {
-        JSONArray jsonArray = new JSONArray();
-
-        for (Jam j : recipes) {
-            jsonArray.put(j.toJson());
         }
         
         return jsonArray;
