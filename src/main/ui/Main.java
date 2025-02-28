@@ -8,7 +8,7 @@ public class Main {
     // EFFECTS: starts the game loop
     public static void main(String[] args) throws Exception {
         try {
-            new JamGame();
+            new JamGameApp();
         } catch (FileNotFoundException e) {
             System.out.println("Load file could not be found!");
         }
