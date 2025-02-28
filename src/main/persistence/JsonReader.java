@@ -9,6 +9,7 @@ import org.json.JSONObject;
 import ui.JamGame;
 import model.Fruit;
 import model.Jam;
+import model.Save;
 
 // a reader that reads JamGame from JSON data stored in file
 // code is based on the example provided by the 210 Github: 
@@ -50,6 +51,18 @@ public class JsonReader {
     // EFFECTS: parses data from JSON object and adds them to save
     private void loadSave(Save save, JSONObject jsonObject) {
         //stub
+    }
+
+    // MODIFIES: save
+    // EFFECTS: parses GameState info from JSON object and adds to save
+    private void addGameState() {
+        //stub
+    }
+
+    // MODIFIES: save
+    // EFFECTS: parses Inventory info from JSON object and adds to save
+    private void addInventory() {
+        
     }
 
 }
