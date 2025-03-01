@@ -563,7 +563,7 @@ public class JamGameApp {
     // MODIFIES: this
     // EFFECTS: displays the game over screen
     public void gameOver() {
-        System.out.print("GAME OVER                     ");
+        System.out.println("GAME OVER                     ");
         System.out.println("===========================================");
         System.out.println("Thank you for playing!");
         System.out.println("You made a total of $" + jamGame.getGameState().getTotalMoney() + ".");

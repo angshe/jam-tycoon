@@ -1,0 +1,104 @@
+{
+    "inv": {
+        "recipes": [],
+        "money": 10,
+        "fruit inv": [
+            {
+                "quantity": 30,
+                "grow time": 3,
+                "days grown": 1,
+                "name": "Strawberry",
+                "grow status": true,
+                "watered status": false,
+                "value": 2
+            },
+            {
+                "quantity": 2,
+                "grow time": 1,
+                "days grown": 1,
+                "name": "Blueberry",
+                "grow status": true,
+                "watered status": false,
+                "value": 1
+            },
+            {
+                "quantity": 0,
+                "grow time": 2,
+                "days grown": 1,
+                "name": "Grape",
+                "grow status": true,
+                "watered status": false,
+                "value": 1.2
+            },
+            {
+                "quantity": 1,
+                "grow time": 6,
+                "days grown": 1,
+                "name": "Peach",
+                "grow status": true,
+                "watered status": false,
+                "value": 4.5
+            }
+        ],
+        "crops": [{
+            "quantity": 0,
+            "grow time": 3,
+            "days grown": 1,
+            "name": "Strawberry",
+            "grow status": true,
+            "watered status": false,
+            "value": 2
+        },
+        {
+            "quantity": 0,
+            "grow time": 3,
+            "days grown": 1,
+            "name": "Strawberry",
+            "grow status": true,
+            "watered status": false,
+            "value": 2
+        },
+        {
+            "quantity": 0,
+            "grow time": 1,
+            "days grown": 1,
+            "name": "Grape",
+            "grow status": true,
+            "watered status": false,
+            "value": 2
+        }],
+        "jam inv": []
+    },
+    "save name": 0,
+    "game state": {
+        "sold": [{
+            "flavours": [{
+                "quantity": 1,
+                "grow time": 6,
+                "days grown": 1,
+                "name": "Peach",
+                "grow status": true,
+                "watered status": false,
+                "value": 4.5
+            }, 
+            {                
+                "quantity": 2,
+                "grow time": 1,
+                "days grown": 1,
+                "name": "Blueberry",
+                "grow status": true,
+                "watered status": false,
+                "value": 1
+            }],
+            "price": 7.56,
+            "days made": 10,
+            "promo": 1
+        }],
+        "weeks": 1,
+        "promo fruit": "Peach",
+        "promo rate": 1.9,
+        "quota": 5,
+        "days": 1,
+        "total money": 5
+    }
+}
