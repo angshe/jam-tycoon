@@ -8,6 +8,7 @@ import exceptions.NoMoney;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.ArrayList;
+import java.util.List;
 
 class JamGameTest {
 
@@ -119,11 +120,82 @@ class JamGameTest {
         inventory.setMoney(5);
         try {
             jamGame.spendMoney(1);
+            assertEquals(3, inventory.getMoney());
+            assertEquals(1, inventory.getCrops().size());
+            assertEquals("Strawberry", inventory.getCrops().get(0).getName());
         } catch (NoMoney e) {
-            fail("Shouldn't happen");
+            fail();
         }
-        assertEquals(3, inventory.getMoney());
-        assertEquals(1, inventory.getCrops().size());
+
+        inventory.setMoney(0.1);
+        try {
+            jamGame.spendMoney(1);
+            assertEquals(0.1, inventory.getMoney());
+            assertEquals(1, inventory.getCrops().size());
+            fail();
+        } catch (NoMoney e) {
+            assertTrue(true);
+        }
+
+        inventory.setMoney(5);
+        try {
+            jamGame.spendMoney(2);
+            assertEquals(4, inventory.getMoney());
+            assertEquals(2, inventory.getCrops().size());
+            assertEquals("Blueberry", inventory.getCrops().get(1).getName());
+        } catch (NoMoney e) {
+            fail();
+        }
+
+        inventory.setMoney(0.1);
+        try {
+            jamGame.spendMoney(2);
+            assertEquals(0.1, inventory.getMoney());
+            assertEquals(2, inventory.getCrops().size());
+            fail();
+        } catch (NoMoney e) {
+            assertTrue(true);
+        }
+
+        inventory.setMoney(5);
+        try {
+        jamGame.spendMoney(3);
+            assertEquals(5-1.2, inventory.getMoney());
+            assertEquals(3, inventory.getCrops().size());
+            assertEquals("Grape", inventory.getCrops().get(2).getName());
+        } catch (NoMoney e) {
+            fail();
+        }
+
+        inventory.setMoney(0.1);
+        try {
+            jamGame.spendMoney(3);
+            assertEquals(0.1, inventory.getMoney());
+            assertEquals(3, inventory.getCrops().size());
+            fail();
+        } catch (NoMoney e) {
+            assertTrue(true);
+        }
+
+        inventory.setMoney(5);
+        try {
+        jamGame.spendMoney(4);
+            assertEquals(0.5, inventory.getMoney());
+            assertEquals(4, inventory.getCrops().size());
+            assertEquals("Peach", inventory.getCrops().get(3).getName());
+        } catch (NoMoney e) {
+            fail();
+        }
+
+        inventory.setMoney(0.1);
+        try {
+            jamGame.spendMoney(4);
+            assertEquals(0.1, inventory.getMoney());
+            assertEquals(4, inventory.getCrops().size());
+            fail();
+        } catch (NoMoney e) {
+            assertTrue(true);
+        }
 
         inventory.setMoney(1);
         inventory.setCrops(new ArrayList<>());
@@ -135,6 +207,51 @@ class JamGameTest {
         }
         assertEquals(1, inventory.getMoney());
         assertEquals(0, inventory.getCrops().size());
+    }
+
+    @Test
+    void testUpdateJamPrices() {
+        inventory.getJamInventory().add(new Jam(new Fruit("Strawberry")));
+        inventory.getJamInventory().add(new Jam(new Fruit("Blueberry")));
+
+        gameState.setPromoFruit("Strawberry");
+        gameState.setPromoRate(1.5);
+        jamGame.updateJamPrices();
+
+        assertEquals(6.0, inventory.getJamInventory().get(0).getPrice(), 0.01);
+        assertEquals(2.0, inventory.getJamInventory().get(1).getPrice(), 0.01);
+    }
+
+    @Test
+    void testMetQuota() {
+        try {
+            gameState.setDays(7);
+            gameState.setQuota(3);
+            jamGame.metQuota();
+            fail();
+        } catch (NoMoney e) {
+            assertTrue(true);
+        }
+
+        try {
+            gameState.setDays(1);
+            gameState.setWeeks(2);
+            gameState.setQuota(0);
+            jamGame.metQuota();
+            assertEquals(15, gameState.getQuota());
+        } catch (NoMoney e) {
+            fail();
+        }
+
+        try {
+            gameState.setDays(3);
+            gameState.setQuota(5);
+            gameState.setWeeks(2);
+            jamGame.metQuota();
+            assertEquals(5, gameState.getQuota());
+        } catch (NoMoney e) {
+            fail();
+        }
     }
 
 }

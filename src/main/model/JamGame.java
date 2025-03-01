@@ -166,6 +166,7 @@ public class JamGame implements Writable {
                 if (current.getFlavours().get(x).getName().equals(gameState.getPromoFruit())) {
                     // i am so sorry for this disgusting if statement ;_;
                     current.setPromotion(gameState.getPromoRate());
+                    current.setPrice(current.getPrice() * current.getPromotion());
                 }
             }
         }
