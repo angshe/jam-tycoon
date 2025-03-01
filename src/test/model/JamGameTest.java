@@ -53,6 +53,8 @@ class JamGameTest {
         assertEquals(0, inventory.getFruitInventory().get(0).getQuantity());
         inventory.getFruitInventory().get(0).setQuantity(20);
         assertEquals(20, inventory.getFruitInventory().get(0).getQuantity());
+
+        assertEquals(0, jamGame.fruitAmount("Blah"));
     }
 
     @Test
@@ -63,6 +65,10 @@ class JamGameTest {
         
         assertEquals(1, jamGame.getCropsNeedWatering());
         strawberry.setWateredStatus(true);
+        assertEquals(0, jamGame.getCropsNeedWatering());
+
+        inventory.getCrops().get(0).setGrowingStatus(false);
+        inventory.getCrops().get(0).setWateredStatus(false);
         assertEquals(0, jamGame.getCropsNeedWatering());
     }
 
@@ -86,6 +92,10 @@ class JamGameTest {
         assertFalse(peach.getWateredStatus());
         jamGame.water();
         assertTrue(peach.getWateredStatus());
+
+        peach.setWateredStatus(true);
+        jamGame.water();
+        assertTrue(peach.getWateredStatus());
     }
 
     @Test
@@ -97,6 +107,11 @@ class JamGameTest {
         jamGame.harvestCrops();
         assertEquals(1, jamGame.fruitAmount("Grape")); // Harvested fruit increases count
         assertTrue(inventory.getCrops().isEmpty()); // Crop should be removed after harvest
+
+        grape.setGrowingStatus(true);
+        inventory.getCrops().add(grape);
+        jamGame.harvestCrops();
+        assertEquals(1, inventory.getCrops().size());
     }
 
     @Test
@@ -234,6 +249,14 @@ class JamGameTest {
         }
 
         try {
+            gameState.setDays(7);
+            gameState.setQuota(0);
+            jamGame.metQuota();
+        } catch (NoMoney e) {
+            fail();
+        }
+
+        try {
             gameState.setDays(1);
             gameState.setWeeks(2);
             gameState.setQuota(0);
@@ -249,6 +272,61 @@ class JamGameTest {
             gameState.setWeeks(2);
             jamGame.metQuota();
             assertEquals(5, gameState.getQuota());
+        } catch (NoMoney e) {
+            fail();
+        }
+    }
+
+    @Test
+    void testUpdateDate() {
+        gameState.setWeeks(2);
+        gameState.setDays(5);
+        jamGame.updateDate();
+        assertEquals(2, gameState.getWeeks());
+        assertEquals(6, gameState.getDays());
+    }
+
+    @Test
+    void testUpdateCrops() {
+        Fruit strawberry = new Fruit("Strawberry");
+        strawberry.setWateredStatus(true);
+        inventory.getCrops().add(strawberry);
+        
+        jamGame.updateCrops();
+        
+        assertEquals(2, strawberry.getDaysGrown());
+        assertFalse(strawberry.getWateredStatus());
+        assertTrue(strawberry.getGrowingStatus());
+
+        Fruit grape = new Fruit("Grape");
+        grape.setWateredStatus(true);
+        grape.setDaysGrown(2);
+        inventory.getCrops().add(grape);
+        
+        jamGame.updateCrops();
+        
+        assertEquals(3, grape.getDaysGrown());
+        assertFalse(grape.getWateredStatus());
+        assertFalse(grape.getGrowingStatus());
+    }
+
+    @Test
+    void testPayBills() {
+        try {
+            inventory.setMoney(0);
+            gameState.setQuota(10);
+            jamGame.payBills();
+            fail();
+        } catch (NoMoney e) {
+            assertTrue(true);
+        }
+
+        try {
+            inventory.setMoney(20);
+            gameState.setQuota(10);
+            jamGame.payBills();
+            assertEquals(10, inventory.getMoney());
+            assertEquals(0, gameState.getQuota());
         } catch (NoMoney e) {
             fail();
         }

@@ -192,7 +192,7 @@ public class JamGame implements Writable {
     public void metQuota() throws NoMoney {
         if (gameState.getDays() == 7 && gameState.getQuota() > 0) {
             throw new NoMoney();
-        } else if (gameState.getDays() == 1 && gameState.getQuota() == 0) {
+        } else if (gameState.getDays() == 1) {
             gameState.setQuota((gameState.getWeeks() + 1) * 5);
         }
     }
