@@ -308,7 +308,7 @@ public class JamGameApp {
         String flavours = jam.getFlavours().get(0).getName();
 
         if (jam.getFlavours().size() > 1) {
-            for (int x = 0; x < jam.getFlavours().size(); x++) {
+            for (int x = 1; x < jam.getFlavours().size(); x++) {
                 flavours = flavours + ", " + jam.getFlavours().get(x).getName();
             }
         }

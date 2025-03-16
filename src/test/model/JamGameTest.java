@@ -237,6 +237,11 @@ class JamGameTest {
         assertEquals(2.0, inventory.getJamInventory().get(1).getPrice(), 0.01);
     }
 
+    @Test 
+    void testGenerateDailyPromo() {
+        // i don't know how to test random :sob:
+    }
+
     @Test
     void testMetQuota() {
         try {
