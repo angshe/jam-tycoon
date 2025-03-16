@@ -1,5 +1,14 @@
 # Personal Project Proposal - *Jam Sim*
 
+## Instructions for End User
+- First User Story: How to add an X to a Y
+    You can either (1) choose to add a jam recipe to your recipe book by clicking the "Yes" button when prompted to save your jam after making it. Or (2) by clicking the "Purchase" button to purchase seeds which will add it to your growing crops.
+- Second User Story: How to view Y after adding X 
+    You can (1) navigate to the "Kitchen" menu and then click the "View Recipes" button to view all saved recipes. Or (2) you can navigate to "Garden" after buying seeds from the store and then clicking "View Current Crops" to see all currently growing crops.
+- The visual component is found on the title screen
+- You can save the application by clicking the "Save" button on the main menu
+- You can load the application by clicking the "Load" button on the main menu
+
 ## What will the application do?
 I want to make a point and click game where the player is a farmer who sells jam. The player will have a set amount of days to make a certain amount of money. If they reach this goal they'll progress onto the next week. If they fail the gameplay loop ends. 
 
@@ -25,3 +34,6 @@ I actually originally had this idea from when I was in grade ten, but I didn't k
 ** New user stories for phase 2**
 - As a user, I want to be able to retain my inventory when I opt to select the save option from the main menu.
 - As a user, I want to be able to choose to load into my last save with my previous inventory from file.
+- As a user, I want to be able to use a button to add a jam to the recipe book
+- As a user, I want to be able to use a button to see the recipes saved in the recipe book in the reverse order saved
+- As a user, I want to be able to load and save the state of the application using buttons
