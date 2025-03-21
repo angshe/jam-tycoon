@@ -5,11 +5,13 @@ import javax.swing.border.Border;
 import javax.swing.border.EmptyBorder;
 
 import exceptions.NoMoney;
+import exceptions.NotOption;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.FileNotFoundException;
+import java.util.InputMismatchException;
 
 public class JamGameGUI extends JFrame {
     private static String BLANK = "\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0";
@@ -115,7 +117,29 @@ public class JamGameGUI extends JFrame {
 
     // EFFECTS: displays the greenhouse menu
     public void greenhouseMenu() {
-        
+        clearMenu();
+        displayInfo("Greenhouse" + BLANK + BLANK + "\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0 | ");
+
+        button = makeButton("Water Crops - " + jamGame.getJamGame().getCropsNeedWatering() + " crops need watering");
+        button.addActionListener(e -> {
+            try {
+                jamGame.tendCrops();
+            } catch (InputMismatchException e1) {
+                // do nothing (these exceptions are technically impossible to reach from gui)
+            } catch (NotOption e1) {
+                // do nothing
+            }
+        });
+        panel2.add(button);
+
+        button = makeButton("Inspect Crops - check current crops");
+        button.addActionListener(e -> cropInventoryMenu());
+        panel2.add(button);
+
+        button = makeButton("Return to main menu");
+        button.addActionListener(e -> mainMenu());
+        panel2.add(button);
+
     }
 
     // EFFECTS: displays the store menu
@@ -137,7 +161,7 @@ public class JamGameGUI extends JFrame {
      public void seedMenu() {
         clearMenu();
         displayInfo("Store" + BLANK + BLANK + BLANK + "\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0" + " | ");
-        
+
         String text = "1. ($2.00) Strawberry seeds - 3 days" + "<br />";
         text += "2. ($1.00) Blueberry seeds  - 1 day" + "<br />";
         text += "3. ($1.20) Grape seeds      - 2 days" + "<br />";
