@@ -130,12 +130,27 @@ public class JamGameGUI extends JFrame {
 
         panel1.add(new JLabel("<html>" + text + "</html>"));
 
-     //   seedMenu();
-
+        seedMenu();
+        
         button = makeButton("Return to main menu");
         button.addActionListener(e -> mainMenu());
         panel2.add(button);
 
+    }
+
+     // EFFECTS: menu to buy seeds
+     public void seedMenu() {
+        //stub
+    }
+
+    // EFFECTS: creates the strawberry and blueberry buttons for the seed menu
+    public void seedMenuButtons1() {
+        //stub
+    }
+
+    // EFFECTS: creates the grape and peach buttons for the seed menu
+    public void seedMenuButtons2() {
+        //stub
     }
 
     // // EFFECTS: displays the bedroom menu
