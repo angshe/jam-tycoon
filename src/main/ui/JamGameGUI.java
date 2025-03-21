@@ -6,11 +6,13 @@ import javax.swing.border.EmptyBorder;
 
 import exceptions.NoMoney;
 import exceptions.NotOption;
+import model.Fruit;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
 import java.util.InputMismatchException;
 
 public class JamGameGUI extends JFrame {
@@ -144,7 +146,31 @@ public class JamGameGUI extends JFrame {
 
     // EFFECTS: displays all crops that are currently growing
     public void cropInventoryMenu() {
-        //stub
+        clearMenu();
+        displayInfo("Greenhouse" + BLANK + BLANK + "\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0 | ");
+
+        JTextArea textArea = new JTextArea();
+        if (jamGame.getInventory().getCrops().isEmpty()) {
+            textArea.append("No crops");
+        } else {
+            ArrayList<Fruit> crops = jamGame.getInventory().getCrops();
+            int counter = 1;
+
+            for (Fruit current : crops) {
+                int daysLeft = (current.getGrowTime() - current.getDaysGrown()) + 1;
+                textArea.append(counter + ". " + current.getName() +  " | Days Left: " + daysLeft + "\n");
+            }
+        }
+
+        panel1.add(textArea);
+        
+        button = makeButton("Show only unwatered crops");
+        button.addActionListener(e -> unwateredCropMenu());
+        panel2.add(button);
+
+        button = makeButton("Return to greenhouse");
+        button.addActionListener(e -> greenhouseMenu());
+        panel2.add(button);
     }
 
     // EFFECTS: displays the store menu
