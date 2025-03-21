@@ -611,4 +611,9 @@ public class JamGameApp {
         return jamGame.getInv();
     }
 
+    // EFFECTS: returns the jamgame of the current jam game app
+    public JamGame getJamGame(){
+        return null; //stub
+    }
+
 }
