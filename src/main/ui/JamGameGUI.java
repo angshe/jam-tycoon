@@ -142,6 +142,11 @@ public class JamGameGUI extends JFrame {
 
     }
 
+    // EFFECTS: displays all crops that are currently growing
+    public void cropInventoryMenu() {
+        //stub
+    }
+
     // EFFECTS: displays the store menu
     public void storeMenu() {
         clearMenu();
