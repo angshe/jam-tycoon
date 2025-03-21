@@ -539,7 +539,7 @@ public class JamGameApp {
     }
 
     // EFFECTS: saves current user progress to a file
-    private void saveJamGame() {
+    protected void saveJamGame() {
         try {
             jsonWriter.open();
             jsonWriter.write(jamGame);
@@ -554,7 +554,7 @@ public class JamGameApp {
 
     // MODIFIES: this
     // EFFECTS: loads past user data from a file
-    private void loadJamGame() {
+    protected void loadJamGame() {
         try {
             jamGame = jsonReader.read();
             System.out.println("Loaded SAVE FILE " + jamGame.getSaveName() + JSON_STORE);
@@ -599,6 +599,16 @@ public class JamGameApp {
         System.out.println("Day " + jamGame.getGameState().getDays() + ", Week " + jamGame.getGameState().getWeeks());
         System.out.println("===========================================");
         System.out.println("Please select what you would like to do.");
+    }
+
+    // EFFECTS: returns the gameState of the current jam game app
+    public GameState getGameState() {
+        return null; //stub
+    }
+
+    // EFFECTS: returns the inventory of the current jam game app
+    public Inventory getInventory() {
+        return null; //stub
     }
 
 }
