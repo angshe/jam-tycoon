@@ -2,9 +2,9 @@
 
 ## Instructions for End User
 - First User Story: How to add an X to a Y
-    You can either (1) choose to add a jam recipe to your recipe book by clicking the "Yes" button when prompted to save your jam after making it. Or (2) by clicking the "Purchase" button to purchase seeds which will add it to your growing crops.
+    You can add an X by clicking the "Purchase" button to purchase seeds which will add it to your Y, list of growing crops.
 - Second User Story: How to view Y after adding X 
-    You can (1) navigate to the "Kitchen" menu and then click the "View Recipes" button to view all saved recipes. Or (2) you can navigate to "Garden" after buying seeds from the store and then clicking "View Current Crops" to see all currently growing crops.
+    You can (1) navigate to "Garden" after buying seeds from the store and then clicking "View Current Crops" to see the names of all currently growing crops.
 - The visual component is found on the title screen
 - You can save the application by clicking the "Save" button on the main menu
 - You can load the application by clicking the "Load" button on the main menu
@@ -31,9 +31,13 @@ I actually originally had this idea from when I was in grade ten, but I didn't k
 - As a user, I want to be able to view my entire inventory of current useable crops, including their harvested date, expiry, quality, and price.
 - As a user, I want to be able to view a list of all of my sold jams with their prices and types, as well as my current budget.
 - As a user, I want to be able to save a recipe of the current jam after I finish making it. I would need to document the sugar level, mixing intensity, and temperature used.
+
 ** New user stories for phase 2**
 - As a user, I want to be able to retain my inventory when I opt to select the save option from the main menu.
 - As a user, I want to be able to choose to load into my last save with my previous inventory from file.
-- As a user, I want to be able to use a button to add a jam to the recipe book
-- As a user, I want to be able to use a button to see the recipes saved in the recipe book in the reverse order saved
+
+** New user stories for phase 3**
+- As a user, I want to be able to add crops to my list of crops (X to Y)
+- As a user, I want to be able to use a button to see the crops I currently have 
+- As a user, I want to be able to press a button to view the current crops I have that are watered
 - As a user, I want to be able to load and save the state of the application using buttons
