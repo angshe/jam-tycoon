@@ -603,12 +603,12 @@ public class JamGameApp {
 
     // EFFECTS: returns the gameState of the current jam game app
     public GameState getGameState() {
-        return null; //stub
+        return jamGame.getGameState();
     }
 
     // EFFECTS: returns the inventory of the current jam game app
     public Inventory getInventory() {
-        return null; //stub
+        return jamGame.getInv();
     }
 
 }
