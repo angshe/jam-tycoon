@@ -91,7 +91,7 @@ public class JamGameApp {
     }
 
     // EFFECTS: handles the user inputs in the main menu
-    public void handleMenu() throws InputMismatchException, NotOption {
+    public void handleMenu() throws InputMismatchException, NotOption, FileNotFoundException {
         menu();
 
         input = scanner.nextInt();
@@ -519,7 +519,7 @@ public class JamGameApp {
     }
 
     // EFFECTS: prints the save and load menu
-    public void printSave() throws InputMismatchException, NotOption {
+    public void printSave() throws InputMismatchException, NotOption, FileNotFoundException {
         divider("save");
         System.out.println("Please note that the program only saves after you close it!");
         System.out.println("1. Save current progress");
@@ -539,7 +539,7 @@ public class JamGameApp {
     }
 
     // EFFECTS: saves current user progress to a file
-    protected void saveJamGame() {
+    protected void saveJamGame() throws FileNotFoundException {
         try {
             jsonWriter.open();
             jsonWriter.write(jamGame);
@@ -549,17 +549,19 @@ public class JamGameApp {
             name++;
         } catch (FileNotFoundException e) {
             System.out.println("Cannot find SAVE FILE " + jamGame.getSaveName() + JSON_STORE);
+            throw new FileNotFoundException();
         }
     }
 
     // MODIFIES: this
     // EFFECTS: loads past user data from a file
-    protected void loadJamGame() {
+    protected void loadJamGame() throws FileNotFoundException {
         try {
             jamGame = jsonReader.read();
             System.out.println("Loaded SAVE FILE " + jamGame.getSaveName() + JSON_STORE);
         } catch (IOException e) {
             System.out.println("Cannot read from SAVE FILE " + jamGame.getSaveName() + JSON_STORE);
+            throw new FileNotFoundException();
         }
     }
 

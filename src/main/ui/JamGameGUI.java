@@ -12,6 +12,8 @@ import java.awt.event.ActionListener;
 import java.io.FileNotFoundException;
 
 public class JamGameGUI extends JFrame {
+    private static String BLANK = "\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0";
+    
     private JLabel label;
     private JButton button;
     private JPanel infoPanel;
@@ -21,19 +23,83 @@ public class JamGameGUI extends JFrame {
 
     // EFFECTS: initializes jamgame's gui
     public JamGameGUI(JamGameApp jamGame) {
-        //stub
+        this.jamGame = jamGame;
+
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setSize(1000, 700);
+        setLayout(new BorderLayout());
+        setVisible(true);
+        setLocationRelativeTo(null);
+
+        infoPanel = new JPanel();
+        panel1 = new JPanel();
+        panel2 = new JPanel();
+
+        start();
     }
 
     // MODIFIES: this
     // EFFECTS: constructs the starting menu gui
     public void start() {
-        //stub
+        clearMenu();
+        label = new JLabel();
+
+        button = makeButton("Start");
+        button.addActionListener(e -> mainMenu());
+
+        ImageIcon image = new ImageIcon("src/main/ui/jamSim.png");
+        label.setIcon(image);
+        panel1.add(label);
+
+        String text = "<center>" + "Make and sell jam to meet your weekly quota! ($5)" + "<br />";
+        text += "You've received $5 to start ^_^ Press any button to continue.";
+        label = new JLabel("<html>" + text + "</html>");
+        panel1.add(label);
+
+        panel2.add(button);
+
+        add(infoPanel, BorderLayout.BEFORE_FIRST_LINE);
+        add(panel1, BorderLayout.CENTER);
+        add(panel2, BorderLayout.PAGE_END);
 
     }
 
     // EFFECTS: displays the buttons on the main menu
     public void mainMenu() {
-        //stub
+        clearMenu();
+        displayInfo("Main Menu" + BLANK + BLANK + "\u00A0\u00A0\u00A0\u00A0" + " | ");
+        
+        // button = makeButton("Kitchen");
+        // button.addActionListener(e -> kitchenMenu());
+        // panel1.add(button);
+        //
+        // button = makeButton("Jam Cellar");
+        // button.addActionListener(e -> cellarMenu());
+        // panel1.add(button);
+
+        button = makeButton("Greenhouse");
+        button.addActionListener(e -> greenhouseMenu());
+        panel2.add(button);
+
+        button = makeButton("Store");
+        button.addActionListener(e -> storeMenu());
+        panel2.add(button);
+
+        // button = makeButton("Bedroom");
+        // button.addActionListener(e -> bedroomMenu());
+        // panel1.add(button);
+
+        button = makeButton("Save");
+        button.addActionListener(e -> saveMenu());
+        panel2.add(button);
+
+        button = makeButton("Load");
+        button.addActionListener(e -> loadMenu());
+        panel2.add(button);
+
+        button = makeButton("Exit");
+        button.addActionListener(e -> System.exit(0));
+        panel2.add(button);
 
     }
 
@@ -54,22 +120,22 @@ public class JamGameGUI extends JFrame {
 
     // EFFECTS: displays the store menu
     public void storeMenu() {
-        //stub
-    }
+        clearMenu();
+        displayInfo("Store" + BLANK + BLANK + BLANK + "\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0" + " | ");
 
-    // EFFECTS: menu to buy seeds
-    public void seedMenu() {
-        //stub
-    }
+        String text = "1. ($2.00) Strawberry seeds - 3 days" + "<br />";
+        text += "2. ($1.00) Blueberry seeds  - 1 day" + "<br />";
+        text += "3. ($1.20) Grape seeds      - 2 days" + "<br />";
+        text += "4. ($4.50) Peach seeds      - 6 days" + "<br />";
 
-    // EFFECTS: creates the strawberry and blueberry buttons for the seed menu
-    public void seedMenuButtons1() {
-        //stub
-    }
+        panel1.add(new JLabel("<html>" + text + "</html>"));
 
-    // EFFECTS: creates the grape and peach buttons for the seed menu
-    public void seedMenuButtons2() {
-        //stub
+     //   seedMenu();
+
+        button = makeButton("Return to main menu");
+        button.addActionListener(e -> mainMenu());
+        panel2.add(button);
+
     }
 
     // // EFFECTS: displays the bedroom menu
@@ -79,26 +145,73 @@ public class JamGameGUI extends JFrame {
 
     // EFFECTS: displays the save menu
     public void saveMenu() {
-        //stub
+        clearMenu();
+        displayInfo("Save" + BLANK + BLANK + BLANK + "\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0" + " | ");
+        try {
+            jamGame.saveJamGame();
+            panel1.add(new JLabel("Saved game."));
+        } catch (FileNotFoundException e) {
+            panel1.add(new JLabel("Could not save game"));
+        }
+        repaint();
+        revalidate();
+
+        button = makeButton("Return to main menu");
+        button.addActionListener(e -> mainMenu());
+        panel2.add(button);
     }
 
     // EFFECTS: displays the load menu
     public void loadMenu() {
-        //stub
+        clearMenu();
+        displayInfo("Load" + BLANK + BLANK + BLANK + "\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0" + " | ");
+        try {
+            jamGame.loadJamGame();
+            panel1.add(new JLabel("Loaded game."));
+        } catch (FileNotFoundException e) {
+            panel1.add(new JLabel("Could not load game"));
+        }
+        repaint();
+        revalidate();
+
+        button = makeButton("Return to main menu");
+        button.addActionListener(e -> mainMenu());
+        panel2.add(button);
     }
 
     // EFFECTS: displays the title for each menu
     public void displayInfo(String title) {
-        //stub
+        String text = "Day: " + jamGame.getGameState().getDays() + " | ";
+        text += "Week: " + jamGame.getGameState().getWeeks() + " | ";
+        text += "Money: $" + jamGame.getInventory().getMoney() + "<br />";
+        infoPanel.add(new JLabel("<html>" + title + text + "===========================================" + "<html>"));
+ 
     }
 
     // EFFECTS: resets and clears the menus
     public void clearMenu() {
-        //stub
+        infoPanel.setVisible(false);
+        panel1.setVisible(false);
+        panel2.setVisible(false);
+
+        infoPanel.removeAll();
+        panel1.removeAll();
+        panel2.removeAll();
+
+        infoPanel.setPreferredSize(new Dimension(100, 100));
+        panel1.setPreferredSize(new Dimension(100, 100));
+        panel2.setPreferredSize(new Dimension(100, 100));
+        
+        infoPanel.setVisible(true);
+        panel1.setVisible(true);
+        panel2.setVisible(true);
     }
 
     // EFFECTS: takes in a text and makes a button labelled with that text
     public JButton makeButton(String text) {
-        return null; //stub
+        JButton button = new JButton(text);
+        add(button);
+
+        return button;
     }
 }
