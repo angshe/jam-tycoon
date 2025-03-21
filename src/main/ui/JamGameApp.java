@@ -36,7 +36,31 @@ public class JamGameApp {
 
     // EFFECTS: starts the main game loop
     public void gameLoop() throws FileNotFoundException {
-        // stub
+        System.out.print("Welcome to Jam Simulator!     ");
+        divider("");
+        System.out.println("Make and sell jam to meet your weekly quota! ($5) \n");
+        System.out.println("You've received $5 to start ^_^ \n \n");
+        System.out.println("Press any button to continue.");
+
+        String press = scanner.nextLine();
+
+        clear();
+
+        // main game loop
+        while (isRunning) {
+            try {
+                handleMenu();
+            } catch (InputMismatchException e) { // input is not an int
+                scanner.next();
+                System.out.println("Please type a number!");
+            } catch (IndexOutOfBoundsException e) { // input is an int but is greater than arraylist
+                System.out.println("Please type the proper number!");
+            } catch (NotOption e) { // input is an int but not an option
+                System.out.println("Please choose a valid option.");
+            }
+        }
+
+        gameOver();
     }
 
     // MODIFIES: this
