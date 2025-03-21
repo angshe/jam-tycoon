@@ -173,6 +173,11 @@ public class JamGameGUI extends JFrame {
         panel2.add(button);
     }
 
+    // EFFECTS: displays all crops that are unwatered
+    public void unwateredCropMenu() {
+        //stub
+    }
+
     // EFFECTS: displays the store menu
     public void storeMenu() {
         clearMenu();
