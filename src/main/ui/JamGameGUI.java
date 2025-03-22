@@ -154,6 +154,7 @@ public class JamGameGUI extends JFrame {
             for (Fruit current : crops) {
                 int daysLeft = (current.getGrowTime() - current.getDaysGrown()) + 1;
                 textArea.append(counter + ". " + current.getName() +  " | Days Left: " + daysLeft + "\n");
+                counter++;
             }
         }
 
@@ -170,7 +171,33 @@ public class JamGameGUI extends JFrame {
 
     // EFFECTS: displays all crops that are unwatered
     public void unwateredCropMenu() {
-        //stub
+        clearMenu();
+        displayInfo("Greenhouse" + BLANK + BLANK + "\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0 | ");
+
+        JTextArea textArea = new JTextArea();
+        if (jamGame.getInventory().getCrops().isEmpty()) {
+            textArea.append("No crops");
+        } else {
+            ArrayList<Fruit> crops = jamGame.getInventory().getCrops();
+            int counter = 1;
+
+            for (Fruit current : crops) {
+                if (!current.getWateredStatus()) {
+                    int daysLeft = (current.getGrowTime() - current.getDaysGrown()) + 1;
+                    textArea.append(counter + ". " + current.getName() +  " | Days Left: " + daysLeft + "\n");
+                    counter++;
+                }
+            }
+        }
+        panel1.add(textArea);
+        
+        button = makeButton("Show all crops");
+        button.addActionListener(e -> cropInventoryMenu());
+        panel2.add(button);
+
+        button = makeButton("Return to greenhouse");
+        button.addActionListener(e -> greenhouseMenu());
+        panel2.add(button);
     }
 
     // EFFECTS: displays the store menu

@@ -1,7 +1,7 @@
 {
     "inv": {
         "recipes": [],
-        "money": 5,
+        "money": 4,
         "fruit inv": [
             {
                 "quantity": 0,
@@ -40,7 +40,15 @@
                 "value": 4.5
             }
         ],
-        "crops": [],
+        "crops": [{
+            "quantity": 0,
+            "grow time": 1,
+            "days grown": 1,
+            "name": "Blueberry",
+            "grow status": true,
+            "watered status": false,
+            "value": 1
+        }],
         "jam inv": []
     },
     "save name": 0,
@@ -48,7 +56,7 @@
         "sold": [],
         "weeks": 1,
         "promo fruit": "Strawberry",
-        "promo rate": 1.15,
+        "promo rate": 1.21,
         "quota": 5,
         "days": 1,
         "total money": 5
