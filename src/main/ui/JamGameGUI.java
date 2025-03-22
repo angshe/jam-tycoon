@@ -124,13 +124,8 @@ public class JamGameGUI extends JFrame {
 
         button = makeButton("Water Crops - " + jamGame.getJamGame().getCropsNeedWatering() + " crops need watering");
         button.addActionListener(e -> {
-            try {
-                jamGame.tendCrops();
-            } catch (InputMismatchException e1) {
-                // do nothing (these exceptions are technically impossible to reach from gui)
-            } catch (NotOption e1) {
-                // do nothing
-            }
+            jamGame.getJamGame().water();
+            // i wanna figure out how to change it on click
         });
         panel2.add(button);
 
