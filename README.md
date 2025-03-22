@@ -2,9 +2,11 @@
 
 ## Instructions for End User
 - First User Story: How to add an X to a Y
-    You can add an X by clicking the "Purchase" button to purchase seeds which will add it to your Y, list of growing crops.
+    You can add an X by clicking the "Purchase" button to purchase seeds which will automatically add it to your Y, list of growing crops (if you have enough money to buy the crop).
 - Second User Story: How to view Y after adding X 
-    You can (1) navigate to "Garden" after buying seeds from the store and then clicking "View Current Crops" to see the names of all currently growing crops.
+    You can (1) navigate to "Garden" after buying seeds from the store and then clicking "View Current Crops" to see the names of all currently growing crops. 
+- Third User Story: How to view a filtered Y after adding X
+    (2) You can also sort the crops by if they have been watered or not by clicking view crops, then clicking the button to view all crops that are unwatered.
 - The visual component is found on the title screen
 - You can save the application by clicking the "Save" button on the main menu
 - You can load the application by clicking the "Load" button on the main menu
