@@ -100,6 +100,8 @@ public class JamGame implements Writable {
                 current.setWateredStatus(true);
             }
         }
+
+        EventLog.getInstance().logEvent(new Event("Watered crops"));
     }
 
     // MODIFIES: this
@@ -124,6 +126,8 @@ public class JamGame implements Writable {
         for (int x = 0; x < removeCrops.size(); x++) {
             crops.remove(removeCrops.get(x));
         }
+
+        EventLog.getInstance().logEvent(new Event("Crops were harvested"));
     }
 
     // MODIFIES: this
@@ -135,6 +139,8 @@ public class JamGame implements Writable {
         gameState.setTotalMoney(gameState.getTotalMoney() + soldJam.getPrice());
         gameState.getSold().add(soldJam);
         inventory.getJamInventory().remove(soldJam);
+
+        EventLog.getInstance().logEvent(new Event("Sold jam"));
     }
 
     // MODIFIES: this
@@ -144,15 +150,19 @@ public class JamGame implements Writable {
         if (input == 1 && inventory.getMoney() >= 2) {
             inventory.getCrops().add(new Fruit("Strawberry"));
             inventory.setMoney(inventory.getMoney() - 2);
+            EventLog.getInstance().logEvent(new Event("Strawberry seeds added to crops"));
         } else if (input == 2 && inventory.getMoney() >= 1) {
             inventory.getCrops().add(new Fruit("Blueberry"));
             inventory.setMoney(inventory.getMoney() - 1);
+            EventLog.getInstance().logEvent(new Event("Blueberry seeds added to crops"));
         } else if (input == 3 && inventory.getMoney() >= 1.2) {
             inventory.getCrops().add(new Fruit("Grape"));
             inventory.setMoney(inventory.getMoney() - 1.2);
+            EventLog.getInstance().logEvent(new Event("Grape seeds added to crops"));
         } else if (input == 4 && inventory.getMoney() >= 4.5) {
             inventory.getCrops().add(new Fruit("Peach"));
             inventory.setMoney(inventory.getMoney() - 4.5);
+            EventLog.getInstance().logEvent(new Event("Peach seeds added to crops"));
         } else {
             throw new NoMoney();
         }

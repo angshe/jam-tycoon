@@ -11,6 +11,8 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import model.JamGame;
+import model.Event;
+import model.EventLog;
 import model.Fruit;
 import model.GameState;
 import model.Inventory;
@@ -32,6 +34,7 @@ public class JsonReader {
     public JamGame read() throws IOException {
         String jsonData = readFile(source);
         JSONObject jsonObject = new JSONObject(jsonData);
+        EventLog.getInstance().logEvent(new Event("Saved file"));
         return parseJamGame(jsonObject);
     }
 

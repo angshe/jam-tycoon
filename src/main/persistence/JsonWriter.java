@@ -6,6 +6,8 @@ import java.io.PrintWriter;
 
 import org.json.JSONObject;
 
+import model.Event;
+import model.EventLog;
 import model.JamGame;
 
 // a writer that takes a JSON representation of save to file
@@ -23,6 +25,7 @@ public class JsonWriter {
     // EFFECTS: starts the writer and throws FileNotFoundException if destination file
     //          cannot be used to write
     public void open() throws FileNotFoundException {
+        EventLog.getInstance().logEvent(new Event("Loaded file"));
         writer = new PrintWriter(new File(destination));
     }
 

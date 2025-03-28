@@ -1,7 +1,7 @@
 {
     "inv": {
         "recipes": [],
-        "money": 4,
+        "money": 0.8,
         "fruit inv": [
             {
                 "quantity": 0,
@@ -40,23 +40,43 @@
                 "value": 4.5
             }
         ],
-        "crops": [{
-            "quantity": 0,
-            "grow time": 1,
-            "days grown": 1,
-            "name": "Blueberry",
-            "grow status": true,
-            "watered status": false,
-            "value": 1
-        }],
+        "crops": [
+            {
+                "quantity": 0,
+                "grow time": 3,
+                "days grown": 1,
+                "name": "Strawberry",
+                "grow status": true,
+                "watered status": true,
+                "value": 2
+            },
+            {
+                "quantity": 0,
+                "grow time": 1,
+                "days grown": 1,
+                "name": "Blueberry",
+                "grow status": true,
+                "watered status": true,
+                "value": 1
+            },
+            {
+                "quantity": 0,
+                "grow time": 2,
+                "days grown": 1,
+                "name": "Grape",
+                "grow status": true,
+                "watered status": true,
+                "value": 1.2
+            }
+        ],
         "jam inv": []
     },
     "save name": 0,
     "game state": {
         "sold": [],
         "weeks": 1,
-        "promo fruit": "Strawberry",
-        "promo rate": 1.21,
+        "promo fruit": "Peach",
+        "promo rate": 1.85,
         "quota": 5,
         "days": 1,
         "total money": 5
