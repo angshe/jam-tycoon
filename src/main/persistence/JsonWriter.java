@@ -25,8 +25,8 @@ public class JsonWriter {
     // EFFECTS: starts the writer and throws FileNotFoundException if destination file
     //          cannot be used to write
     public void open() throws FileNotFoundException {
-        EventLog.getInstance().logEvent(new Event("Loaded file"));
         writer = new PrintWriter(new File(destination));
+        EventLog.getInstance().logEvent(new Event("Saved file"));
     }
 
     // MODIFIES: this

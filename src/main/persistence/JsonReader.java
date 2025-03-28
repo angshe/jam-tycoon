@@ -34,7 +34,7 @@ public class JsonReader {
     public JamGame read() throws IOException {
         String jsonData = readFile(source);
         JSONObject jsonObject = new JSONObject(jsonData);
-        EventLog.getInstance().logEvent(new Event("Saved file"));
+        EventLog.getInstance().logEvent(new Event("Loaded file"));
         return parseJamGame(jsonObject);
     }
 
