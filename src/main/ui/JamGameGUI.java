@@ -11,11 +11,13 @@ import model.Fruit;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowEvent;
+import java.awt.event.WindowListener;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 
-public class JamGameGUI extends JFrame {
+public class JamGameGUI extends JFrame implements WindowListener {
     private static String BLANK = "\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0";
     
     private JLabel label;
@@ -29,7 +31,8 @@ public class JamGameGUI extends JFrame {
     public JamGameGUI(JamGameApp jamGame) {
         this.jamGame = jamGame;
 
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
+        addWindowListener(this);
         setSize(1000, 700);
         setLayout(new BorderLayout());
         setVisible(true);
@@ -385,4 +388,24 @@ public class JamGameGUI extends JFrame {
 
         return button;
     }
+
+    // UNUSED
+    public void windowActivated(WindowEvent e) {}
+    // UNUSED
+    public void windowIconified(WindowEvent e) {}
+    // UNUSED
+    public void windowOpened(WindowEvent e) {}
+    // UNUSED
+    public void windowDeiconified(WindowEvent e) {}
+    // UNUSED
+    public void windowDeactivated(WindowEvent e) {}
+    // UNUSED
+    public void windowClosing(WindowEvent e) {}
+
+    // EFFECTS: prints the event log to console after closing
+    @Override
+    public void windowClosed(WindowEvent e) {
+        // stub
+    }
+    
 }
