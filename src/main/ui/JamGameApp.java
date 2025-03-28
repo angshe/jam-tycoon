@@ -29,9 +29,18 @@ public class JamGameApp {
     private JamGame jamGame;
     private int name;
 
-    // EFFECTS: creates the JamGame object in the console + introduction
+    // EFFECTS: creates the JamGame object in the console and initializes the application
     public JamGameApp() throws FileNotFoundException {
-        init();
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
+
+        scanner = new Scanner(System.in);
+        isRunning = true;
+        jamGame = new JamGame(new GameState(), new Inventory());
+        name = 1;
+
+        jamGame.getGameState().setPromoFruit(jamGame.generateDailyPromo());
+        jamGame.getGameState().setPromoRate(Math.floor((new Random().nextDouble() + 1) * 100) / 100);
     }
 
     // EFFECTS: starts the main game loop
@@ -61,21 +70,6 @@ public class JamGameApp {
         }
 
         gameOver();
-    }
-
-    // MODIFIES: this
-    // EFFECTS: initializes the application
-    public void init() throws FileNotFoundException {
-        jsonWriter = new JsonWriter(JSON_STORE);
-        jsonReader = new JsonReader(JSON_STORE);
-
-        scanner = new Scanner(System.in);
-        isRunning = true;
-        jamGame = new JamGame(new GameState(), new Inventory());
-        name = 1;
-
-        jamGame.getGameState().setPromoFruit(jamGame.generateDailyPromo());
-        jamGame.getGameState().setPromoRate(Math.floor((new Random().nextDouble() + 1) * 100) / 100);
     }
 
     // EFFECTS: displays the main menu's commands
