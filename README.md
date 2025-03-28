@@ -57,3 +57,8 @@ Thu Mar 27 23:56:46 PDT 2025
 Loaded file
 Thu Mar 27 23:56:48 PDT 2025
 Saved file
+
+* Phase 4: Task 3
+I think if I were to refactor something I would delete JamGame and shift most of the methods over to Inventory and GameState to divide the work between methods more clearly. I'd mainly do this to clean up the program and make it so that I have one less object that I need to call from JamGameApp. The refactoring itself would be pretty easy as I can copy paste most of the methods from JamGame into GameState or Inventory, but I might need to create another class for StoreOperations for any other methods that don't fit super well into GameState or Inventory.
+
+Another possible thing I'd do is I would combine GameState and JamGame (for similar reasons as the last change) but then I would also refactor it so that only JamGame needs to implement Writable. To do this, I could shift the toJson() methods in fruit, inventory, gamestate, and jam all into jamGame. That would tidy up the diagram a bit more and make the cohesion in each class better.
