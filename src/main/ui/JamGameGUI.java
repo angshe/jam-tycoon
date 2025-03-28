@@ -6,6 +6,8 @@ import javax.swing.border.EmptyBorder;
 
 import exceptions.NoMoney;
 import exceptions.NotOption;
+import model.Event;
+import model.EventLog;
 import model.Fruit;
 
 import java.awt.*;
@@ -75,15 +77,7 @@ public class JamGameGUI extends JFrame implements WindowListener {
     public void mainMenu() {
         clearMenu();
         displayInfo("Main Menu" + BLANK + BLANK + "\u00A0\u00A0\u00A0\u00A0" + " | ");
-        
-        // button = makeButton("Kitchen");
-        // button.addActionListener(e -> kitchenMenu());
-        // panel1.add(button);
-        //
-        // button = makeButton("Jam Cellar");
-        // button.addActionListener(e -> cellarMenu());
-        // panel1.add(button);
-
+    
         button = makeButton("Greenhouse");
         button.addActionListener(e -> greenhouseMenu());
         panel2.add(button);
@@ -91,10 +85,6 @@ public class JamGameGUI extends JFrame implements WindowListener {
         button = makeButton("Store");
         button.addActionListener(e -> storeMenu());
         panel2.add(button);
-
-        // button = makeButton("Bedroom");
-        // button.addActionListener(e -> bedroomMenu());
-        // panel1.add(button);
 
         button = makeButton("Save");
         button.addActionListener(e -> saveMenu());
@@ -105,20 +95,10 @@ public class JamGameGUI extends JFrame implements WindowListener {
         panel2.add(button);
 
         button = makeButton("Exit");
-        button.addActionListener(e -> System.exit(0));
+        button.addActionListener(e -> windowClosing(new WindowEvent(this, WindowEvent.WINDOW_CLOSING)));
         panel2.add(button);
 
     }
-
-    // // EFFECTS: displays the kitchen menu
-    // public void kitchenMenu() {
-   
-    // }
-
-    // // EFFECTS: displays the cellar menu
-    // public void cellarMenu() {
-        
-    // }
 
     // EFFECTS: displays the greenhouse menu
     public void greenhouseMenu() {
@@ -312,11 +292,6 @@ public class JamGameGUI extends JFrame implements WindowListener {
         panel2.add(button);
     }
 
-    // // EFFECTS: displays the bedroom menu
-    // public void bedroomMenu() {
-        
-    // }
-
     // EFFECTS: displays the save menu
     public void saveMenu() {
         clearMenu();
@@ -400,12 +375,11 @@ public class JamGameGUI extends JFrame implements WindowListener {
     // UNUSED
     public void windowDeactivated(WindowEvent e) {}
     // UNUSED
-    public void windowClosing(WindowEvent e) {}
+    public void windowClosed(WindowEvent e) {}
 
     // EFFECTS: prints the event log to console after closing
-    @Override
-    public void windowClosed(WindowEvent e) {
-        // stub
+    public void windowClosing(WindowEvent e) {
+        //stub
     }
     
 }
