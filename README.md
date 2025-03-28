@@ -34,12 +34,26 @@ I actually originally had this idea from when I was in grade ten, but I didn't k
 - As a user, I want to be able to view a list of all of my sold jams with their prices and types, as well as my current budget.
 - As a user, I want to be able to save a recipe of the current jam after I finish making it. I would need to document the sugar level, mixing intensity, and temperature used.
 
-** New user stories for phase 2**
+* New user stories for phase 2
 - As a user, I want to be able to retain my inventory when I opt to select the save option from the main menu.
 - As a user, I want to be able to choose to load into my last save with my previous inventory from file.
 
-** New user stories for phase 3**
+* New user stories for phase 3
 - As a user, I want to be able to add crops to my list of crops (X to Y)
 - As a user, I want to be able to use a button to see the crops I currently have 
 - As a user, I want to be able to press a button to view the current crops I have that are watered
 - As a user, I want to be able to load and save the state of the application using buttons
+
+* Phase 4: Task 2
+Thu Mar 27 23:56:27 PDT 2025
+Strawberry seeds added to crops
+Thu Mar 27 23:56:28 PDT 2025
+Blueberry seeds added to crops
+Thu Mar 27 23:56:29 PDT 2025
+Grape seeds added to crops
+Thu Mar 27 23:56:33 PDT 2025
+Watered crops
+Thu Mar 27 23:56:46 PDT 2025
+Loaded file
+Thu Mar 27 23:56:48 PDT 2025
+Saved file
