@@ -379,7 +379,11 @@ public class JamGameGUI extends JFrame implements WindowListener {
 
     // EFFECTS: prints the event log to console after closing
     public void windowClosing(WindowEvent e) {
-        //stub
+        for (Event event : EventLog.getInstance()) {
+            System.out.println(event.toString());
+        }
+
+        dispose();
     }
     
 }
