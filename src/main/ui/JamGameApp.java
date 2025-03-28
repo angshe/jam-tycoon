@@ -614,7 +614,7 @@ public class JamGameApp {
     }
 
     // EFFECTS: returns the jamgame of the current jam game app
-    public JamGame getJamGame(){
+    public JamGame getJamGame() {
         return jamGame;
     }
 
